@@ -153,7 +153,7 @@ export function LgsCalculator() {
         { key: "turkce", name: "Türkçe", color: "from-red-500 to-rose-500", max: 20 },
         { key: "matematik", name: "Matematik", color: "from-blue-500 to-indigo-500", max: 20 },
         { key: "fen", name: "Fen Bilimleri", color: "from-green-500 to-emerald-500", max: 20 },
-        { key: "sosyal", name: "Sosyal Bilgiler", color: "from-amber-500 to-orange-500", max: 10 },
+        { key: "sosyal", name: "İnkılap Tarihi", color: "from-amber-500 to-orange-500", max: 10 },
         { key: "din", name: "Din Kültürü", color: "from-purple-500 to-violet-500", max: 10 },
         { key: "yabanci", name: "Yabancı Dil", color: "from-cyan-500 to-teal-500", max: 10 }
     ]
