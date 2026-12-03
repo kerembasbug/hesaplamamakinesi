@@ -6,16 +6,29 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
+import {
+    QTC_DURUM_METNI,
+    QTC_ESIKLER,
+    QTC_FORMULLER,
+    bazettUyarisi,
+    qtcSiniflandir,
+    tumFormuller,
+    type QtcFormul,
+    type QtcGrup,
+} from "@/lib/qtc"
 
 export function QtcCalculator() {
     const [qtInterval, setQtInterval] = useState<string>("400")
     const [heartRate, setHeartRate] = useState<string>("60")
-    const [formula, setFormula] = useState<"bazett" | "fridericia">("bazett")
+    const [formula, setFormula] = useState<QtcFormul>("bazett")
+    const [grup, setGrup] = useState<QtcGrup>("erkek")
 
     const [result, setResult] = useState<{
         qtc: number
         status: string
         color: string
+        hepsi: Record<QtcFormul, number>
+        uyar: boolean
     } | null>(null)
     const [copied, setCopied] = useState(false)
 
@@ -28,36 +41,33 @@ export function QtcCalculator() {
             return
         }
 
-        const rr = 60 / hr // R-R interval in seconds
-        let qtc = 0
-
-        if (formula === "bazett") {
-            qtc = qt / Math.sqrt(rr)
-        } else {
-            qtc = qt / Math.pow(rr, 1 / 3)
-        }
-
-        let status = "Normal"
-        let color = "text-green-600"
-
-        // Basit yetişkin normları
-        if (qtc > 440) { status = "Uzamış (Prolonged)"; color = "text-red-600" }
-        else if (qtc < 350) { status = "Kısa (Short)"; color = "text-blue-600" }
+        const hepsi = tumFormuller(qt, hr)
+        const qtc = Math.round(hepsi[formula])
+        const durum = qtcSiniflandir(qtc, grup)
+        const color =
+            durum === "normal" ? "text-green-600"
+                : durum === "sinirda" ? "text-amber-600"
+                    : durum === "kisa" ? "text-blue-600"
+                        : "text-red-600"
 
         setResult({
-            qtc: Math.round(qtc),
-            status,
-            color
+            qtc,
+            status: QTC_DURUM_METNI[durum],
+            color,
+            hepsi,
+            uyar: formula === "bazett" && bazettUyarisi(hr),
         })
-    }, [qtInterval, heartRate, formula])
+    }, [qtInterval, heartRate, formula, grup])
 
     useEffect(() => {
         calculate()
     }, [calculate])
 
+    const formulAdi = QTC_FORMULLER.find((f) => f.id === formula)?.ad ?? formula
+
     const copyToClipboard = async () => {
         if (result) {
-            await navigator.clipboard.writeText(`QTc Değeri (${formula}): ${result.qtc} ms - Durum: ${result.status}`)
+            await navigator.clipboard.writeText(`QTc (${formulAdi}): ${result.qtc} ms - ${QTC_ESIKLER[grup].etiket}: ${result.status}`)
             setCopied(true)
             setTimeout(() => setCopied(false), 2000)
         }
@@ -104,16 +114,30 @@ export function QtcCalculator() {
                     </div>
 
                     <div className="space-y-2">
+                        <Label className="text-sm font-medium">Kim için?</Label>
+                        <div className="grid grid-cols-3 gap-2">
+                            {(Object.keys(QTC_ESIKLER) as QtcGrup[]).map((g) => (
+                                <Button key={g} variant={grup === g ? "default" : "outline"} onClick={() => setGrup(g)} className="h-auto py-2 whitespace-normal">
+                                    {QTC_ESIKLER[g].etiket}
+                                </Button>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="space-y-2">
                         <Label className="text-sm font-medium">Hesaplama Yöntemi</Label>
-                        <div className="flex gap-2">
-                            <Button variant={formula === "bazett" ? "default" : "outline"} onClick={() => setFormula("bazett")} className="flex-1">Bazett</Button>
-                            <Button variant={formula === "fridericia" ? "default" : "outline"} onClick={() => setFormula("fridericia")} className="flex-1">Fridericia</Button>
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            {QTC_FORMULLER.map((f) => (
+                                <Button key={f.id} variant={formula === f.id ? "default" : "outline"} onClick={() => setFormula(f.id)}>
+                                    {f.ad}
+                                </Button>
+                            ))}
                         </div>
                     </div>
 
                     <div className="p-4 rounded-xl bg-red-50 dark:bg-red-900/20 text-xs text-red-800 dark:text-red-400 italic">
                         <AlertCircle className="h-4 w-4 inline mr-2" />
-                        Tıbbi Uyarı: QTc değerlendirmesi kardiyoloji uzmanı tarafından yapılmalıdır. Bu araç sadece yardımcı hesaplama içindir.
+                        Tıbbi uyarı: Bu araç tanı aracı değildir. QT ölçümü ve QTc yorumu hekime aittir; sonuç yalnızca yardımcı hesaplamadır.
                     </div>
                 </CardContent>
             </Card>
@@ -124,6 +148,31 @@ export function QtcCalculator() {
                         <p className="text-sm text-slate-500 font-bold uppercase tracking-widest">Düzeltilmiş QT (QTc)</p>
                         <p className="text-7xl font-black">{result.qtc} <span className="text-xl">ms</span></p>
                         <p className={`text-2xl font-bold ${result.color}`}>{result.status}</p>
+                        <p className="text-sm text-slate-500">
+                            {formulAdi} formülü · {QTC_ESIKLER[grup].etiket} eşikleri
+                        </p>
+                        {result.uyar && (
+                            <p className="text-sm text-amber-700 dark:text-amber-400">
+                                <Info className="h-4 w-4 inline mr-1" />
+                                Nabız 60–100 dışında: Bazett bu aralıkta sapabilir, Fridericia ve Framingham sonucuna da bakın.
+                            </p>
+                        )}
+
+                        <div className="table-scroll mx-auto max-w-sm text-left">
+                            <table className="w-full text-sm">
+                                <thead>
+                                    <tr><th className="py-1">Formül</th><th className="py-1 text-right">QTc</th></tr>
+                                </thead>
+                                <tbody>
+                                    {QTC_FORMULLER.map((f) => (
+                                        <tr key={f.id} className={f.id === formula ? "font-bold" : ""}>
+                                            <td className="py-1">{f.ad}</td>
+                                            <td className="py-1 text-right">{Math.round(result.hepsi[f.id])} ms</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
 
                         <div className="flex justify-center mt-6">
                             <Button variant="outline" size="sm" onClick={copyToClipboard}>

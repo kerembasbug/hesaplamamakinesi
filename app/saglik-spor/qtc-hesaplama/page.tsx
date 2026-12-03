@@ -8,9 +8,9 @@ import { FormulGorseli } from "@/components/content/formul-gorseli"
 import { SSS } from "@/components/content/sss"
 
 export const metadata = buildMetadata({
-    title: "QTc Hesaplama - Düzeltilmiş QT Aralığı",
-    description: "QTc hesaplama aracı. Bazett ve Fridericia formülleriyle nabız ve QT aralığına göre düzeltilmiş QT değerini bulun; EKG değerlendirmesi hekime aittir.",
-    keywords: ["qtc hesaplama", "düzeltilmiş qt hesaplama", "bazett formülü qtc", "ekg qt hesaplama", "fridericia formülü qtc"],
+    title: "QTc Hesaplama: Bazett, Fridericia ve Çocuk (Pediatrik) Formülü",
+    description: "QTc hesaplama: QT ve nabızla Bazett, Fridericia, Framingham ve Hodges sonucu; erkek, kadın ve çocuk (pediatrik) normal aralıkları kaynaklı. Tanı aracı değildir.",
+    keywords: ["qtc hesaplama", "qtc hesapla", "qtc hesaplama formülü", "qtc hesaplama bazett", "qtc hesaplama pediatrik", "qtc hesaplama ekg", "fridericia formülü qtc"],
     path: "/saglik-spor/qtc-hesaplama",
 })
 
@@ -20,7 +20,7 @@ export default function QtcPage() {
             <JsonLd
                 data={calculatorSchema({
                     name: "QTc Hesaplama",
-                    description: "Bazett ve Fridericia formülleri ile QTc (Düzeltilmiş QT) hesaplama aracı. EKG analizi için nabız ve QT aralığına göre QTc değerini bulun.",
+                    description: "Bazett, Fridericia, Framingham ve Hodges formülleriyle QTc (düzeltilmiş QT) hesaplama; erkek, kadın ve çocuk (1–15 yaş) eşikleri. Tanı aracı değildir.",
                     path: "/saglik-spor/qtc-hesaplama",
                     applicationCategory: "HealthApplication",
                 })}
@@ -32,7 +32,12 @@ export default function QtcPage() {
 
             <div className="mb-8">
                 <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">QTc (Düzeltilmiş QT) Hesaplama</h1>
-                <p className="text-slate-600 dark:text-slate-400">EKG'den elde edilen QT aralığı ve nabız değerinizi girerek düzeltilmiş sonucu öğrenin.</p>
+                <p className="text-slate-600 dark:text-slate-400">
+                    QTc, QT aralığının kalp hızına göre düzeltilmiş hâlidir. En yaygın yöntem Bazett formülüdür:
+                    QTc = QT ÷ √RR, burada RR = 60 ÷ nabız (saniye). QT&apos;yi milisaniye ve nabzı girin; araç dört
+                    formülün sonucunu ve yetişkin erkek, kadın ya da çocuk için kaynaklı normal aralığı gösterir.
+                    Tanı aracı değildir.
+                </p>
             </div>
 
             <QtcCalculator />
@@ -57,23 +62,42 @@ export default function QtcPage() {
                 />
 
                 <h2>Bazett, Fridericia ve Diğer Formüller</h2>
+                <p>
+                    Dört formülde de RR aralığı saniye cinsindendir (RR = 60 ÷ nabız). QT milisaniye girildiğinde
+                    sonuç doğrudan milisaniye çıkar. Nabız tam 60 olduğunda RR 1 saniyedir ve dört formül de
+                    QT&apos;yi değiştirmez.
+                </p>
                 <div className="table-scroll">
                     <table>
                         <thead>
-                            <tr><th>Formül</th><th>Denklem</th><th>Ne zaman tercih edilir?</th></tr>
+                            <tr><th>Formül</th><th>Denklem (QT ve QTc ms, RR saniye)</th><th>Ne zaman bakılır?</th></tr>
                         </thead>
                         <tbody>
-                            <tr><td>Bazett</td><td>QT ÷ √RR</td><td>En yaygın; 60-100 atım/dk aralığında güvenilir</td></tr>
-                            <tr><td>Fridericia</td><td>QT ÷ ∛RR</td><td>Taşikardi ve bradikardide daha isabetli</td></tr>
-                            <tr><td>Framingham</td><td>QT + 0,154 × (1 − RR)</td><td>Popülasyon çalışmalarında</td></tr>
-                            <tr><td>Hodges</td><td>QT + 1,75 × (nabız − 60)</td><td>Geniş hız aralığında stabil</td></tr>
+                            <tr><td>Bazett (1920)</td><td>QT ÷ √RR</td><td>En yaygın; nabız 60–100 aralığında yeterli kabul edilir</td></tr>
+                            <tr><td>Fridericia (1920)</td><td>QT ÷ ∛RR</td><td>Nabız 60&apos;ın altında ya da 100&apos;ün üstündeyse</td></tr>
+                            <tr><td>Framingham (Sagie, 1992)</td><td>QT + 154 × (1 − RR)</td><td>Nabız 60–100 dışında; doğrusal düzeltme</td></tr>
+                            <tr><td>Hodges</td><td>QT + 1,75 × (nabız − 60)</td><td>Doğrusal düzeltme; karşılaştırma için</td></tr>
                         </tbody>
                     </table>
                 </div>
                 <p>
-                    Bazett formülü hızlı kalp atışlarında QTc&apos;yi olduğundan yüksek, yavaş atışlarda düşük
-                    gösterme eğilimindedir. Nabız 60&apos;ın altında veya 100&apos;ün üzerindeyse Fridericia
-                    sonucunu da değerlendirmek yerinde olur.
+                    Bazett formülü 100 atım/dk üstünde QTc&apos;yi olduğundan uzun, 60 atım/dk altında olduğundan
+                    kısa gösterir (LITFL). Bu yüzden araç, nabız bu aralığın dışındaysa Fridericia ve Framingham
+                    sonucuna da bakmanızı hatırlatır. Framingham formülü kaynaklarda saniye ile
+                    &quot;QT + 0,154 × (1 − RR)&quot; olarak yazılır; milisaniyede katsayı 154 olur.
+                </p>
+
+                <h2>Çocuklarda (Pediatrik) QTc Nasıl Hesaplanır?</h2>
+                <p>
+                    Çocuklar için ayrı, standart bir &quot;pediatrik QTc formülü&quot; yoktur. Hesap yetişkindeki gibi
+                    yapılır; en sık Bazett kullanılır. Değişen, sonucun karşılaştırıldığı aralıktır: 1–15 yaş
+                    için 440 ms altı normal, 440–460 ms sınırda, 460 ms üstü uzun kabul edilir (Med J Aust 2017).
+                </p>
+                <p>
+                    Çocuklarda nabız çoğu zaman 100&apos;ün üzerindedir. Bu hızlarda Bazett QTc&apos;yi uzun gösterme
+                    eğiliminde olduğu için Fridericia sonucunu yan yana görmek yararlıdır. Yenidoğan ve bebeklerde
+                    QT değerleri günlere göre değiştiğinden bu aracın çocuk aralığı 1–15 yaşı kapsar; daha küçük
+                    yaşlar için çocuk kardiyoloğunun değerlendirmesi gerekir.
                 </p>
 
                 <h2>Adım Adım Örnek QTc Hesabı</h2>
@@ -86,21 +110,30 @@ export default function QtcPage() {
                     <li>QTc (Fridericia) = 0,40 ÷ ∛0,80 = <strong>431 ms</strong></li>
                 </ol>
 
-                <h2>Normal QTc Değerleri</h2>
+                <h2>Normal QTc Değerleri (Erkek, Kadın, Çocuk)</h2>
                 <div className="table-scroll">
                     <table>
                         <thead>
                             <tr><th>Grup</th><th>Normal</th><th>Sınırda</th><th>Uzun</th></tr>
                         </thead>
                         <tbody>
-                            <tr><td>Erkek</td><td>&lt; 430 ms</td><td>430 – 450 ms</td><td>&gt; 450 ms</td></tr>
-                            <tr><td>Kadın</td><td>&lt; 450 ms</td><td>450 – 470 ms</td><td>&gt; 470 ms</td></tr>
+                            <tr><td>Yetişkin erkek</td><td>&lt; 430 ms</td><td>430 – 450 ms</td><td>&gt; 450 ms</td></tr>
+                            <tr><td>Yetişkin kadın</td><td>&lt; 450 ms</td><td>450 – 470 ms</td><td>&gt; 470 ms</td></tr>
+                            <tr><td>Çocuk (1–15 yaş)</td><td>&lt; 440 ms</td><td>440 – 460 ms</td><td>&gt; 460 ms</td></tr>
                         </tbody>
                     </table>
                 </div>
+                <p className="text-sm">
+                    Kaynak: Waddell-Smith KE, Gow RM, Skinner JR. How to measure a QT interval. Med J Aust
+                    2017;207(3):107-110 (Box 5). Aynı kaynak, uzun QT sendromu tanısı için QTc&apos;nin iki ayrı
+                    EKG&apos;de 500 ms&apos;yi aşmasını ya da belirti varlığında 480 ms&apos;yi aşmasını ölçüt olarak verir;
+                    tanı yalnızca hekim tarafından konur.
+                </p>
                 <p>
-                    500 ms ve üzeri değerler, ventriküler aritmi riskinin belirgin arttığı eşik olarak kabul
-                    edilir ve acil değerlendirme gerektirir.
+                    500 ms üzerindeki QTc, torsades de pointes denen ritim bozukluğu riskinin arttığı değer olarak
+                    bilinir ve hekime hemen danışılmalıdır. 350 ms altı değerler anormal kısa kabul edilir (LITFL).
+                    Sınırda bir sonuç tek başına bir şey söylemez; kaynaklar sınırda durumlarda birkaç gün ya da
+                    hafta arayla tekrar EKG çekilmesini önerir.
                 </p>
 
                 <h2>QT Uzamasına Yol Açan Nedenler</h2>
@@ -135,17 +168,27 @@ export default function QtcPage() {
                         {
                             question: "Normal QTc değeri kaçtır?",
                             answer:
-                                "Erkeklerde 430 ms, kadınlarda 450 ms altı normal kabul edilir. Erkeklerde 450 ms, kadınlarda 470 ms üzeri uzun QT olarak değerlendirilir.",
+                                "Erkeklerde 430 ms, kadınlarda 450 ms, 1–15 yaş çocuklarda 440 ms altı normal kabul edilir. Erkeklerde 450 ms, kadınlarda 470 ms, çocuklarda 460 ms üzeri uzun QT olarak değerlendirilir (Med J Aust 2017).",
+                        },
+                        {
+                            question: "Çocuklarda QTc hangi formülle hesaplanır?",
+                            answer:
+                                "Ayrı bir pediatrik formül yoktur; çoğunlukla Bazett kullanılır ve sonuç çocuk aralığıyla (440 ms altı normal, 460 ms üstü uzun) karşılaştırılır. Nabız yüksekse Fridericia sonucuna da bakılır.",
+                        },
+                        {
+                            question: "QTc hesaplama formülünde QT saniye mi milisaniye mi girilir?",
+                            answer:
+                                "Bazett ve Fridericia'da QT'yi milisaniye, RR'yi saniye girerseniz sonuç milisaniye çıkar. RR'yi milisaniye girmek sonucu yanlış yapar. Bu araç QT'yi ms, nabzı atım/dk olarak alır ve RR'yi kendisi hesaplar.",
                         },
                         {
                             question: "Bazett mi Fridericia mı kullanmalıyım?",
                             answer:
-                                "Kalp hızı 60-100 arasındaysa Bazett yeterlidir. Taşikardi veya bradikardi varsa Fridericia formülü daha isabetli sonuç verir; ikisini birlikte değerlendirmek yaygın uygulamadır.",
+                                "Kalp hızı 60-100 arasındaysa Bazett yeterli kabul edilir. Nabız 60'ın altında ya da 100'ün üstündeyse Bazett sapar; Fridericia veya Framingham sonucuna da bakılır. Hangi sonucun esas alınacağına hekim karar verir.",
                         },
                         {
                             question: "QTc 500 ms ne anlama gelir?",
                             answer:
-                                "500 ms ve üzeri, ventriküler aritmi riskinin belirgin arttığı eşiktir ve acil tıbbi değerlendirme gerektirir. Bu bir tanı değil, uyarı sinyalidir.",
+                                "500 ms üzeri QTc, torsades de pointes riskinin arttığı değer olarak bilinir ve hekime hemen danışılmalıdır. Bu bir tanı değil, uyarı sinyalidir.",
                         },
                         {
                             question: "RR aralığı nedir?",
@@ -163,13 +206,29 @@ export default function QtcPage() {
                     <li><Link href="/saglik-spor">Tüm sağlık ve spor hesaplayıcıları</Link></li>
                 </ul>
 
+                <h2>Kaynaklar</h2>
+                <ul className="text-sm">
+                    <li>
+                        Waddell-Smith KE, Gow RM, Skinner JR. How to measure a QT interval. <em>Med J Aust</em>
+                        2017;207(3):107-110.{" "}
+                        <a href="https://www.mja.com.au/journal/2017/207/3/how-measure-qt-interval" target="_blank" rel="noopener">mja.com.au</a>
+                        {" "}(erkek, kadın, çocuk aralıkları; Bazett&apos;in nabızla sapması)
+                    </li>
+                    <li>
+                        LITFL ECG Library: QT Interval.{" "}
+                        <a href="https://litfl.com/qt-interval-ecg-library/" target="_blank" rel="noopener">litfl.com</a>
+                        {" "}(Bazett, Fridericia, Framingham, Hodges denklemleri; 350 ve 500 ms eşikleri)
+                    </li>
+                    <li>
+                        Sagie A, Larson MG, Goldberg RJ ve ark. An improved method for adjusting the QT interval for
+                        heart rate (the Framingham Heart Study). <em>Am J Cardiol</em> 1992;70(7):797-801.
+                    </li>
+                </ul>
+
                 <p className="text-sm">
-                    <strong>Önemli:</strong> Bu araç bilgilendirme amaçlıdır ve tıbbi tanı koymaz. EKG
-                    yorumunu yalnızca hekiminiz yapabilir. Ayrıntılı bilgi için{" "}
-                    <a href="https://www.who.int/health-topics/cardiovascular-diseases" target="_blank" rel="noopener">
-                        Dünya Sağlık Örgütü — Kardiyovasküler Hastalıklar
-                    </a>{" "}
-                    sayfasına bakabilirsiniz.
+                    <strong>Önemli:</strong> Bu araç tanı aracı değildir ve bilgilendirme amaçlıdır. QT ölçümü ve
+                    EKG yorumu yalnızca hekim tarafından yapılır; ilaç başlamak, bırakmak ya da dozunu değiştirmek
+                    için sonuca göre karar vermeyin, hekiminize danışın.
                 </p>
             </article>
         </div>
