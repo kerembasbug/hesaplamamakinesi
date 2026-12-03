@@ -7,7 +7,7 @@
  */
 
 import { convert, type Unit, type UnitCategory } from "@/lib/units/registry"
-import { formatResult, formatShort, trNumber } from "@/lib/units/format"
+import { feetInchShort, feetInchText, formatResult, formatShort, trNumber } from "@/lib/units/format"
 import type { Pair } from "@/lib/units/pairs"
 
 export type UnitContext = {
@@ -97,6 +97,18 @@ export function unitTitleLabel(unit: Unit): string {
     return unit.kisaltma.charAt(0).toLocaleUpperCase("tr-TR") + unit.kisaltma.slice(1)
 }
 
+/**
+ * cm → feet çifti boy ölçüsü olarak aranır ("170 cm kaç feet"): cevap feet+inç
+ * biçiminde verilir ve her sayfa kendi 5 cm'lik aralığının tablosunu taşır.
+ */
+export function isBoyPair(pair: Pick<Pair, "kategori" | "from" | "to">): boolean {
+    return pair.kategori === "uzunluk" && pair.from === "cm" && pair.to === "feet"
+}
+
+/** Boy tablosu aralığı (hub sayfasındaki tam tablo, 1 cm adımlı). */
+export const BOY_TABLO_MIN = 150
+export const BOY_TABLO_MAX = 200
+
 /** Sayfanın odak kelimesi. Başlık, açıklama ve ilk paragrafta aynen geçer. */
 export function focusKeyword(ctx: UnitContext, value: number): string {
     return `${trNumber(value)} ${ctx.from.kisaltma} kaç ${ctx.to.kisaltma}`
@@ -112,11 +124,16 @@ export function valueTitle(ctx: UnitContext, value: number): string {
  */
 export function valueSeoTitle(ctx: UnitContext, value: number): string {
     const result = convert(ctx.category, ctx.from, ctx.to, value)
+    // Boy sayfaları: aranan cevap "5 ft 7 in" biçimidir; ondalık feet ikincil.
+    if (isBoyPair(ctx.pair)) return `${valueTitle(ctx, value)} = ${feetInchShort(value)} (${formatShort(result)} ft)`
     return `${valueTitle(ctx, value)} = ${formatShort(result)} ${ctx.to.kisaltma}`
 }
 
 export function valueDescription(ctx: UnitContext, value: number): string {
     const result = convert(ctx.category, ctx.from, ctx.to, value)
+    if (isBoyPair(ctx.pair)) {
+        return `${trNumber(value)} cm kaç feet eder? Cevap: ${feetInchText(value)} (${feetInchShort(value)}), ondalık olarak ${formatShort(result)} feet. ${trNumber(value)}–${trNumber(value + 4)} cm arası boy tablosu ve çevirici.`
+    }
     const base = `${trNumber(value)} ${ctx.from.kisaltma} kaç ${ctx.to.kisaltma} eder? Cevap: ${formatShort(result)} ${ctx.to.kisaltma}. Formül, adım adım hesap, dönüşüm tablosu ve ücretsiz ${ctx.from.ad}–${ctx.to.ad} çevirici bu sayfada.`
 
     // Kısa birim adlarında (feet→metre gibi) açıklama 120 karakterin altında

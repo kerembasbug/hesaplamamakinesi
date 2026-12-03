@@ -8,7 +8,7 @@ import { PairConverter } from "@/components/calculators/converter/pair-converter
 import { buildMetadata } from "@/lib/seo"
 import { calculatorSchema, faqSchema, howToSchema } from "@/lib/schema"
 import { convert, unitSymbol } from "@/lib/units/registry"
-import { formatResult, formatShort, trNumber } from "@/lib/units/format"
+import { feetInchShort, feetInchText, formatResult, formatShort, trNumber } from "@/lib/units/format"
 import { DIAGRAM_HEIGHT, DIAGRAM_WIDTH } from "@/lib/units/diagram"
 import { relatedPairs, reversePair } from "@/lib/units/pairs"
 import {
@@ -21,12 +21,15 @@ import {
 } from "@/lib/units/routes"
 import {
     authoritySource,
+    BOY_TABLO_MAX,
+    BOY_TABLO_MIN,
     faqItems,
     formulaText,
     howToSteps,
     hubDescription,
     hubFaqItems,
     hubTitle,
+    isBoyPair,
     isLinear,
     MUTFAK_OLCU_URL,
     mutfakOlcuNotu,
@@ -109,6 +112,9 @@ function ValuePage({ resolved, slug }: { resolved: Extract<Resolved, { type: "va
     const reverseFactor = convert(category, to, from, 1)
     const title = valueTitle(ctx, value)
     const mutfakNotu = mutfakOlcuNotu(slug)
+    const boy = isBoyPair(pair)
+    // Boy sayfalarının kendine ait 5 cm'lik aralığı (170 → 170–174 cm).
+    const boyAraligi = boy ? [0, 1, 2, 3, 4].map((d) => value + d) : []
 
     return (
         <div className="max-w-4xl mx-auto">
@@ -140,16 +146,32 @@ function ValuePage({ resolved, slug }: { resolved: Extract<Resolved, { type: "va
                 <p className="text-sm font-medium uppercase tracking-wide text-indigo-700 dark:text-indigo-300">
                     Kısa cevap
                 </p>
-                <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
-                    {trNumber(value)} {unitSymbol(from)} = {formatResult(result)} {unitSymbol(to)}
-                </p>
-                <p className="mt-2 text-slate-600 dark:text-slate-400">
-                    <strong>
-                        {trNumber(value)} {from.kisaltma} kaç {to.kisaltma}
-                    </strong>{" "}
-                    sorusunun cevabı {formatResult(result)} {to.kisaltma}&apos;dir. Günlük kullanımda{" "}
-                    {formatShort(result)} {to.kisaltma} olarak yuvarlayabilirsiniz.
-                </p>
+                {boy ? (
+                    <>
+                        <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
+                            {trNumber(value)} cm = {feetInchShort(value)}
+                        </p>
+                        <p className="mt-2 text-slate-600 dark:text-slate-400">
+                            <strong>{trNumber(value)} cm kaç feet</strong> sorusunun cevabı{" "}
+                            <strong>{feetInchText(value)}</strong>&apos;tir. Ondalık olarak{" "}
+                            {formatResult(result)} feet ({formatShort(result)} ft) eder; ondalık kısım inç
+                            değildir.
+                        </p>
+                    </>
+                ) : (
+                    <>
+                        <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
+                            {trNumber(value)} {unitSymbol(from)} = {formatResult(result)} {unitSymbol(to)}
+                        </p>
+                        <p className="mt-2 text-slate-600 dark:text-slate-400">
+                            <strong>
+                                {trNumber(value)} {from.kisaltma} kaç {to.kisaltma}
+                            </strong>{" "}
+                            sorusunun cevabı {formatResult(result)} {to.kisaltma}&apos;dir. Günlük kullanımda{" "}
+                            {formatShort(result)} {to.kisaltma} olarak yuvarlayabilirsiniz.
+                        </p>
+                    </>
+                )}
             </div>
 
             <PairConverter
@@ -160,6 +182,44 @@ function ValuePage({ resolved, slug }: { resolved: Extract<Resolved, { type: "va
             />
 
             <article className="prose prose-slate dark:prose-invert mt-12 max-w-none">
+                {boy && (
+                    <>
+                        <h2>
+                            {trNumber(value)}–{trNumber(value + 4)} cm Arası Boylar Feet ve İnç Olarak
+                        </h2>
+                        <p>
+                            Boyunuz {trNumber(value)} ile {trNumber(value + 4)} cm arasındaysa feet-inç karşılığı
+                            aşağıdadır. {BOY_TABLO_MIN}–{BOY_TABLO_MAX} cm aralığının tamamı için{" "}
+                            <Link href={`${hubPath(pair)}#boy-tablosu`}>
+                                {BOY_TABLO_MIN}–{BOY_TABLO_MAX} cm boy tablosu
+                            </Link>{" "}
+                            sayfasına bakın.
+                        </p>
+                        <div className="table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Boy (cm)</th>
+                                        <th>Feet ve inç</th>
+                                        <th>Ondalık feet</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {boyAraligi.map((cm) => (
+                                        <tr key={cm}>
+                                            <td>{cm === value ? <strong>{trNumber(cm)} cm</strong> : `${trNumber(cm)} cm`}</td>
+                                            <td>
+                                                {feetInchShort(cm)} ({feetInchText(cm)})
+                                            </td>
+                                            <td>{formatShort(convert(category, from, to, cm))} ft</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </>
+                )}
+
                 <h2>
                     {trNumber(value)} {unitTitleLabel(from)} Kaç {unitTitleLabel(to)} Eder?
                 </h2>
@@ -243,7 +303,9 @@ function ValuePage({ resolved, slug }: { resolved: Extract<Resolved, { type: "va
                                 </td>
                                 <td>
                                     <strong>
-                                        {formatResult(result)} {unitSymbol(to)}
+                                        {boy
+                                            ? `${feetInchShort(value)} (${formatShort(result)} ft)`
+                                            : `${formatResult(result)} ${unitSymbol(to)}`}
                                     </strong>
                                 </td>
                                 <td>Bu sayfa</td>
@@ -254,7 +316,9 @@ function ValuePage({ resolved, slug }: { resolved: Extract<Resolved, { type: "va
                                         {trNumber(v)} {unitSymbol(from)}
                                     </td>
                                     <td>
-                                        {formatResult(convert(category, from, to, v))} {unitSymbol(to)}
+                                        {boy
+                                            ? `${feetInchShort(v)} (${formatShort(convert(category, from, to, v))} ft)`
+                                            : `${formatResult(convert(category, from, to, v))} ${unitSymbol(to)}`}
                                     </td>
                                     <td>
                                         <Link href={valuePath(pair, v)}>
@@ -446,6 +510,8 @@ function HubPage({ resolved, slug }: { resolved: Extract<Resolved, { type: "hub"
                     </table>
                 </div>
 
+                {isBoyPair(pair) && <BoyTablosu pair={pair} />}
+
                 <h2>Görsel Skala</h2>
                 <img
                     src={`/gorseller/birim/${slug}.svg`}
@@ -503,5 +569,50 @@ function HubPage({ resolved, slug }: { resolved: Extract<Resolved, { type: "hub"
                 </p>
             </article>
         </div>
+    )
+}
+
+/* ------------------------------------------------- cm → feet: 150–200 cm boy tablosu */
+
+function BoyTablosu({ pair }: { pair: Extract<Resolved, { type: "hub" }>["pair"] }) {
+    const satirlar: number[] = []
+    for (let cm = BOY_TABLO_MIN; cm <= BOY_TABLO_MAX; cm++) satirlar.push(cm)
+
+    return (
+        <>
+            <h2 id="boy-tablosu">
+                {BOY_TABLO_MIN}–{BOY_TABLO_MAX} cm Boy Tablosu (Feet ve İnç)
+            </h2>
+            <p>
+                Boyunuzu santimetre olarak bulun; feet-inç karşılığı yanında yazar. Feet-inç değeri en yakın inçe
+                yuvarlanmıştır. Bağlantılı satırlar o boyun ayrıntılı hesap sayfasına gider.
+            </p>
+            <div className="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Boy (cm)</th>
+                            <th>Feet ve inç</th>
+                            <th>Ondalık feet</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {satirlar.map((cm) => (
+                            <tr key={cm}>
+                                <td>
+                                    {pair.degerler.includes(cm) ? (
+                                        <Link href={valuePath(pair, cm)}>{trNumber(cm)} cm kaç feet</Link>
+                                    ) : (
+                                        `${trNumber(cm)} cm`
+                                    )}
+                                </td>
+                                <td>{feetInchShort(cm)}</td>
+                                <td>{trNumber(cm / 30.48, 2)} ft</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+        </>
     )
 }

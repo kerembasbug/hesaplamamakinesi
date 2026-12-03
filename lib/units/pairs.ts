@@ -23,6 +23,8 @@ export type Pair = {
     ekSorular?: (value: number, result: number) => { question: string; answer: string }[]
 }
 
+import { cmToFeetInch } from "@/lib/units/format"
+
 const fmt = (n: number, digits = 2) =>
     n.toLocaleString("tr-TR", { maximumFractionDigits: digits, minimumFractionDigits: 0 })
 
@@ -33,9 +35,8 @@ export const pairs: Pair[] = [
         from: "cm",
         to: "feet",
         degerler: [150, 155, 160, 165, 170, 175, 180, 185, 190, 195, 200],
-        gunlukHayat: (v, r) => {
-            const feetInt = Math.floor(r)
-            const inches = Math.round((r - feetInt) * 12)
+        gunlukHayat: (v) => {
+            const { feet: feetInt, inches } = cmToFeetInch(v)
             const boyNotu =
                 v < 160
                     ? "Bu boy, Türkiye'de yetişkin kadın ortalamasının altında kalır."
@@ -45,6 +46,15 @@ export const pairs: Pair[] = [
                         ? "Bu boy, Türkiye'de yetişkin erkek ortalamasına yakındır."
                         : "Bu boy, Türkiye ortalamasının belirgin şekilde üzerindedir ve çoğu kapı boşluğuna (genellikle 200 cm) yaklaşır."
             return `${v} santimetre, İngilizce konuşulan ülkelerde ${feetInt} feet ${inches} inç şeklinde okunur. ${boyNotu} Pasaport başvurusu, yurt dışı iş başvurusu veya uluslararası spor lisansı gibi belgelerde boy alanı feet-inç isterse ${v} cm yerine ${feetInt}'${inches}" yazmanız gerekir. Havacılıkta ve inşaat projelerinde de aynı dönüşüm kullanılır.`
+        },
+        ekSorular: (v, r) => {
+            const { feet, inches } = cmToFeetInch(v)
+            return [
+                {
+                    question: `${v} cm kaç feet kaç inç?`,
+                    answer: `${v} cm, ${feet} feet ${inches} inçtir (${feet}'${inches}"). Ondalık olarak ${fmt(r)} feet eder; "${fmt(r)} feet" ifadesindeki ondalık kısım inç değildir, ${feet} feet ${inches} inç olarak okunur.`,
+                },
+            ]
         },
     },
     {
