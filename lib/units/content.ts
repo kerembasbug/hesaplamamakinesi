@@ -142,6 +142,40 @@ export function valueDescription(ctx: UnitContext, value: number): string {
     return `${base} Anında sonuç alın, kayıt gerekmez.`
 }
 
+/* ---------------------------------------- başlık A/B deneyi, B kalıbı (bkz. deney.ts) */
+
+const SITE_EKI = " | HesaplamaMakinesi"
+const BASLIK_SINIRI = 70
+
+/** B: "10 Mil Kaç km? = 16,09 km · Yakın Değerler Tablosu" (sığmazsa "· Tablo"). */
+export function valueSeoTitleB(ctx: UnitContext, value: number): string {
+    const a = valueSeoTitle(ctx, value)
+    for (const ek of [" · Yakın Değerler Tablosu", " · Tablo"]) {
+        if ((a + ek + SITE_EKI).length <= BASLIK_SINIRI) return a + ek
+    }
+    return a
+}
+
+/**
+ * B: cevap + arama sonucundaki cevap kutusunun vermediği yakın değerler.
+ * "10 mil = 16,09 km. Yakın değerler: 5 mil = 8,05 km, 13 mil = 20,92 km, …"
+ * 160 karakteri aşmayacak kadar komşu değer eklenir.
+ */
+export function valueDescriptionB(ctx: UnitContext, value: number, komsular: number[]): string {
+    const { category, from, to } = ctx
+    const satir = (v: number) => `${trNumber(v)} ${from.kisaltma} = ${formatShort(convert(category, from, to, v))} ${to.kisaltma}`
+    const bas = `${satir(value)}.`
+    const son = " Formül ve ücretsiz çevirici bu sayfada."
+    const eklenen: string[] = []
+    for (const v of komsular) {
+        const aday = `${bas} Yakın değerler: ${[...eklenen, satir(v)].join(", ")}.${son}`
+        if (aday.length > 160) break
+        eklenen.push(satir(v))
+    }
+    const metin = eklenen.length ? `${bas} Yakın değerler: ${eklenen.join(", ")}.${son}` : `${bas}${son}`
+    return metin.length >= 120 ? metin : `${metin} Anında sonuç, kayıt gerekmez.`
+}
+
 export function hubTitle(ctx: UnitContext): string {
     const kisa = `${unitTitleLabel(ctx.from)} ${unitTitleLabel(ctx.to)} Çevirici`
     const uzun = `${ctx.from.ad} ${ctx.to.ad}`

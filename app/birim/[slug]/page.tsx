@@ -11,6 +11,7 @@ import { convert, unitSymbol } from "@/lib/units/registry"
 import { feetInchShort, feetInchText, formatResult, formatShort, trNumber } from "@/lib/units/format"
 import { DIAGRAM_HEIGHT, DIAGRAM_WIDTH } from "@/lib/units/diagram"
 import { relatedPairs, reversePair } from "@/lib/units/pairs"
+import { BASLIK_DENEYI_B } from "@/lib/units/deney"
 import {
     allUnitSlugs,
     hubPath,
@@ -35,7 +36,9 @@ import {
     mutfakOlcuNotu,
     unitTitleLabel,
     valueDescription,
+    valueDescriptionB,
     valueSeoTitle,
+    valueSeoTitleB,
     valueTitle,
 } from "@/lib/units/content"
 
@@ -55,10 +58,14 @@ export async function generateMetadata({ params }: PageProps) {
     const ctx = { category: resolved.category, from: resolved.from, to: resolved.to, pair: resolved.pair }
 
     if (resolved.type === "value") {
-        const title = valueSeoTitle(ctx, resolved.value)
+        // A/B: deney grubu B kalıbını alır; diğer tüm sayfalar (kontrol dahil) A.
+        const deney = BASLIK_DENEYI_B.has(slug)
+        const title = deney ? valueSeoTitleB(ctx, resolved.value) : valueSeoTitle(ctx, resolved.value)
         return buildMetadata({
             title,
-            description: valueDescription(ctx, resolved.value),
+            description: deney
+                ? valueDescriptionB(ctx, resolved.value, neighbourValues(resolved.pair, resolved.value, 2))
+                : valueDescription(ctx, resolved.value),
             keywords: [
                 `${trNumber(resolved.value)} ${resolved.from.kisaltma} kaç ${resolved.to.kisaltma}`,
                 `${resolved.from.kisaltma} ${resolved.to.kisaltma} çevirme`,
