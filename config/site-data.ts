@@ -109,6 +109,12 @@ export const categories: Category[] = [
         icon: Banknote
       },
       {
+        name: "Kira Artış Hesaplama",
+        slug: "kira-artis-hesaplama",
+        description: "TÜFE 12 aylık ortalamaya göre yeni kiranızı hesaplayın",
+        icon: Landmark
+      },
+      {
         name: "İşsizlik Maaşı Hesaplama",
         slug: "issizlik-maasi-hesaplama",
         description: "İşsizlik ödeneği tutarınızı hesaplayın",
