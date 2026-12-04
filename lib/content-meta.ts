@@ -23,7 +23,7 @@ export const CONTENT_UPDATED_AT: Record<string, string> = {
     "/finans/maas-hesaplama": "2026-08-05",
     "/finans/tazminat-hesaplama": "2026-08-05",
     // TÜİK her ay yeni oran açıkladığında lib/kira-artis.ts ile birlikte güncellenir
-    "/finans/kira-artis-hesaplama": "2026-12-21",
+    "/finans/kira-artis-hesaplama": "2026-12-04",
 
     // Yeni programatik birim dönüşüm bölümü
     "/birim": "2026-08-05",
