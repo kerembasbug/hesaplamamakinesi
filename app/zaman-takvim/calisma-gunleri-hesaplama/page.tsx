@@ -36,7 +36,7 @@ export default function CalismaGunleriHesaplamaPage() {
             <WorkdaysCalculator />
 
             <article className="mt-12 prose prose-slate dark:prose-invert max-w-none">
-                <TarifeUyarisi yil={2025} konu="resmî tatil listesi" kaynakAdi="Resmî Gazete" kaynakUrl="https://www.resmigazete.gov.tr/" />
+                <TarifeUyarisi yil={2026} konu="resmî tatil listesi" kaynakAdi="Resmî Gazete" kaynakUrl="https://www.resmigazete.gov.tr/" />
 
                 <h2>Çalışma Günü Nedir?</h2>
                 <p>
@@ -64,7 +64,7 @@ export default function CalismaGunleriHesaplamaPage() {
                     Resmi tatilleri dahil etmek için sonuçtan manuel olarak çıkarmanız gerekir.
                 </p>
 
-                <h2>Türkiye Resmi Tatilleri (2025)</h2>
+                <h2>Türkiye Resmi Tatilleri (2026)</h2>
                 <table>
                     <thead><tr><th>Tatil</th><th>Tarih</th><th>Süre</th></tr></thead>
                     <tbody>

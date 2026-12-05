@@ -29,7 +29,7 @@ export default function MaasFarkiPage() {
             ]} />
 
             <div className="mb-8">
-                <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">15 Günlük Maaş Farkı Hesaplama 2025</h1>
+                <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">15 Günlük Maaş Farkı Hesaplama 2026</h1>
                 <p className="text-slate-600 dark:text-slate-400">Kamu çalışanlarına özel maaş katsayısı ve zam farkı hesaplayıcı.</p>
             </div>
 
@@ -85,9 +85,9 @@ export default function MaasFarkiPage() {
                     içinde, bazıları ise takip eden ayda öder.
                 </p>
 
-                <h2>2025 Yılı Memur Maaş Zam Oranları</h2>
+                <h2>2026 Yılı Memur Maaş Zam Oranları</h2>
                 <p>
-                    2025 yılı için memur maaş zam oranları toplu sözleşme görüşmeleri sonucunda belirlenir.
+                    2026 yılı için memur maaş zam oranları toplu sözleşme görüşmeleri sonucunda belirlenir.
                     Ocak ve Temmuz zamları ayrı ayrı açıklanır ve enflasyon farkı da eklenebilir.
                 </p>
 

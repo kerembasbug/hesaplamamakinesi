@@ -10,7 +10,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 
 type DocumentType = "contract" | "salary" | "tender" | "receipt" | "custom"
 
-// 2024 Damga Vergisi Oranları
+// 2026 Damga Vergisi Oranları (lib/constants/tr-2026.ts ile aynı)
 const stampTaxRates: Record<DocumentType, { rate: number; description: string }> = {
     contract: { rate: 0.00948, description: "Sözleşmeler (binde 9.48)" },
     salary: { rate: 0.00759, description: "Ücret ödemeleri (binde 7.59)" },
@@ -215,7 +215,7 @@ export function StampTaxCalculator() {
                     <div className="flex items-start gap-3">
                         <FileText className="h-5 w-5 text-violet-500 mt-0.5" />
                         <div className="text-sm text-slate-600 dark:text-slate-400">
-                            <p className="font-medium text-slate-900 dark:text-white mb-2">Damga Vergisi Oranları (2024)</p>
+                            <p className="font-medium text-slate-900 dark:text-white mb-2">Damga Vergisi Oranları (2026)</p>
                             <ul className="space-y-1">
                                 <li>• Sözleşmeler, taahhütnameler: Binde 9.48</li>
                                 <li>• Maaş, ücret, ikramiye: Binde 7.59</li>

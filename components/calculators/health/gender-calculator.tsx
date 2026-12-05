@@ -75,7 +75,7 @@ export function GenderCalculator() {
                             <Baby className="h-7 w-7" />
                         </div>
                         <div>
-                            <CardTitle className="text-2xl">Cinsiyet Hesaplama 2025</CardTitle>
+                            <CardTitle className="text-2xl">Cinsiyet Hesaplama 2026</CardTitle>
                             <CardDescription className="text-pink-100">
                                 Çin Takvimi ile bebek cinsiyeti tahmini
                             </CardDescription>

@@ -8,7 +8,7 @@ import { GuncellemeNotu } from "@/components/content/vergi-tablolari"
 export const metadata = buildMetadata({
     title: "Tazminat Hesaplama - Kıdem ve İhbar",
     description: "Kıdem ve ihbar tazminatı hesaplama aracı. Brüt maaş ve çalışma sürenize göre alacağınız tazminatı 2026 kıdem tavanıyla güncel olarak hesaplayın.",
-    keywords: ["tazminat hesaplama", "kıdem tazminatı hesaplama", "ihbar tazminatı hesaplama", "işten ayrılma tazminatı", "kıdem tazminatı 2025", "işçi hakları"],
+    keywords: ["tazminat hesaplama", "kıdem tazminatı hesaplama", "ihbar tazminatı hesaplama", "işten ayrılma tazminatı", "kıdem tazminatı 2026", "işçi hakları"],
     path: "/finans/tazminat-hesaplama",
 })
 
@@ -56,7 +56,7 @@ export default function TazminatHesaplamaPage() {
                     <li>İş sözleşmesinin işveren tarafından feshi (haklı fesih hariç)</li>
                 </ul>
 
-                <h2>2025 Kıdem Tazminatı Tavanı</h2>
+                <h2>2026 Kıdem Tazminatı Tavanı</h2>
                 <p>
                     Kıdem tazminatı tavanı, devlet memurlarına ödenen en yüksek emekli ikramiyesine göre belirlenir.
                     2026 yılının ikinci yarısı (1 Temmuz – 31 Aralık) için tavan tutarı <strong>73.729,87 TL</strong>, ilk yarısı için <strong>64.948,77 TL</strong>&apos;dir. Brüt maaşınız bu tutarın
