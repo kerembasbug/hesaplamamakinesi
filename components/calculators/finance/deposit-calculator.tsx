@@ -8,6 +8,10 @@ import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Separator } from "@/components/ui/separator"
+import { MEVDUAT_STOPAJI, mevduatStopajOrani, mevduatStopajiSuresiDoldu } from "@/lib/constants/tr-2026"
+
+const yuzde = (oran: number) => `%${(oran * 100).toLocaleString("tr-TR", { maximumFractionDigits: 1 })}`
+const SON_GUN = new Date(`${MEVDUAT_STOPAJI.gecerlilikSonu}T00:00:00`).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })
 
 type TermType = "30" | "60" | "90" | "180" | "365"
 
@@ -16,6 +20,7 @@ interface CalculationResult {
     taxAmount: number
     netInterest: number
     maturityAmount: number
+    taxRate: number
 }
 
 export function DepositCalculator() {
@@ -37,7 +42,7 @@ export function DepositCalculator() {
 
         // Simple interest calculation: I = P * r * t
         const grossInterest = (p * (annualRate / 100) * days) / 365
-        const taxRate = 0.15 // 15% stopaj
+        const taxRate = mevduatStopajOrani(days)
         const taxAmount = grossInterest * taxRate
         const netInterest = grossInterest - taxAmount
         const maturityAmount = p + netInterest
@@ -46,7 +51,8 @@ export function DepositCalculator() {
             grossInterest: Math.round(grossInterest * 100) / 100,
             taxAmount: Math.round(taxAmount * 100) / 100,
             netInterest: Math.round(netInterest * 100) / 100,
-            maturityAmount: Math.round(maturityAmount * 100) / 100
+            maturityAmount: Math.round(maturityAmount * 100) / 100,
+            taxRate,
         })
     }, [principal, rate, termDays])
 
@@ -192,7 +198,7 @@ export function DepositCalculator() {
 
                             <div className="flex items-center justify-between p-4 rounded-lg bg-red-50 dark:bg-red-900/20">
                                 <div>
-                                    <p className="text-sm text-red-600 dark:text-red-400">Stopaj (%15)</p>
+                                    <p className="text-sm text-red-600 dark:text-red-400">Stopaj ({yuzde(result.taxRate)})</p>
                                     <p className="text-xl font-bold text-red-700 dark:text-red-300">
                                         -{formatCurrency(result.taxAmount)}
                                     </p>
@@ -243,8 +249,17 @@ export function DepositCalculator() {
                         <Info className="h-5 w-5 text-blue-500 mt-0.5 flex-shrink-0" />
                         <div className="text-sm text-slate-600 dark:text-slate-400">
                             <p className="font-medium text-slate-900 dark:text-white mb-1">Stopaj Hakkında</p>
-                            <p>Vadeli mevduat faiz gelirlerinden %15 oranında stopaj (vergi kesintisi) yapılmaktadır.
-                                Hesaplanan net faiz tutarı, stopaj düşüldükten sonraki tutardır.</p>
+                            <p>
+                                TL vadeli mevduatta stopaj (vergi kesintisi) vadeye göre değişir: 6 aya kadar{" "}
+                                {yuzde(MEVDUAT_STOPAJI.altiAyaKadar)}, 1 yıla kadar {yuzde(MEVDUAT_STOPAJI.birYilaKadar)}, 1 yıldan uzun{" "}
+                                {yuzde(MEVDUAT_STOPAJI.birYildanUzun)}. Bu oranlar {SON_GUN} tarihine kadar geçerlidir. Net faiz,
+                                stopaj düşüldükten sonraki tutardır.
+                            </p>
+                            {mevduatStopajiSuresiDoldu() && (
+                                <p className="mt-2 font-medium text-amber-700 dark:text-amber-400">
+                                    Bu oranların geçerlilik süresi doldu. Bankanızdan güncel stopaj oranını teyit edin.
+                                </p>
+                            )}
                         </div>
                     </div>
                 </CardContent>

@@ -4,6 +4,17 @@ import { Breadcrumb } from "@/components/layout/breadcrumb"
 import { JsonLd } from "@/components/seo/json-ld"
 import { calculatorSchema } from "@/lib/schema"
 
+import { MEVDUAT_STOPAJI, mevduatStopajOrani } from "@/lib/constants/tr-2026"
+
+const yuzde = (oran: number) => `%${(oran * 100).toLocaleString("tr-TR", { maximumFractionDigits: 1 })}`
+const SON_GUN = new Date(`${MEVDUAT_STOPAJI.gecerlilikSonu}T00:00:00`).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })
+const tlTam = (n: number) => Math.round(n).toLocaleString("tr-TR")
+// Sayfadaki örnek: 100.000 TL, yıllık %45, 90 gün.
+const ORNEK_BRUT = (100000 * 0.45 * 90) / 365
+const ORNEK_ORAN = mevduatStopajOrani(90)
+const ORNEK_STOPAJ = ORNEK_BRUT * ORNEK_ORAN
+const ORNEK_NET = Math.round(ORNEK_BRUT) - Math.round(ORNEK_STOPAJ)
+
 export const metadata = buildMetadata({
     title: "Mevduat Faizi Hesaplama - Vadeli Getiri",
     description: "Vadeli mevduat hesabınızın brüt ve net faiz getirisini, stopaj kesintisini ve vade sonu tutarını hesaplayın. Ücretsiz ve anlık sonuç veren araç.",
@@ -64,26 +75,38 @@ export default function MevduatFaiziHesaplamaPage() {
                     <strong>Brüt Faiz = Anapara × (Yıllık Faiz Oranı / 100) × (Vade Günü / 365)</strong>
                 </p>
                 <p>
-                    Hesaplanan brüt faiz üzerinden %15 oranında stopaj (gelir vergisi kesintisi)
+                    Hesaplanan brüt faiz üzerinden vadeye göre stopaj (gelir vergisi kesintisi)
                     yapılır. Kalan tutar net faiz olarak hesabınıza yansır.
                 </p>
                 <p>
-                    <strong>Net Faiz = Brüt Faiz × 0.85</strong> (yani Brüt Faiz - %15 Stopaj)
+                    <strong>Net Faiz = Brüt Faiz × (1 − Stopaj Oranı)</strong>
+                </p>
+                <table>
+                    <thead><tr><th>TL mevduat vadesi</th><th>Stopaj oranı</th></tr></thead>
+                    <tbody>
+                        <tr><td>Vadesiz ve 6 aya kadar</td><td>{yuzde(MEVDUAT_STOPAJI.altiAyaKadar)}</td></tr>
+                        <tr><td>1 yıla kadar</td><td>{yuzde(MEVDUAT_STOPAJI.birYilaKadar)}</td></tr>
+                        <tr><td>1 yıldan uzun</td><td>{yuzde(MEVDUAT_STOPAJI.birYildanUzun)}</td></tr>
+                    </tbody>
+                </table>
+                <p>
+                    Bu oranlar 11444 sayılı Cumhurbaşkanı Kararı ile {SON_GUN} tarihine kadar uzatılmıştır
+                    (Resmî Gazete, 20 Haziran 2026). Sonrası için yeni karar yayımlanabilir.
                 </p>
                 <p>
                     Örneğin, 100.000 TL&apos;yi %45 yıllık faizle 90 gün vadeli mevduata yatırdığınızda:
                 </p>
                 <ul>
-                    <li>Brüt Faiz = 100.000 × 0.45 × (90/365) = 11.095 TL</li>
-                    <li>Stopaj = 11.095 × 0.15 = 1.664 TL</li>
-                    <li>Net Faiz = 11.095 - 1.664 = 9.431 TL</li>
-                    <li>Vade Sonu Toplam = 100.000 + 9.431 = 109.431 TL</li>
+                    <li>Brüt Faiz = 100.000 × 0,45 × (90/365) = {tlTam(ORNEK_BRUT)} TL</li>
+                    <li>Stopaj = {tlTam(ORNEK_BRUT)} × {yuzde(ORNEK_ORAN)} = {tlTam(ORNEK_STOPAJ)} TL</li>
+                    <li>Net Faiz = {tlTam(ORNEK_BRUT)} − {tlTam(ORNEK_STOPAJ)} = {tlTam(ORNEK_NET)} TL</li>
+                    <li>Vade Sonu Toplam = 100.000 + {tlTam(ORNEK_NET)} = {tlTam(100000 + ORNEK_NET)} TL</li>
                 </ul>
 
                 <h2>Stopaj Nedir ve Neden Kesilir?</h2>
                 <p>
                     Stopaj, mevduat faizi gelirleri üzerinden kaynağında kesilen vergidir. Banka,
-                    hesaplanan faizi hesabınıza yatırmadan önce %15 oranında stopaj kesintisi yapar
+                    hesaplanan faizi hesabınıza yatırmadan önce vadeye göre stopaj kesintisi yapar
                     ve bu tutarı devlete öder. Bu sayede:
                 </p>
                 <ul>
@@ -144,8 +167,8 @@ export default function MevduatFaiziHesaplamaPage() {
 
                 <h3>Döviz mevduatında stopaj oranı aynı mı?</h3>
                 <p>
-                    Hayır, döviz mevduat hesaplarında stopaj oranı %18&apos;dir (TL mevduatta %15).
-                    Bu fark, TL tasarrufu teşvik etmek amacıyla uygulanmaktadır.
+                    Hayır. Döviz mevduatına TL mevduattan farklı oranlar uygulanır; yukarıdaki tablo ve
+                    hesaplayıcı yalnız TL mevduat içindir. Döviz hesabınız için güncel oranı bankanızdan öğrenin.
                 </p>
 
                 <h3>Kur korumalı mevduat (KKM) nasıl çalışır?</h3>
