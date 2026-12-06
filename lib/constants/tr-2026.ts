@@ -206,6 +206,44 @@ export const ISSIZLIK_MAASI = {
     kaynak: KAYNAKLAR.csgb,
 } as const
 
+/* ------------------------------------------------------------ MEVDUAT STOPAJI */
+
+/**
+ * TL mevduat faizine uygulanan stopaj (GVK geçici 67, 2006/10731 sayılı Karar).
+ * Oranlar 10041 sayılı Cumhurbaşkanı Kararı (Temmuz 2025) ile belirlendi;
+ * 11444 sayılı Karar (RG 20.06.2026, sayı 33286) ile 31.12.2026'ya uzatıldı.
+ * Döviz mevduatı farklı oranlara tabidir; bu tablo yalnız TL içindir.
+ *
+ * gecerlilikSonu geçince yeni Karar'a bakılmalı: sayfa o tarihten sonra
+ * kullanıcıya uyarı gösterir.
+ */
+export const MEVDUAT_STOPAJI = {
+    /** Vadesiz, ihbarlı ve 6 aya kadar (6 ay dahil) vadeli. */
+    altiAyaKadar: 0.175,
+    /** 1 yıla kadar (1 yıl dahil) vadeli. */
+    birYilaKadar: 0.15,
+    /** 1 yıldan uzun vadeli. */
+    birYildanUzun: 0.1,
+    gecerlilikSonu: "2026-12-31",
+    kaynak: KAYNAKLAR.resmiGazete,
+} as const
+
+/**
+ * Vade gününe göre stopaj oranı. "6 ay" bankada 181–184 gün sürebildiği için
+ * sınırlar 184 ve 366 gün alındı.
+ */
+export function mevduatStopajOrani(vadeGun: number): number {
+    if (vadeGun <= 184) return MEVDUAT_STOPAJI.altiAyaKadar
+    if (vadeGun <= 366) return MEVDUAT_STOPAJI.birYilaKadar
+    return MEVDUAT_STOPAJI.birYildanUzun
+}
+
+/** Stopaj tablosunun geçerlilik süresi dolmuş mu? */
+export function mevduatStopajiSuresiDoldu(bugun: Date = new Date()): boolean {
+    const yerel = `${bugun.getFullYear()}-${String(bugun.getMonth() + 1).padStart(2, "0")}-${String(bugun.getDate()).padStart(2, "0")}`
+    return yerel > MEVDUAT_STOPAJI.gecerlilikSonu
+}
+
 /** Gösterim için: "2026 verileri · Son güncelleme: 5 Ağustos 2026" */
 export function guncellemeEtiketi(): string {
     const tarih = new Date(SON_GUNCELLEME)

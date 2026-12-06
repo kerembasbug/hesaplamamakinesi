@@ -25,6 +25,9 @@ export const CONTENT_UPDATED_AT: Record<string, string> = {
     // TÜİK her ay yeni oran açıkladığında lib/kira-artis.ts ile birlikte güncellenir
     "/finans/kira-artis-hesaplama": "2026-12-04",
 
+    // TL stopajı vadeye göre (11444 s. Karar, 31.12.2026'ya kadar)
+    "/finans/mevduat-faizi-hesaplama": "2026-12-06",
+
     // Yeni programatik birim dönüşüm bölümü
     "/birim": "2026-08-05",
     "/donusturuculer": "2026-08-05",
