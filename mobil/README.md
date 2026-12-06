@@ -3,7 +3,7 @@
 Sitenin hesaplayıcılarını internetsiz çalışan bir uygulama kutusuna (Capacitor) koyar.
 Plan ve kararlar: `docs/play-uygulama-plani.md` (ana depo klasöründe).
 
-**Durum (6 Aralık 2026):** iskelet + 20 hesaplayıcı tarayıcıda denendi, deneme paketi (APK) derlendi; telefonda henüz açılmadı.
+**Durum (6 Aralık 2026):** iskelet + 22 hesaplayıcı tarayıcıda denendi, deneme paketi (APK) derlendi; telefonda henüz açılmadı.
 Mağazaya hiçbir şey gönderilmedi; imza anahtarı, simge ve mağaza görselleri henüz yok.
 
 ## Nasıl çalışır
@@ -53,5 +53,8 @@ cd android && JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/
 
 - Kira artışı ekranındaki "sonraki oran şu tarihte açıklanacak" cümlesi pakete gömülü tarihten
   gelir; uzaktan güncellenmez. Tarih geçtikten sonra bayat görünür.
-- İşsizlik maaşı, mevduat faizi ve çalışma günü hesaplayıcıları sitede bayat/doğrulanmamış
-  rakam taşıdığı için uygulamaya alınmadı (ayrıntı `src/katalog.tsx`).
+- Çalışma günü hesaplayıcısı tatil listesi doğrulanmadığı için uygulamaya alınmadı
+  (ayrıntı `src/katalog.tsx`). İşsizlik maaşı ve mevduat faizi 6 Aralık'ta sitede
+  düzeltilip eklendi (22 hesaplayıcı).
+- Mevduat stopaj oranları 31.12.2026'da sona eriyor; yeni Karar çıkınca `tr-2026.ts`
+  güncellenip site yayınlanırsa uygulama da alır.

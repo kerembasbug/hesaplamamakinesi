@@ -20,6 +20,8 @@ export type UygulamaVerisiGirdisi = {
     damgaVergisi: Kaynakli & Record<string, unknown>
     kidemTazminati: Kaynakli & Record<string, unknown>
     kiraTufe: readonly unknown[]
+    /** Sonradan eklendi; eski uygulama sürümleri yok sayar. */
+    mevduatStopaji: Kaynakli & Record<string, unknown>
 }
 
 /** JSON sonsuzu taşıyamaz; son dilimin üst sınırı null yazılır. */
@@ -45,5 +47,6 @@ export function uygulamaVerisi(g: UygulamaVerisiGirdisi) {
         damgaVergisi: kaynaksiz(g.damgaVergisi),
         kidemTazminati: kaynaksiz(g.kidemTazminati),
         kiraTufe: g.kiraTufe,
+        mevduatStopaji: kaynaksiz(g.mevduatStopaji),
     }
 }

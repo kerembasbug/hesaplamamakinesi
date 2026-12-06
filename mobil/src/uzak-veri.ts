@@ -31,6 +31,8 @@ export type UzakVeri = {
     damgaVergisi: { ucret: number; sozlesme: number; kira: number }
     kidemTazminati: { tavanIlkYariyil: number; tavanIkinciYariyil: number }
     kiraTufe: { veriAyi: string; oran: number; yayim: string; yenilemeAyi: string; kaynak: string }[]
+    /** İsteğe bağlı: yoksa paketteki oranlar kalır. */
+    mevduatStopaji?: { altiAyaKadar: number; birYilaKadar: number; birYildanUzun: number; gecerlilikSonu: string }
 }
 
 const sayi = (x: unknown): x is number => typeof x === "number" && Number.isFinite(x)
@@ -98,6 +100,20 @@ export function dogrula(ham: unknown): UzakVeri | null {
         }
     }
 
+    let mevduatStopaji: UzakVeri["mevduatStopaji"]
+    if (ham.mevduatStopaji !== undefined) {
+        const ms = ham.mevduatStopaji
+        if (!nesne(ms)) return null
+        if (!aralik(ms.altiAyaKadar, 0, 0.5) || !aralik(ms.birYilaKadar, 0, 0.5) || !aralik(ms.birYildanUzun, 0, 0.5)) return null
+        if (typeof ms.gecerlilikSonu !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(ms.gecerlilikSonu)) return null
+        mevduatStopaji = {
+            altiAyaKadar: ms.altiAyaKadar as number,
+            birYilaKadar: ms.birYilaKadar as number,
+            birYildanUzun: ms.birYildanUzun as number,
+            gecerlilikSonu: ms.gecerlilikSonu,
+        }
+    }
+
     const sec = <T extends string>(o: Record<string, unknown>, alanlar: readonly T[]) =>
         Object.fromEntries(alanlar.map((a) => [a, o[a]])) as Record<T, number>
 
@@ -122,5 +138,6 @@ export function dogrula(ham: unknown): UzakVeri | null {
         damgaVergisi: sec(dv, ["ucret", "sozlesme", "kira"] as const),
         kidemTazminati: sec(kt, ["tavanIlkYariyil", "tavanIkinciYariyil"] as const),
         kiraTufe: kira,
+        ...(mevduatStopaji ? { mevduatStopaji } : {}),
     }
 }

@@ -21,6 +21,7 @@ const uret = () =>
                 damgaVergisi: P.DAMGA_VERGISI,
                 kidemTazminati: P.KIDEM_TAZMINATI,
                 kiraTufe: KIRA_TUFE_VERISI,
+                mevduatStopaji: P.MEVDUAT_STOPAJI,
             })
         )
     )
@@ -39,6 +40,8 @@ test("sitenin ürettiği dosya süzgeçten geçer ve rakamlar aynen taşınır",
     assert.equal(v.gelirVergisiUcret[0].ustSinir, P.GELIR_VERGISI_UCRET[0].ustSinir)
     assert.deepEqual(v.kiraTufe, KIRA_TUFE_VERISI)
     assert.ok(!("kaynak" in v.asgariUcret), "kaynak etiketi rakam dosyasına sızmamalı")
+    assert.equal(v.mevduatStopaji.altiAyaKadar, P.MEVDUAT_STOPAJI.altiAyaKadar)
+    assert.equal(v.mevduatStopaji.gecerlilikSonu, P.MEVDUAT_STOPAJI.gecerlilikSonu)
 })
 
 test("akla yatmayan rakam tamamen reddedilir", () => {
@@ -58,6 +61,8 @@ test("akla yatmayan rakam tamamen reddedilir", () => {
     assert.equal(boz((v) => (v.kiraTufe[0].kaynak = "javascript:alert(1)")), null, "https olmayan kaynak")
     assert.equal(boz((v) => (v.surum = 2)), null, "bilinmeyen biçim sürümü")
     assert.equal(boz((v) => delete v.damgaVergisi), null, "eksik bölüm")
+    assert.equal(boz((v) => (v.mevduatStopaji.altiAyaKadar = 17.5)), null, "stopaj yüzde olarak yazılmış")
+    assert.equal(boz((v) => (v.mevduatStopaji.gecerlilikSonu = "31.12.2026")), null, "tarih biçimi yanlış")
     assert.equal(dogrula(null), null)
     assert.equal(dogrula("<html>404</html>"), null)
 })
@@ -70,4 +75,12 @@ test("bilinmeyen fazladan alan içeri alınmaz", () => {
     assert.ok(v)
     assert.ok(!("__proto_kirlet" in v.asgariUcret))
     assert.ok(!("yeniAlan" in v))
+})
+
+test("stopaj alanı olmayan eski biçim de kabul edilir (paketteki oran kalır)", () => {
+    const ham = uret()
+    delete ham.mevduatStopaji
+    const v = dogrula(ham)
+    assert.ok(v)
+    assert.equal(v.mevduatStopaji, undefined)
 })

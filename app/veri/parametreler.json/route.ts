@@ -11,6 +11,7 @@ import {
     GELIR_VERGISI_UCRET,
     GELIR_VERGISI_UCRET_DISI,
     KIDEM_TAZMINATI,
+    MEVDUAT_STOPAJI,
     SGK,
     SON_GUNCELLEME,
     VERGI_YILI,
@@ -32,6 +33,7 @@ export function GET() {
             damgaVergisi: DAMGA_VERGISI,
             kidemTazminati: KIDEM_TAZMINATI,
             kiraTufe: KIRA_TUFE_VERISI,
+            mevduatStopaji: MEVDUAT_STOPAJI,
         }),
         {
             headers: {

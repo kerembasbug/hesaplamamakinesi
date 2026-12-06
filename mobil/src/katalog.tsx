@@ -7,14 +7,13 @@
  *  - astroloji (gerçek gök konumu hesaplamıyor), Calpol doz, QTc, promil, cinsiyet
  *  - döviz, altın (canlı veri ister)
  *  - MTV, ÖTV, taksi, zekat, asgari ödeme, engelli araç (rakamlar doğrulanmamış)
- *  - işsizlik maaşı (bileşen 2025 asgari ücretini kullanıyor)
- *  - mevduat faizi (stopaj oranı sabit %15 yazılmış, doğrulanmamış)
  *  - çalışma günü (resmî tatil listesi doğrulanmamış)
  */
 import type { ComponentType } from "react"
 import {
     ArrowRightLeft,
     Banknote,
+    Briefcase,
     Cake,
     CalendarDays,
     CalendarPlus,
@@ -26,6 +25,7 @@ import {
     Landmark,
     type LucideIcon,
     Percent,
+    PiggyBank,
     Receipt,
     Ruler,
     Scale,
@@ -37,6 +37,8 @@ import {
 } from "lucide-react"
 import { SalaryCalculator } from "@/components/calculators/finance/salary-calculator"
 import { SeveranceCalculator } from "@/components/calculators/finance/severance-calculator"
+import { UnemploymentCalculator } from "@/components/calculators/finance/unemployment-calculator"
+import { DepositCalculator } from "@/components/calculators/finance/deposit-calculator"
 import { RentIncreaseCalculator } from "@/components/calculators/finance/rent-increase-calculator"
 import { LoanCalculator } from "@/components/calculators/finance/loan-calculator"
 import { CompoundInterestCalculator } from "@/components/calculators/finance/compound-interest-calculator"
@@ -79,6 +81,7 @@ export const GRUPLAR: Grup[] = [
         araclar: [
             { id: "maas", ad: "Maaş hesaplama", aciklama: "Brütten nete, netten brüte", simge: Banknote, Bilesen: SalaryCalculator, siteYolu: "/finans/maas-hesaplama", devletVerisi: true, anahtar: "brüt net ücret bordro asgari sgk" },
             { id: "kidem", ad: "Kıdem ve ihbar tazminatı", aciklama: "Tavan dahil tazminat tutarı", simge: HandCoins, Bilesen: SeveranceCalculator, siteYolu: "/finans/tazminat-hesaplama", devletVerisi: true, anahtar: "tazminat işten çıkış" },
+            { id: "issizlik", ad: "İşsizlik maaşı", aciklama: "Aylık ödenek ve ödeme süresi", simge: Briefcase, Bilesen: UnemploymentCalculator, siteYolu: "/finans/issizlik-maasi-hesaplama", devletVerisi: true, anahtar: "işsizlik ödeneği işkur" },
             { id: "gelir-vergisi", ad: "Gelir vergisi", aciklama: "Dilimlere göre yıllık vergi", simge: Landmark, Bilesen: IncomeTaxCalculator, siteYolu: "/vergi-muhasebe/gelir-vergisi-hesaplama", devletVerisi: true, anahtar: "vergi dilimi matrah" },
             { id: "damga-vergisi", ad: "Damga vergisi", aciklama: "Ücret, sözleşme ve kira", simge: Stamp, Bilesen: StampTaxCalculator, siteYolu: "/vergi-muhasebe/damga-vergisi", devletVerisi: true, anahtar: "sözleşme" },
             { id: "kira-artis", ad: "Kira artışı", aciklama: "Yasal üst sınıra göre yeni kira", simge: Home, Bilesen: RentIncreaseCalculator, siteYolu: "/finans/kira-artis-hesaplama", devletVerisi: true, anahtar: "kira zammı tüfe" },
@@ -88,6 +91,7 @@ export const GRUPLAR: Grup[] = [
         ad: "Para",
         araclar: [
             { id: "kredi", ad: "Kredi hesaplama", aciklama: "Taksit ve toplam geri ödeme", simge: Receipt, Bilesen: LoanCalculator, siteYolu: "/finans/kredi-hesaplama", anahtar: "taksit faiz ihtiyaç konut taşıt" },
+            { id: "mevduat", ad: "Mevduat faizi", aciklama: "Stopaj sonrası net getiri", simge: PiggyBank, Bilesen: DepositCalculator, siteYolu: "/finans/mevduat-faizi-hesaplama", devletVerisi: true, anahtar: "vadeli faiz getirisi stopaj banka" },
             { id: "bilesik-faiz", ad: "Bileşik faiz", aciklama: "Birikimin yıllar içindeki değeri", simge: TrendingUp, Bilesen: CompoundInterestCalculator, siteYolu: "/finans/bilesik-faiz-hesaplama", anahtar: "birikim yatırım getiri" },
             { id: "kdv", ad: "KDV hesaplama", aciklama: "KDV dahil ve hariç tutar", simge: FileText, Bilesen: VatCalculator, siteYolu: "/vergi-muhasebe/kdv-hesaplama", anahtar: "katma değer vergisi fatura" },
             { id: "yuzde", ad: "Yüzde hesaplama", aciklama: "Yüzdesi, artış ve azalış", simge: Percent, Bilesen: PercentageCalculator, siteYolu: "/matematik-egitim/yuzde-hesaplama", anahtar: "oran zam" },

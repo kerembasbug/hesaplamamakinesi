@@ -57,6 +57,7 @@ export function parametreleriUygula(ham: unknown): boolean {
     Object.assign(P.DAMGA_VERGISI as Degisir, v.damgaVergisi)
     Object.assign(P.ASGARI_UCRET_ISTISNASI as Degisir, { brutMatrah: v.asgariUcret.brutAylik })
     Object.assign(P.KIDEM_TAZMINATI as Degisir, v.kidemTazminati)
+    if (v.mevduatStopaji) Object.assign(P.MEVDUAT_STOPAJI as Degisir, v.mevduatStopaji)
     if (v.kiraTufe.length > 0) {
         const liste = KIRA_TUFE_VERISI as KiraTufeKaydi[]
         liste.length = 0
