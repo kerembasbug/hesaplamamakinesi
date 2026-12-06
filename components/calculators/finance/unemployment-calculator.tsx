@@ -6,17 +6,24 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
+import {
+    ASGARI_UCRET,
+    DAMGA_VERGISI,
+    ISSIZLIK_MAASI,
+    VERGI_YILI,
+    guncellemeEtiketi,
+    issizlikOdenegiHesapla,
+} from "@/lib/constants/tr-2026"
 
-// 2025 İşsizlik Maaşı Hesaplama Değerleri
-const ASGARI_UCRET_2025 = 22104 // 2025 Asgari Ücret (Brüt)
-const ISSIZLIK_ORANI = 0.40 // Brüt ücretin %40'ı
-const TAVAN_CARPAN = 0.80 // Asgari ücretin %80'ini geçemez
+const binde = (oran: number) => (oran * 1000).toLocaleString("tr-TR", { maximumFractionDigits: 2 })
 
 export function UnemploymentCalculator() {
     const [brutMaas, setBrutMaas] = useState<string>("")
     const [calismaSuresi, setCalismaSuresi] = useState<string>("600")
     const [result, setResult] = useState<{
         aylikOdeme: number
+        brutOdeme: number
+        damgaVergisi: number
         gunlukOdeme: number
         toplamGun: number
         toplamOdeme: number
@@ -33,18 +40,7 @@ export function UnemploymentCalculator() {
             return
         }
 
-        // Tavan hesaplama: Asgari ücretin %80'i
-        const tavanMiktar = ASGARI_UCRET_2025 * TAVAN_CARPAN
-
-        // Brüt maaşın %40'ı
-        let hesaplananMaas = brut * ISSIZLIK_ORANI
-        let tavanUygulandiMi = false
-
-        // Tavan kontrolü
-        if (hesaplananMaas > tavanMiktar) {
-            hesaplananMaas = tavanMiktar
-            tavanUygulandiMi = true
-        }
+        const odenek = issizlikOdenegiHesapla(brut)
 
         // Ödeme süresi (gün cinsinden)
         let toplamGun = 0
@@ -52,15 +48,17 @@ export function UnemploymentCalculator() {
         else if (gun >= 900 && gun < 1080) toplamGun = 240 // 8 ay
         else if (gun >= 1080) toplamGun = 300 // 10 ay
 
-        const gunlukOdeme = hesaplananMaas / 30
-        const toplamOdeme = (hesaplananMaas / 30) * toplamGun
+        const gunlukOdeme = odenek.net / 30
+        const toplamOdeme = gunlukOdeme * toplamGun
 
         setResult({
-            aylikOdeme: Math.round(hesaplananMaas * 100) / 100,
+            aylikOdeme: odenek.net,
+            brutOdeme: odenek.brut,
+            damgaVergisi: odenek.damgaVergisi,
             gunlukOdeme: Math.round(gunlukOdeme * 100) / 100,
             toplamGun,
             toplamOdeme: Math.round(toplamOdeme * 100) / 100,
-            tavanUygulandiMi
+            tavanUygulandiMi: odenek.tavanUygulandi,
         })
     }, [brutMaas, calismaSuresi])
 
@@ -89,7 +87,7 @@ export function UnemploymentCalculator() {
                             <Briefcase className="h-7 w-7" />
                         </div>
                         <div>
-                            <CardTitle className="text-2xl">İşsizlik Maaşı Hesaplama 2025</CardTitle>
+                            <CardTitle className="text-2xl">İşsizlik Maaşı Hesaplama {VERGI_YILI}</CardTitle>
                             <CardDescription className="text-blue-100">
                                 İşsizlik ödeneği tutarınızı hesaplayın
                             </CardDescription>
@@ -128,12 +126,14 @@ export function UnemploymentCalculator() {
                         <div className="flex items-start gap-3">
                             <Info className="h-5 w-5 text-blue-600 mt-0.5" />
                             <div className="text-sm text-blue-700 dark:text-blue-300">
-                                <strong>2025 Yılı Değerleri:</strong>
+                                <strong>{VERGI_YILI} Yılı Değerleri:</strong>
                                 <ul className="mt-1 space-y-1">
-                                    <li>• Asgari Ücret (Brüt): {formatCurrency(ASGARI_UCRET_2025)}</li>
-                                    <li>• Tavan: Asgari ücretin %80'i = {formatCurrency(ASGARI_UCRET_2025 * TAVAN_CARPAN)}</li>
-                                    <li>• Ödeme Oranı: Brüt maaşın %40'ı</li>
+                                    <li>• Asgari Ücret (Brüt): {formatCurrency(ASGARI_UCRET.brutAylik)}</li>
+                                    <li>• Tavan: Brüt asgari ücretin %{ISSIZLIK_MAASI.ustSinirCarpani * 100}&apos;i = {formatCurrency(ASGARI_UCRET.brutAylik * ISSIZLIK_MAASI.ustSinirCarpani)}</li>
+                                    <li>• Ödeme Oranı: Brüt maaşın %{ISSIZLIK_MAASI.oran * 100}&apos;ı</li>
+                                    <li>• Kesinti: yalnız damga vergisi (binde {binde(DAMGA_VERGISI.ucret)})</li>
                                 </ul>
+                                <p className="mt-2 text-xs">{guncellemeEtiketi()}</p>
                             </div>
                         </div>
                     </div>
@@ -162,8 +162,11 @@ export function UnemploymentCalculator() {
                         )}
 
                         <div className="text-center p-6 rounded-2xl bg-gradient-to-r from-blue-500 to-indigo-500 text-white">
-                            <p className="text-sm text-blue-100 mb-1">Aylık İşsizlik Maaşınız</p>
+                            <p className="text-sm text-blue-100 mb-1">Aylık İşsizlik Maaşınız (net)</p>
                             <p className="text-4xl font-bold">{formatCurrency(result.aylikOdeme)}</p>
+                            <p className="mt-1 text-sm text-blue-100">
+                                Brüt {formatCurrency(result.brutOdeme)} − damga vergisi {formatCurrency(result.damgaVergisi)}
+                            </p>
                         </div>
 
                         <div className="grid sm:grid-cols-3 gap-4">
