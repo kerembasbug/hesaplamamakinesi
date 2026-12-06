@@ -1,0 +1,15 @@
+/* Sitenin tasarım dili aynen kullanılır: renkler, köşe yarıçapları, sınıflar. */
+@import "../../app/globals.css";
+@source "../../components";
+@source "./";
+
+:root {
+  /* Sitede Inter next/font ile yükleniyor; uygulamada internet gerekmesin diye sistem yazı tipi. */
+  --font-inter: system-ui;
+}
+
+html, body, #kok { height: 100%; }
+body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
+
+.guvenli-ust { padding-top: env(safe-area-inset-top); }
+.guvenli-alt { padding-bottom: max(env(safe-area-inset-bottom), 1rem); }
