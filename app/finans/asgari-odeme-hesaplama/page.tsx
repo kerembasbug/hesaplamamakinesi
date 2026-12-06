@@ -36,7 +36,8 @@ export default function AsgariOdemePage() {
             <CreditMinPaymentCalculator />
 
             <article className="mt-12 prose prose-slate dark:prose-invert max-w-none">
-                <TarifeUyarisi yil={2025} konu="asgari ödeme oranları" kaynakAdi="BDDK" kaynakUrl="https://www.bddk.org.tr/" />
+                {/* Kaynak: BDDK Kurul Kararı 11605, 19.11.2026: https://www.bddk.org.tr/Mevzuat/DokumanGetir/1353 */}
+                <TarifeUyarisi yil={2026} konu="asgari ödeme oranları" kaynakAdi="BDDK (19.11.2026 tarihli 11605 sayılı Kurul Kararı)" kaynakUrl="https://www.bddk.org.tr/Mevzuat/DokumanGetir/1353" />
 
                 <h2>Asgari Ödeme Tutarı Nedir?</h2>
                 <p>
@@ -49,12 +50,12 @@ export default function AsgariOdemePage() {
                     Bu oranlar kredi kartı limitine göre farklılık gösterir.
                 </p>
 
-                <h2>Asgari Ödeme Oranları 2025</h2>
+                <h2>Asgari Ödeme Oranları 2026</h2>
                 <p>BDDK kararlarına göre güncel asgari ödeme oranları:</p>
                 <ul>
-                    <li><strong>25.000 TL ve altı limitli kartlar:</strong> Ekstre borcunun %20&apos;si</li>
-                    <li><strong>25.000 TL - 50.000 TL arası:</strong> Ekstre borcunun %30&apos;u</li>
-                    <li><strong>50.000 TL ve üzeri limitli kartlar:</strong> Ekstre borcunun %40&apos;ı</li>
+                    <li><strong>100.000 TL ve altı limitli kartlar:</strong> Dönem borcunun %20&apos;si</li>
+                    <li><strong>100.000 TL üzeri, 200.000 TL&apos;yi aşmayan kartlar:</strong> Dönem borcunun %30&apos;u</li>
+                    <li><strong>200.000 TL üzeri limitli kartlar:</strong> Dönem borcunun %40&apos;ı</li>
                 </ul>
                 <p>
                     Bu oranlar değişkendir ve BDDK tarafından güncellenebilir. Bankanızın ekstre

@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button"
 
 export function CreditMinPaymentCalculator() {
     const [balance, setBalance] = useState<string>("50000")
-    const [minRate, setMinRate] = useState<string>("20") // Genelde %20 veya %40
+    const [minRate, setMinRate] = useState<string>("20") // BDDK: %20 / %30 / %40 (limite göre)
     const [result, setResult] = useState<{
         minOdeme: number
         kalanBorc: number
@@ -85,15 +85,17 @@ export function CreditMinPaymentCalculator() {
                                 onChange={(e) => setMinRate(e.target.value)}
                                 className="w-full h-12 px-3 rounded-md border border-slate-300 bg-white dark:bg-slate-800"
                             >
-                                <option value="20">%20 (Limit ≤ 25.000 TL)</option>
-                                <option value="40">%40 (Limit &gt; 25.000 TL)</option>
+                                {/* BDDK Kurul Kararı 11605 (19.11.2026): https://www.bddk.org.tr/Mevzuat/DokumanGetir/1353 */}
+                                <option value="20">%20 (Limit ≤ 100.000 TL)</option>
+                                <option value="30">%30 (Limit 100.001 – 200.000 TL)</option>
+                                <option value="40">%40 (Limit &gt; 200.000 TL)</option>
                             </select>
                         </div>
                     </div>
 
                     <div className="p-4 rounded-xl bg-blue-50 dark:bg-blue-900/20 border border-blue-200 text-sm italic">
                         <Info className="h-4 w-4 inline mr-2 text-blue-600" />
-                        BDDK kurallarına göre 25.000 TL altı limitlerde %20, üstü limitlerde %40 asgari oran uygulanır.
+                        BDDK&apos;nın 19 Kasım 2026 tarihli kararına göre limiti 100.000 TL ve altı kartlarda %20, 100.000–200.000 TL arası kartlarda %30, 200.000 TL üzeri kartlarda %40 asgari oran uygulanır.
                     </div>
                 </CardContent>
             </Card>

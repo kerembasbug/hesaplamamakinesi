@@ -29,26 +29,27 @@ export default function MtvHesaplamaPage() {
             ]} />
 
             <div className="mb-8">
-                <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">MTV Hesaplama 2025</h1>
-                <p className="text-slate-600 dark:text-slate-400">Araç yaşı ve motor hacmine göre 2025 yılı motorlu taşıtlar vergisini hesaplayın.</p>
+                <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">MTV Hesaplama 2026</h1>
+                <p className="text-slate-600 dark:text-slate-400">Araç yaşı, motor hacmi ve taşıt değerine göre 2026 yılı motorlu taşıtlar vergisini hesaplayın.</p>
             </div>
 
             <MtvCalculator />
 
             <article className="mt-12 prose prose-slate dark:prose-invert max-w-none">
-                <TarifeUyarisi yil={2025} konu="MTV tarifesi" kaynakAdi="Gelir İdaresi Başkanlığı" kaynakUrl="https://www.gib.gov.tr/" />
+                {/* Kaynak: 58 Seri No.lu MTV Genel Tebliği, https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5-23.pdf */}
+                <TarifeUyarisi yil={2026} konu="MTV tarifesi" kaynakAdi="Resmî Gazete (58 Seri No.lu MTV Genel Tebliği)" kaynakUrl="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5-23.pdf" />
 
                 <h2>MTV (Motorlu Taşıtlar Vergisi) Nedir?</h2>
-                <p>MTV, motorlu taşıt sahiplerinin her yıl ödemesi gereken bir vergidir. Vergi tutarı aracın motor hacmi ve yaşına göre belirlenir.</p>
+                <p>MTV, motorlu taşıt sahiplerinin her yıl ödemesi gereken bir vergidir. Otomobillerde vergi tutarı aracın motor hacmi ve yaşına, 2018 ve sonrasında tescil edilen araçlarda ayrıca ilk tescildeki taşıt değerine göre belirlenir.</p>
 
-                <h2>2025 MTV Ödeme Tarihleri</h2>
+                <h2>2026 MTV Ödeme Tarihleri</h2>
                 <ul>
                     <li><strong>1. Taksit:</strong> Ocak ayı sonuna kadar</li>
                     <li><strong>2. Taksit:</strong> Temmuz ayı sonuna kadar</li>
                 </ul>
 
                 <h2>MTV Neye Göre Belirlenir?</h2>
-                <p>MTV tutarı iki ana faktöre göre değişir: aracın motor hacmi (cc) ve model yılı. Genç araçlar daha yüksek, eski araçlar daha düşük vergi öder.</p>
+                <p>MTV tutarı aracın motor hacmi (cc) ve model yılına göre değişir. 1 Ocak 2018 ve sonrasında tescil edilen otomobillerde ilk tescildeki taşıt değeri de hesaba girer ve bu değerin düştüğü satır sonraki yıllarda değişmez. Genç araçlar daha yüksek, eski araçlar daha düşük vergi öder.</p>
 
                 <h2>MTV Ödenmezse Ne Olur?</h2>
                 <p>MTV ödenmezse gecikme zammı uygulanır. Ayrıca araç muayenesi yaptırılamaz ve satış işlemi gerçekleştirilemez.</p>

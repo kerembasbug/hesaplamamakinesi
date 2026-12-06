@@ -35,14 +35,16 @@ export default function TaksiHesaplamaPage() {
             <TaxiCalculator />
 
             <article className="mt-12 prose prose-slate dark:prose-invert max-w-none">
-                <TarifeUyarisi yil={2025} konu="taksi tarifesi" kaynakAdi="ilgili büyükşehir belediyesi UKOME kararları" kaynakUrl="https://www.ibb.istanbul/" />
+                <TarifeUyarisi yil={2025} konu="Ankara taksi tarifesi" kaynakAdi="Ankara Büyükşehir Belediyesi UKOME kararları" kaynakUrl="https://www.ankara.bel.tr/" />
 
-                <h2>İstanbul Taksi Ücretleri 2025</h2>
-                <p>İstanbul'da taksi ücretleri UKOME kararı ile güncellenmektedir. 2025 yılı itibarıyla geçerli olan sarı taksi tarifesi şu şekildedir:</p>
+                {/* Kaynak: İBB taksi ücret tarifesi, 20.07.2026'dan itibaren: https://tuhim.ibb.gov.tr/media/27490/2027ucretler.pdf */}
+                <h2>İstanbul Taksi Ücretleri 2026</h2>
+                <p>İstanbul'da taksi ücretleri UKOME kararı ile güncellenmektedir. 20 Temmuz 2026'dan itibaren geçerli olan sarı taksi (C ve alt segment) tarifesi şu şekildedir (<a href="https://tuhim.ibb.gov.tr/media/27490/2027ucretler.pdf" target="_blank" rel="noopener">İBB tarifesi</a>):</p>
                 <ul>
-                    <li><strong>Açılış Ücreti:</strong> 24.55 TL</li>
-                    <li><strong>KM Başı Ücret:</strong> 17.62 TL</li>
-                    <li><strong>İndi-Bindi Ücreti:</strong> 90 TL</li>
+                    <li><strong>Açılış Ücreti:</strong> 71,94 TL</li>
+                    <li><strong>KM Başı Ücret:</strong> 47,92 TL</li>
+                    <li><strong>Bekleme (Zaman) Ücreti:</strong> 598,90 TL/saat</li>
+                    <li><strong>Yolculuk Başına Minimum Ücret:</strong> 230 TL</li>
                 </ul>
 
                 <h2>Ankara Taksi Ücretleri 2025</h2>

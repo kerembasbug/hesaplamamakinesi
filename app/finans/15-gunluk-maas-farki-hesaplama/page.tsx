@@ -3,7 +3,6 @@ import { buildMetadata } from "@/lib/seo"
 import { Breadcrumb } from "@/components/layout/breadcrumb"
 import { JsonLd } from "@/components/seo/json-ld"
 import { calculatorSchema } from "@/lib/schema"
-import { TarifeUyarisi } from "@/components/content/tarife-uyarisi"
 
 export const metadata = buildMetadata({
     title: "15 Günlük Maaş Farkı Hesaplama 2026",
@@ -36,8 +35,6 @@ export default function MaasFarkiPage() {
             <WageDifferenceCalculator />
 
             <article className="mt-12 prose prose-slate dark:prose-invert max-w-none">
-                <TarifeUyarisi yil={2025} konu="memur maaş katsayıları" kaynakAdi="Hazine ve Maliye Bakanlığı" kaynakUrl="https://www.hmb.gov.tr/" />
-
                 <h2>15 Günlük Maaş Farkı Nedir?</h2>
                 <p>
                     Memurlar maaşlarını her ayın 15'inde peşin olarak alırlar. Maaş zamları ayın 1&apos;inden

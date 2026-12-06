@@ -29,19 +29,20 @@ export default function IssizlikMaasiPage() {
             ]} />
 
             <div className="mb-8">
-                <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">İşsizlik Maaşı Hesaplama 2025</h1>
+                <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">İşsizlik Maaşı Hesaplama 2026</h1>
                 <p className="text-slate-600 dark:text-slate-400">Brüt maaşınıza ve prim gününüze göre işsizlik ödeneği tutarınızı hesaplayın.</p>
             </div>
 
             <UnemploymentCalculator />
 
             <article className="mt-12 prose prose-slate dark:prose-invert max-w-none">
-                <TarifeUyarisi yil={2025} konu="işsizlik ödeneği tutarları" kaynakAdi="İŞKUR" kaynakUrl="https://www.iskur.gov.tr/" />
+                {/* Kaynak: 4447 s.K. md. 50 https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4447.pdf; asgari ücret lib/constants/tr-2026.ts */}
+                <TarifeUyarisi yil={2026} konu="işsizlik ödeneği tutarları" kaynakAdi="İŞKUR" kaynakUrl="https://www.iskur.gov.tr/" />
 
                 <h2>İşsizlik Maaşı Nedir?</h2>
                 <p>İşsizlik maaşı, işini kaybeden sigortalı çalışanlara İŞKUR tarafından ödenen maddi destektir. 4447 sayılı İşsizlik Sigortası Kanunu kapsamında, belirli koşulları sağlayan işsizlere ödeme yapılır.</p>
 
-                <h2>2025 İşsizlik Maaşı Şartları</h2>
+                <h2>2026 İşsizlik Maaşı Şartları</h2>
                 <ul>
                     <li>Son 120 gün hizmet akdine tabi çalışmış olmak</li>
                     <li>Son 3 yılda en az 600 gün işsizlik sigortası primi ödemiş olmak</li>
@@ -50,7 +51,7 @@ export default function IssizlikMaasiPage() {
                 </ul>
 
                 <h2>İşsizlik Maaşı Nasıl Hesaplanır?</h2>
-                <p>İşsizlik ödeneği, son 4 aylık brüt maaş ortalamasının %40&apos;ı olarak hesaplanır. Ancak asgari ücretin %80&apos;ini geçemez.</p>
+                <p>İşsizlik ödeneği, son 4 aylık brüt maaş ortalamasının %40&apos;ı olarak hesaplanır. Ancak brüt asgari ücretin %80&apos;ini geçemez. Ödenekten yalnızca damga vergisi kesilir.</p>
 
                 <h2>Ödeme Süreleri</h2>
                 <table>

@@ -7,16 +7,23 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 
-// 2025 İşsizlik Maaşı Hesaplama Değerleri
-const ASGARI_UCRET_2025 = 22104 // 2025 Asgari Ücret (Brüt)
-const ISSIZLIK_ORANI = 0.40 // Brüt ücretin %40'ı
-const TAVAN_CARPAN = 0.80 // Asgari ücretin %80'ini geçemez
+import { ASGARI_UCRET, DAMGA_VERGISI, ISSIZLIK_MAASI, VERGI_YILI } from "@/lib/constants/tr-2026"
+
+// 4447 sayılı Kanun md. 50: günlük ödenek, son 4 aylık prime esas günlük ortalama brüt kazancın %40'ı;
+// aylık brüt asgari ücretin %80'ini geçemez; damga vergisi dışında kesinti yapılmaz.
+// https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4447.pdf
+// Brüt asgari ücret 2026: 33.030 TL (Asgari Ücret Tespit Komisyonu Kararı, RG 26/12/2025 sayı 33119) — tr-2026.ts'ten okunur.
+const ASGARI_UCRET_BRUT = ASGARI_UCRET.brutAylik
+const ISSIZLIK_ORANI = ISSIZLIK_MAASI.oran // Brüt ücretin %40'ı
+const TAVAN_CARPAN = ISSIZLIK_MAASI.ustSinirCarpani // Asgari ücretin %80'ini geçemez
+const DAMGA_ORANI = DAMGA_VERGISI.ucret // binde 7,59
 
 export function UnemploymentCalculator() {
     const [brutMaas, setBrutMaas] = useState<string>("")
     const [calismaSuresi, setCalismaSuresi] = useState<string>("600")
     const [result, setResult] = useState<{
         aylikOdeme: number
+        aylikNet: number
         gunlukOdeme: number
         toplamGun: number
         toplamOdeme: number
@@ -34,7 +41,7 @@ export function UnemploymentCalculator() {
         }
 
         // Tavan hesaplama: Asgari ücretin %80'i
-        const tavanMiktar = ASGARI_UCRET_2025 * TAVAN_CARPAN
+        const tavanMiktar = ASGARI_UCRET_BRUT * TAVAN_CARPAN
 
         // Brüt maaşın %40'ı
         let hesaplananMaas = brut * ISSIZLIK_ORANI
@@ -55,8 +62,11 @@ export function UnemploymentCalculator() {
         const gunlukOdeme = hesaplananMaas / 30
         const toplamOdeme = (hesaplananMaas / 30) * toplamGun
 
+        const damga = hesaplananMaas * DAMGA_ORANI
+
         setResult({
             aylikOdeme: Math.round(hesaplananMaas * 100) / 100,
+            aylikNet: Math.round((hesaplananMaas - damga) * 100) / 100,
             gunlukOdeme: Math.round(gunlukOdeme * 100) / 100,
             toplamGun,
             toplamOdeme: Math.round(toplamOdeme * 100) / 100,
@@ -89,7 +99,7 @@ export function UnemploymentCalculator() {
                             <Briefcase className="h-7 w-7" />
                         </div>
                         <div>
-                            <CardTitle className="text-2xl">İşsizlik Maaşı Hesaplama 2025</CardTitle>
+                            <CardTitle className="text-2xl">İşsizlik Maaşı Hesaplama {VERGI_YILI}</CardTitle>
                             <CardDescription className="text-blue-100">
                                 İşsizlik ödeneği tutarınızı hesaplayın
                             </CardDescription>
@@ -128,11 +138,12 @@ export function UnemploymentCalculator() {
                         <div className="flex items-start gap-3">
                             <Info className="h-5 w-5 text-blue-600 mt-0.5" />
                             <div className="text-sm text-blue-700 dark:text-blue-300">
-                                <strong>2025 Yılı Değerleri:</strong>
+                                <strong>{VERGI_YILI} Yılı Değerleri:</strong>
                                 <ul className="mt-1 space-y-1">
-                                    <li>• Asgari Ücret (Brüt): {formatCurrency(ASGARI_UCRET_2025)}</li>
-                                    <li>• Tavan: Asgari ücretin %80'i = {formatCurrency(ASGARI_UCRET_2025 * TAVAN_CARPAN)}</li>
+                                    <li>• Asgari Ücret (Brüt): {formatCurrency(ASGARI_UCRET_BRUT)}</li>
+                                    <li>• Tavan: Asgari ücretin %80'i = {formatCurrency(ASGARI_UCRET_BRUT * TAVAN_CARPAN)}</li>
                                     <li>• Ödeme Oranı: Brüt maaşın %40'ı</li>
+                                    <li>• Kesinti: Yalnız damga vergisi (binde 7,59)</li>
                                 </ul>
                             </div>
                         </div>
@@ -164,6 +175,7 @@ export function UnemploymentCalculator() {
                         <div className="text-center p-6 rounded-2xl bg-gradient-to-r from-blue-500 to-indigo-500 text-white">
                             <p className="text-sm text-blue-100 mb-1">Aylık İşsizlik Maaşınız</p>
                             <p className="text-4xl font-bold">{formatCurrency(result.aylikOdeme)}</p>
+                            <p className="text-sm text-blue-100 mt-1">Damga vergisi düşülünce ele geçen: {formatCurrency(result.aylikNet)}</p>
                         </div>
 
                         <div className="grid sm:grid-cols-3 gap-4">
