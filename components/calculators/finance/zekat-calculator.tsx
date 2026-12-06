@@ -1,22 +1,12 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Button } from "@/components/ui/button"
 import { Coins, Banknote, Building2, TrendingUp, Wallet, AlertCircle, CheckCircle2 } from "lucide-react"
 
-// 2025 güncel altın ve gümüş fiyatları (TL/gram)
-const GOLD_PRICE_PER_GRAM = 3250 // Yaklaşık güncel fiyat
-const SILVER_PRICE_PER_GRAM = 38 // Yaklaşık güncel fiyat
-
-// Nisab miktarları
-const GOLD_NISAB_GRAM = 85 // 85 gram altın
-const SILVER_NISAB_GRAM = 595 // 595 gram gümüş
-
-// Zekat oranı
-const ZEKAT_RATE = 0.025 // %2.5
+import { ALTIN_NISAB_GRAM, GUMUS_NISAB_GRAM, altinNisabTutari, sayiOku, zekatHesapla } from "@/lib/zekat"
 
 type AssetCategory = {
     id: string
@@ -37,15 +27,7 @@ export function ZekatCalculator() {
     ])
 
     const [debts, setDebts] = useState<string>("")
-    const [result, setResult] = useState<{
-        totalAssets: number
-        totalDebts: number
-        netWealth: number
-        goldNisab: number
-        silverNisab: number
-        isZekatRequired: boolean
-        zekatAmount: number
-    } | null>(null)
+    const [gramFiyati, setGramFiyati] = useState<string>("")
 
     const updateAsset = (id: string, value: string) => {
         setAssets(prev => prev.map(asset =>
@@ -53,32 +35,12 @@ export function ZekatCalculator() {
         ))
     }
 
-    const calculate = () => {
-        const totalAssets = assets.reduce((sum, asset) => {
-            const val = parseFloat(asset.value.replace(/[.,]/g, '')) || 0
-            return sum + val
-        }, 0)
+    const fiyat = sayiOku(gramFiyati)
+    const nisabTutari = altinNisabTutari(fiyat)
+    const herhangiGirdi = assets.some(a => a.value.trim() !== "") || debts.trim() !== ""
 
-        const totalDebts = parseFloat(debts.replace(/[.,]/g, '')) || 0
-        const netWealth = totalAssets - totalDebts
-
-        const goldNisab = GOLD_NISAB_GRAM * GOLD_PRICE_PER_GRAM
-        const silverNisab = SILVER_NISAB_GRAM * SILVER_PRICE_PER_GRAM
-
-        // Altın nisabı esas alınır (daha yaygın görüş)
-        const isZekatRequired = netWealth >= goldNisab
-        const zekatAmount = isZekatRequired ? netWealth * ZEKAT_RATE : 0
-
-        setResult({
-            totalAssets,
-            totalDebts,
-            netWealth,
-            goldNisab,
-            silverNisab,
-            isZekatRequired,
-            zekatAmount
-        })
-    }
+    // Yazdıkça hesaplanır; fiyat girilmese de toplamlar çalışır.
+    const result = zekatHesapla(assets.map(a => sayiOku(a.value)), sayiOku(debts), fiyat)
 
     const formatCurrency = (value: number) => {
         return new Intl.NumberFormat('tr-TR', {
@@ -96,7 +58,7 @@ export function ZekatCalculator() {
                 <CardHeader className="pb-2">
                     <CardTitle className="text-emerald-800 dark:text-emerald-200 flex items-center gap-2">
                         <span className="text-2xl">☪️</span>
-                        2025 Nisab Miktarları
+                        Nisab Miktarları
                     </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -106,9 +68,11 @@ export function ZekatCalculator() {
                                 <Coins className="h-5 w-5 text-yellow-500" />
                                 <span className="font-semibold">Altın Nisabı</span>
                             </div>
-                            <p className="text-2xl font-bold text-yellow-600">{GOLD_NISAB_GRAM} gram</p>
+                            <p className="text-2xl font-bold text-yellow-600">{ALTIN_NISAB_GRAM.toLocaleString("tr-TR")} gram</p>
                             <p className="text-sm text-slate-600 dark:text-slate-400">
-                                ≈ {formatCurrency(GOLD_NISAB_GRAM * GOLD_PRICE_PER_GRAM)}
+                                {nisabTutari !== null
+                                    ? `≈ ${formatCurrency(nisabTutari)}`
+                                    : "TL karşılığı için aşağıya gram fiyatı girin"}
                             </p>
                         </div>
                         <div className="bg-white/60 dark:bg-slate-800/60 rounded-lg p-4">
@@ -116,14 +80,11 @@ export function ZekatCalculator() {
                                 <Coins className="h-5 w-5 text-slate-400" />
                                 <span className="font-semibold">Gümüş Nisabı</span>
                             </div>
-                            <p className="text-2xl font-bold text-slate-600">{SILVER_NISAB_GRAM} gram</p>
-                            <p className="text-sm text-slate-600 dark:text-slate-400">
-                                ≈ {formatCurrency(SILVER_NISAB_GRAM * SILVER_PRICE_PER_GRAM)}
-                            </p>
+                            <p className="text-2xl font-bold text-slate-600">{GUMUS_NISAB_GRAM} gram</p>
                         </div>
                     </div>
                     <p className="text-xs text-slate-500 mt-3">
-                        * Fiyatlar tahminidir. Güncel altın fiyatını kontrol ediniz.
+                        * Nisab miktarları Diyanet İşleri Başkanlığı esas alınarak verilmiştir (20 miskal altın, 200 dirhem gümüş).
                     </p>
                 </CardContent>
             </Card>
@@ -137,6 +98,26 @@ export function ZekatCalculator() {
                     </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
+                    <div className="space-y-2 max-w-md">
+                        <Label htmlFor="gram-fiyati" className="flex items-center gap-2">
+                            <Coins className="h-5 w-5 text-yellow-500" />
+                            Güncel gram altın fiyatı (TL)
+                        </Label>
+                        <Input
+                            id="gram-fiyati"
+                            type="text"
+                            inputMode="decimal"
+                            placeholder="Örn. bugünkü satış fiyatı"
+                            value={gramFiyati}
+                            onChange={(e) => setGramFiyati(e.target.value)}
+                        />
+                        <p className="text-xs text-slate-500">
+                            Bankanızın ya da kuyumcunun bugünkü satış fiyatını yazın
+                        </p>
+                    </div>
+
+                    <hr className="border-slate-200 dark:border-slate-700" />
+
                     <div>
                         <h3 className="font-semibold mb-4 text-lg flex items-center gap-2">
                             <span className="text-green-500">+</span> Varlıklar
@@ -186,21 +167,22 @@ export function ZekatCalculator() {
                             </p>
                         </div>
                     </div>
-
-                    <Button onClick={calculate} className="w-full" size="lg">
-                        Zekat Hesapla
-                    </Button>
                 </CardContent>
             </Card>
 
             {/* Sonuç */}
-            {result && (
-                <Card className={`border-2 ${result.isZekatRequired
+            {herhangiGirdi && (
+                <Card className={`border-2 ${result.zekatGerekli
                     ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950'
                     : 'border-slate-300 bg-slate-50 dark:bg-slate-900'}`}>
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2">
-                            {result.isZekatRequired ? (
+                            {result.zekatGerekli === null ? (
+                                <>
+                                    <Coins className="h-6 w-6 text-yellow-500" />
+                                    <span>Nisab hesabı için gram fiyatı girin</span>
+                                </>
+                            ) : result.zekatGerekli ? (
                                 <>
                                     <CheckCircle2 className="h-6 w-6 text-emerald-600" />
                                     <span className="text-emerald-700 dark:text-emerald-300">Zekat Vermekle Mükellefsiniz</span>
@@ -219,28 +201,28 @@ export function ZekatCalculator() {
                                 <div className="bg-white dark:bg-slate-800 rounded-lg p-4">
                                     <p className="text-sm text-slate-500">Toplam Varlık</p>
                                     <p className="text-xl font-bold text-green-600">
-                                        {formatCurrency(result.totalAssets)}
+                                        {formatCurrency(result.toplamVarlik)}
                                     </p>
                                 </div>
                                 <div className="bg-white dark:bg-slate-800 rounded-lg p-4">
                                     <p className="text-sm text-slate-500">Toplam Borç</p>
                                     <p className="text-xl font-bold text-red-600">
-                                        {formatCurrency(result.totalDebts)}
+                                        {formatCurrency(result.toplamBorc)}
                                     </p>
                                 </div>
                                 <div className="bg-white dark:bg-slate-800 rounded-lg p-4">
                                     <p className="text-sm text-slate-500">Net Servet</p>
                                     <p className="text-xl font-bold text-blue-600">
-                                        {formatCurrency(result.netWealth)}
+                                        {formatCurrency(result.netServet)}
                                     </p>
                                 </div>
                             </div>
 
-                            {result.isZekatRequired && (
+                            {result.zekatGerekli && (
                                 <div className="bg-gradient-to-r from-emerald-600 to-teal-600 rounded-xl p-6 text-white text-center">
                                     <p className="text-sm opacity-90 mb-1">Ödemeniz Gereken Zekat Miktarı (%2.5)</p>
                                     <p className="text-4xl font-bold">
-                                        {formatCurrency(result.zekatAmount)}
+                                        {formatCurrency(result.zekatTutari)}
                                     </p>
                                 </div>
                             )}
@@ -248,10 +230,12 @@ export function ZekatCalculator() {
                             <div className="bg-white/50 dark:bg-slate-800/50 rounded-lg p-4 text-sm">
                                 <p className="text-slate-600 dark:text-slate-400">
                                     <strong>Nisab Karşılaştırması:</strong><br />
-                                    Net servetiniz ({formatCurrency(result.netWealth)})
-                                    {result.isZekatRequired
-                                        ? ` altın nisabını (${formatCurrency(result.goldNisab)}) aşmaktadır.`
-                                        : ` nisab miktarının (${formatCurrency(result.goldNisab)}) altındadır.`
+                                    Net servetiniz ({formatCurrency(result.netServet)})
+                                    {result.nisabTutari === null
+                                        ? " — nisab hesabı için gram fiyatı girin."
+                                        : result.zekatGerekli
+                                            ? ` altın nisabını (${formatCurrency(result.nisabTutari)}) aşmaktadır.`
+                                            : ` nisab miktarının (${formatCurrency(result.nisabTutari)}) altındadır.`
                                     }
                                 </p>
                             </div>

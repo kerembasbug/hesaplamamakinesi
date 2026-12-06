@@ -3,7 +3,6 @@ import { buildMetadata } from "@/lib/seo"
 import { Breadcrumb } from "@/components/layout/breadcrumb"
 import { JsonLd } from "@/components/seo/json-ld"
 import { calculatorSchema } from "@/lib/schema"
-import { TarifeUyarisi } from "@/components/content/tarife-uyarisi"
 
 export const metadata = buildMetadata({
     title: "Zekat Hesaplama 2026 - Nisab Hesabı",
@@ -17,8 +16,8 @@ export default function ZekatHesaplamaPage() {
         <div className="max-w-4xl mx-auto">
             <JsonLd
                 data={calculatorSchema({
-                    name: "Zekat Hesaplama 2025",
-                    description: "Online zekat hesaplama aracı. Altın, nakit, hisse senedi ve tüm varlıklarınız için zekat miktarını hesaplayın. 2025 nisab değerleri ve zekat oranı ile güncel hesaplama.",
+                    name: "Zekat Hesaplama 2026",
+                    description: "Online zekat hesaplama aracı. Altın, nakit, hisse senedi ve tüm varlıklarınız için zekat miktarını hesaplayın. Nisab, girdiğiniz güncel gram altın fiyatıyla (80,18 gram) hesaplanır.",
                     path: "/finans/zekat-hesaplama",
                     applicationCategory: "FinanceApplication",
                 })}
@@ -33,15 +32,13 @@ export default function ZekatHesaplamaPage() {
                     Zekat Hesaplama
                 </h1>
                 <p className="text-slate-600 dark:text-slate-400">
-                    Varlıklarınızı girerek 2025 yılı nisab değerlerine göre zekat miktarınızı hesaplayın.
+                    Bugünkü gram altın fiyatını ve varlıklarınızı girin; nisab ve zekat miktarı siz yazdıkça hesaplanır.
                 </p>
             </div>
 
             <ZekatCalculator />
 
             <article className="mt-12 prose prose-slate dark:prose-invert max-w-none">
-                <TarifeUyarisi yil={2025} konu="nisab değerleri" kaynakAdi="Diyanet İşleri Başkanlığı" kaynakUrl="https://www.diyanet.gov.tr/" />
-
                 <h2>Zekat Nedir?</h2>
                 <p>
                     <strong>Zekat</strong>, İslam&apos;ın beş temel şartından biri olup, belirli bir servete sahip (nisab)
@@ -63,7 +60,7 @@ export default function ZekatHesaplamaPage() {
                     <li><strong>Bir yıl geçmesi (Havl):</strong> Malın üzerinden bir kameri yıl geçmiş olmak</li>
                 </ul>
 
-                <h2>Nisab Nedir? 2025 Nisab Değerleri</h2>
+                <h2>Nisab Nedir? Nisab Miktarları</h2>
                 <p>
                     <strong>Nisab</strong>, zekat vermekle yükümlü olmak için sahip olunması gereken asgari mal miktarıdır.
                     Nisab iki şekilde hesaplanır:
@@ -74,19 +71,19 @@ export default function ZekatHesaplamaPage() {
                             <tr className="bg-slate-100 dark:bg-slate-800">
                                 <th className="p-3 border border-slate-200 dark:border-slate-700">Nisab Türü</th>
                                 <th className="p-3 border border-slate-200 dark:border-slate-700">Miktar</th>
-                                <th className="p-3 border border-slate-200 dark:border-slate-700">2025 TL Değeri (Tahmini)</th>
+                                <th className="p-3 border border-slate-200 dark:border-slate-700">TL Değeri</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td className="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Altın Nisabı</td>
-                                <td className="p-3 border border-slate-200 dark:border-slate-700">85 gram (20 miskal)</td>
-                                <td className="p-3 border border-slate-200 dark:border-slate-700">~276.250 TL</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">80,18 gram (20 miskal)</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">80,18 × güncel gram altın fiyatı</td>
                             </tr>
                             <tr>
                                 <td className="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Gümüş Nisabı</td>
-                                <td className="p-3 border border-slate-200 dark:border-slate-700">595 gram (200 dirhem)</td>
-                                <td className="p-3 border border-slate-200 dark:border-slate-700">~22.610 TL</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">561 gram (200 dirhem)</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">561 × güncel gram gümüş fiyatı</td>
                             </tr>
                         </tbody>
                     </table>
@@ -227,7 +224,7 @@ export default function ZekatHesaplamaPage() {
                 <p>Ali Bey&apos;in varlıklarını hesaplayalım:</p>
                 <ul>
                     <li>Bankada nakit: 150.000 TL</li>
-                    <li>Gram altın (50 gram): 162.500 TL</li>
+                    <li>Altın birikimi (TL değeri): 162.500 TL</li>
                     <li>Hisse senedi: 80.000 TL</li>
                     <li>Alacaklar: 20.000 TL</li>
                     <li><strong>Toplam varlık:</strong> 412.500 TL</li>
@@ -235,7 +232,7 @@ export default function ZekatHesaplamaPage() {
                     <li><strong>Net servet:</strong> 376.500 TL</li>
                 </ul>
                 <p>
-                    Net servet (376.500 TL) altın nisabını (~276.250 TL) aştığı için zekat farzdır.<br />
+                    Nisab = 80,18 gram × o günkü gram altın fiyatı. Net servet (376.500 TL) bu tutarı aşıyorsa zekat farzdır.<br />
                     <strong>Zekat miktarı:</strong> 376.500 × 0.025 = <strong>9.412,50 TL</strong>
                 </p>
             </article>

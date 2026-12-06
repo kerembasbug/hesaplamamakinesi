@@ -8,7 +8,7 @@ import { TarifeUyarisi } from "@/components/content/tarife-uyarisi"
 export const metadata = buildMetadata({
     title: "MTV Hesaplama 2026 - Taşıt Vergisi",
     description: "2026 MTV hesaplama aracı. Araç yaşı, motor hacmi ve araç değerine göre motorlu taşıtlar vergisini hesaplayın; Ocak ve Temmuz taksitleri gösterilir.",
-    keywords: ["mtv hesaplama 2025", "motorlu taşıtlar vergisi", "mtv 2025", "araç vergisi hesaplama", "mtv taksit"],
+    keywords: ["mtv hesaplama 2026", "motorlu taşıtlar vergisi", "mtv 2026", "araç vergisi hesaplama", "mtv taksit"],
     path: "/vergi-muhasebe/mtv-hesaplama",
 })
 
@@ -17,8 +17,8 @@ export default function MtvHesaplamaPage() {
         <div className="max-w-4xl mx-auto">
             <JsonLd
                 data={calculatorSchema({
-                    name: "MTV Hesaplama 2025",
-                    description: "2025 MTV hesaplama aracı. Araç yaşı ve motor hacmine göre motorlu taşıtlar vergisi tutarını hesaplayın. Taksit bilgileri.",
+                    name: "MTV Hesaplama 2026",
+                    description: "2026 MTV hesaplama aracı. Araç yaşı ve motor hacmine göre motorlu taşıtlar vergisi tutarını hesaplayın. Taksit bilgileri.",
                     path: "/vergi-muhasebe/mtv-hesaplama",
                     applicationCategory: "FinanceApplication",
                 })}

@@ -6,9 +6,9 @@ import { calculatorSchema } from "@/lib/schema"
 import { TarifeUyarisi } from "@/components/content/tarife-uyarisi"
 
 export const metadata = buildMetadata({
-    title: "Taksi Ücreti Hesaplama 2026",
-    description: "İstanbul ve Ankara için 2026 taksi ücreti hesaplama aracı. Açılış ücreti, kilometre tarifesi ve indi-bindi ile tahmini taksi masrafınızı bulun.",
-    keywords: ["istanbul taksi hesaplama", "ankara taksi hesaplama", "taksi ücreti hesaplama 2025", "istanbul taksi ücreti", "ankara taksi ücreti"],
+    title: "Taksi Ücreti Hesaplama İstanbul 2026",
+    description: "İstanbul 2026 ve Ankara 2025 tarifeleriyle taksi ücreti hesaplama aracı. Açılış ücreti, kilometre tarifesi ve indi-bindi ile tahmini taksi masrafınızı bulun.",
+    keywords: ["istanbul taksi hesaplama", "ankara taksi hesaplama", "istanbul taksi ücreti 2026", "istanbul taksi ücreti", "ankara taksi ücreti"],
     path: "/seyahat/taksi-ucreti-hesaplama",
 })
 
@@ -17,8 +17,8 @@ export default function TaksiHesaplamaPage() {
         <div className="max-w-4xl mx-auto">
             <JsonLd
                 data={calculatorSchema({
-                    name: "Taksi Ücreti Hesaplama 2025",
-                    description: "İstanbul ve Ankara için güncel 2025 taksi ücreti hesaplama aracı. Açılış ücreti, km maliyeti ve indi-bindi ücretleri ile tahmini taksi masrafınızı bulun.",
+                    name: "Taksi Ücreti Hesaplama İstanbul 2026",
+                    description: "İstanbul 2026 ve Ankara 2025 tarifeleriyle taksi ücreti hesaplama aracı. Açılış ücreti, km maliyeti ve indi-bindi ücretleri ile tahmini taksi masrafınızı bulun.",
                     path: "/seyahat/taksi-ucreti-hesaplama",
                     applicationCategory: "TravelApplication",
                 })}

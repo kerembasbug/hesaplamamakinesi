@@ -18,7 +18,7 @@ export default function AsgariOdemePage() {
             <JsonLd
                 data={calculatorSchema({
                     name: "Asgari Ödeme Hesaplama",
-                    description: "Kredi kartı ekstre borcuna göre asgari ödeme tutarı hesaplama aracı. BDDK'nın belirlediği %20 ve %40 oranlarına göre hesaplayın.",
+                    description: "Kredi kartı ekstre borcuna göre asgari ödeme tutarı hesaplama aracı. BDDK'nın kart limitine göre belirlediği %20, %30 ve %40 oranlarına göre hesaplayın.",
                     path: "/finans/asgari-odeme-hesaplama",
                     applicationCategory: "FinanceApplication",
                 })}

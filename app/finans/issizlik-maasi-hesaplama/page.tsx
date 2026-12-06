@@ -8,7 +8,7 @@ import { TarifeUyarisi } from "@/components/content/tarife-uyarisi"
 export const metadata = buildMetadata({
     title: "İşsizlik Maaşı Hesaplama 2026",
     description: "2026 işsizlik maaşı hesaplama aracı. Brüt maaşınıza ve çalışma sürenize göre işsizlik ödeneği tutarınızı, süresini ve tavan sınırını hesaplayın.",
-    keywords: ["işsizlik maaşı hesaplama 2025", "işsizlik ödeneği", "işsizlik maaşı", "işkur işsizlik maaşı", "2025 işsizlik"],
+    keywords: ["işsizlik maaşı hesaplama 2026", "işsizlik ödeneği", "işsizlik maaşı", "işkur işsizlik maaşı", "2026 işsizlik"],
     path: "/finans/issizlik-maasi-hesaplama",
 })
 
