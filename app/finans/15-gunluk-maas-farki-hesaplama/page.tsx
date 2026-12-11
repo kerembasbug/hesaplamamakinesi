@@ -16,7 +16,7 @@ export default function MaasFarkiPage() {
         <div className="max-w-4xl mx-auto">
             <JsonLd
                 data={calculatorSchema({
-                    name: "15 Günlük Maaş Farkı Hesaplama 2025",
+                    name: "15 Günlük Maaş Farkı Hesaplama 2026",
                     description: "Memur ve kamu çalışanları için 15 günlük maaş farkı hesaplama aracı. Ocak ve Temmuz maaş zammı farklarını anında hesaplayın.",
                     path: "/finans/15-gunluk-maas-farki-hesaplama",
                     applicationCategory: "FinanceApplication",
