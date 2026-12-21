@@ -46,6 +46,7 @@ import {
   Moon,
   LucideIcon
 } from "lucide-react"
+import { MTV_YILI } from "@/lib/mtv"
 
 export type Tool = {
   name: string
@@ -214,7 +215,7 @@ export const categories: Category[] = [
         icon: ClipboardList
       },
       {
-        name: "MTV Hesaplama 2026",
+        name: `MTV Hesaplama ${MTV_YILI}`,
         slug: "mtv-hesaplama",
         description: "Motorlu taşıtlar vergisi hesaplayın",
         icon: Receipt

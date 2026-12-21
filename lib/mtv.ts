@@ -1,6 +1,16 @@
 /**
- * 2026 Motorlu Taşıtlar Vergisi (MTV) tarifesi — otomobil, kaptıkaçtı, arazi taşıtı ve benzerleri.
+ * Motorlu Taşıtlar Vergisi (MTV) tarifeleri — otomobil, kaptıkaçtı, arazi taşıtı ve benzerleri.
  *
+ * YENİ YIL GÜNCELLEMESİ (tebliğ Resmî Gazete'de yayımlanınca; ÖNCE DEĞİL):
+ *  1. Yeni tabloyu `MTV_TARIFESI_<yıl>` olarak ekleyin, `MTV_TARIFELERI`ne kaydını (tebliğ, RG, PDF adresi) yazın.
+ *  2. `MTV_YILI`nı yeni yıla çevirin. Sayfa başlığı, H1, açıklama, schema, hesaplayıcı, tarife tablosu,
+ *     menü etiketi ve taksit tarihleri buradan okur; başka dosyada yıl aramaya gerek yok.
+ *  3. `MTV_SIRADAKI_YIL`ı `null` yapın (ya da bir sonraki yılın yeniden değerleme oranı ilan edilince doldurun).
+ *  4. tests/mtv.test.mjs içindeki "yürürlükteki yıl" testini ve örnek hücreleri yeni tabloya göre güncelleyin.
+ *  Tahmini (yeniden değerleme oranıyla çarpılmış) tutar bu dosyaya YAZILMAZ: Cumhurbaşkanı farklı oran
+ *  belirleyebiliyor (2026'da %25,49 yerine %18,95 uygulandı).
+ *
+ * 2026 tarifesi:
  * Kaynak: Motorlu Taşıtlar Vergisi Genel Tebliği (Seri No: 58), Resmî Gazete 31/12/2025,
  * Sayı 33124 (5. Mükerrer), (I) ve (I/A) sayılı tarifeler.
  * https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5-23.pdf
@@ -14,6 +24,7 @@
  *  - Yıllık vergi Ocak ve Temmuz'da iki eşit taksitte ödenir.
  */
 
+/** Hesaplayıcının ve sayfanın kullandığı, Resmî Gazete'de yayımlanmış en güncel tarifenin yılı. */
 export const MTV_YILI = 2026
 
 /** Yaş dilimleri (tarifedeki sütunlar). */
@@ -119,6 +130,105 @@ export const MTV_TARIFESI_2026: readonly MtvMotorDilimi[] = [
     },
 ]
 
+export type MtvTarifeKaydi = {
+    yil: number
+    tarife: readonly MtvMotorDilimi[]
+    /** Tarifeyi yayımlayan tebliğ. */
+    teblig: string
+    /** Resmî Gazete tarihi ve sayısı. */
+    resmiGazete: string
+    kaynakUrl: string
+}
+
+/** Resmî Gazete'de yayımlanmış tarifeler, yıla göre. Yayımlanmamış yıl buraya girmez. */
+export const MTV_TARIFELERI: Readonly<Record<number, MtvTarifeKaydi>> = {
+    2026: {
+        yil: 2026,
+        tarife: MTV_TARIFESI_2026,
+        teblig: "58 Seri No.lu MTV Genel Tebliği",
+        resmiGazete: "31/12/2025, Sayı 33124 (5. Mükerrer)",
+        kaynakUrl: "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5-23.pdf",
+    },
+}
+
+/** Verilen yılın tarife kaydı. Yayımlanmamış yıl için RangeError fırlatır (tahmin üretmez). */
+export function mtvTarifeKaydi(yil: number = MTV_YILI): MtvTarifeKaydi {
+    const kayit = MTV_TARIFELERI[yil]
+    if (!kayit) throw new RangeError(`${yil} MTV tarifesi yok (Resmî Gazete'de yayımlanmadı ya da eklenmedi)`)
+    return kayit
+}
+
+/** Yürürlükteki (MTV_YILI) tarife kaydı ve tablosu. */
+export const MTV_GUNCEL: MtvTarifeKaydi = mtvTarifeKaydi(MTV_YILI)
+export const MTV_TARIFESI: readonly MtvMotorDilimi[] = MTV_GUNCEL.tarife
+
+/**
+ * Tarifesi henüz yayımlanmamış bir sonraki yıl hakkında bilinen RESMÎ veri. Tutar içermez.
+ * Yeniden değerleme oranı: VUK Genel Tebliği (Sıra No: 599), Resmî Gazete 24/11/2026, Sayı 33440.
+ * Tarife yayımlanınca `null` yapılır.
+ */
+export type MtvSiradakiYil = {
+    yil: number
+    /** Yüzde olarak yeniden değerleme oranı. */
+    yenidenDegerlemeOrani: number
+    oranKaynagi: string
+    /** Tarifenin yayımlanıp yayımlanmadığına en son bakılan gün (ISO). */
+    sonKontrol: string
+}
+
+export const MTV_SIRADAKI_YIL: MtvSiradakiYil | null = {
+    yil: 2027,
+    yenidenDegerlemeOrani: 27.83,
+    oranKaynagi: "Vergi Usul Kanunu Genel Tebliği (Sıra No: 599), Resmî Gazete 24/11/2026, Sayı 33440",
+    sonKontrol: "2026-12-21",
+}
+
+/**
+ * 197 sayılı Kanun md. 10: Cumhurbaşkanı, yeniden değerleme oranının %50 fazlasını geçmemek ve
+ * %20'sinden az olmamak üzere yeni oran belirleyebilir. Olası artışın alt ve üst sınırı (yüzde).
+ */
+export function mtvArtisAraligi(yenidenDegerlemeOrani: number): { alt: number; ust: number } {
+    const yuvarla = (n: number) => Math.round(n * 100) / 100
+    return { alt: yuvarla(yenidenDegerlemeOrani * 0.2), ust: yuvarla(yenidenDegerlemeOrani * 1.5) }
+}
+
+/**
+ * Taksitlerin son ödeme günü (ISO, YYYY-AA-GG). Kanuni süre Ocak ve Temmuz aylarının sonudur;
+ * son gün hafta sonuna rastlarsa süre izleyen ilk iş gününe uzar (213 sayılı VUK md. 18).
+ * Yalnız hafta sonunu hesaba katar; resmî tatil ya da GİB'in süre uzatımı ayrıca kontrol edilir.
+ */
+export function mtvTaksitSonGunleri(yil: number): { ocak: string; temmuz: string } {
+    const sonGun = (ayIndeksi: number) => {
+        const gun = new Date(Date.UTC(yil, ayIndeksi, 31))
+        while (gun.getUTCDay() === 0 || gun.getUTCDay() === 6) gun.setUTCDate(gun.getUTCDate() + 1)
+        return gun.toISOString().slice(0, 10)
+    }
+    return { ocak: sonGun(0), temmuz: sonGun(6) }
+}
+
+/**
+ * Sayfa başlığı ve açıklaması, yıla göre. `MTV_YILI` değişince sayfa kendi kaydını bulur;
+ * kaydı olmayan yılda genel kalıba düşer.
+ */
+const MTV_SAYFA_METINLERI: Readonly<Record<number, { baslik: string; aciklama: string }>> = {
+    2026: {
+        baslik: "MTV Hesaplama 2026 - Taşıt Vergisi",
+        aciklama: "2026 MTV hesaplama aracı. Araç yaşı, motor hacmi ve araç değerine göre motorlu taşıtlar vergisini hesaplayın; Ocak ve Temmuz taksitleri gösterilir.",
+    },
+    // 2027 tarifesi yayımlanıp MTV_YILI 2027 yapıldığında kullanılacak (blog planı 6. hafta kartı).
+    2027: {
+        baslik: "MTV Hesaplama 2027: Yeni Tarife ve Taksit Tarihleri",
+        aciklama: "2027 MTV hesaplama aracı. Motor hacmi, araç yaşı ve taşıt değerine göre yeni tarifedeki yıllık vergiyi, iki taksiti ve son ödeme günlerini görün.",
+    },
+}
+
+export function mtvSayfaMetni(yil: number = MTV_YILI): { baslik: string; aciklama: string } {
+    return MTV_SAYFA_METINLERI[yil] ?? {
+        baslik: `MTV Hesaplama ${yil} - Taşıt Vergisi`,
+        aciklama: `${yil} MTV hesaplama aracı. Araç yaşı, motor hacmi ve araç değerine göre motorlu taşıtlar vergisini hesaplayın; Ocak ve Temmuz taksitleri gösterilir.`,
+    }
+}
+
 export type MtvGirdi = {
     motorId: string
     yas: MtvYasDilimi
@@ -130,9 +240,12 @@ export type MtvGirdi = {
 
 export type MtvSonuc = { yillik: number; ocak: number; temmuz: number }
 
-/** Yıllık MTV ve iki taksiti hesaplar. Geçersiz girdide RangeError fırlatır. */
-export function mtvHesapla(g: MtvGirdi): MtvSonuc {
-    const motor = MTV_TARIFESI_2026.find((m) => m.id === g.motorId)
+/**
+ * Yıllık MTV ve iki taksiti hesaplar. Geçersiz girdide ya da tarifesi yayımlanmamış yılda
+ * RangeError fırlatır. `yil` verilmezse yürürlükteki tarife (MTV_YILI) kullanılır.
+ */
+export function mtvHesapla(g: MtvGirdi, yil: number = MTV_YILI): MtvSonuc {
+    const motor = mtvTarifeKaydi(yil).tarife.find((m) => m.id === g.motorId)
     if (!motor) throw new RangeError(`Bilinmeyen motor dilimi: ${g.motorId}`)
     const sutun = MTV_YAS_DILIMLERI.indexOf(g.yas)
     if (sutun < 0) throw new RangeError(`Bilinmeyen yaş dilimi: ${g.yas}`)
@@ -153,7 +266,7 @@ export function mtvHesapla(g: MtvGirdi): MtvSonuc {
     return { yillik, ocak: taksit, temmuz: taksit }
 }
 
-/** Değer dilimi seçeneği için okunur etiket (2026 tablosundaki sınırlar). */
+/** Değer dilimi seçeneği için okunur etiket (verilen motor diliminin kendi tablosundaki sınırlar). */
 export function degerDilimiEtiketi(motor: MtvMotorDilimi, satir: number): string {
     const i = motor.degerDilimleri.findIndex((d) => d.satir === satir)
     if (i < 0) return ""

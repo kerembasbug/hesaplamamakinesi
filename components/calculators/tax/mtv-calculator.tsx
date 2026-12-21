@@ -6,10 +6,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 
-import { MTV_TARIFESI_2026, MTV_YILI, mtvHesapla, degerDilimiEtiketi, type MtvYasDilimi } from "@/lib/mtv"
+import { MTV_TARIFESI, MTV_YILI, mtvHesapla, degerDilimiEtiketi, type MtvYasDilimi } from "@/lib/mtv"
 
-// Tarife: 58 Seri No.lu MTV Genel Tebliği, Resmî Gazete 31/12/2025 (5. Mükerrer)
-// https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5-23.pdf — tutarlar lib/mtv.ts içinde.
+// Tarife ve kaynağı lib/mtv.ts içinde (MTV_TARIFELERI). Hesaplayıcı yürürlükteki yılı (MTV_YILI) kullanır;
+// yeni yıl tarifesi eklenip MTV_YILI değişince burada bir şey değiştirmek gerekmez.
 
 export function MtvCalculator() {
     const [motorId, setMotorId] = useState<string>("1301-1600")
@@ -18,7 +18,7 @@ export function MtvCalculator() {
     const [satir, setSatir] = useState<string>("")
     const [copied, setCopied] = useState(false)
 
-    const motor = MTV_TARIFESI_2026.find(m => m.id === motorId) ?? MTV_TARIFESI_2026[0]
+    const motor = MTV_TARIFESI.find(m => m.id === motorId) ?? MTV_TARIFESI[0]
     // Motor dilimi değişince geçersiz kalan değer dilimi yerine ilk satır kullanılır.
     const gecerliSatir = motor.degerDilimleri.some(d => String(d.satir) === satir)
         ? Number(satir)
@@ -86,7 +86,7 @@ export function MtvCalculator() {
                                 onChange={(e) => setMotorId(e.target.value)}
                                 className="w-full h-12 px-3 rounded-md border border-slate-300 bg-white dark:bg-slate-800"
                             >
-                                {MTV_TARIFESI_2026.map(m => (
+                                {MTV_TARIFESI.map(m => (
                                     <option key={m.id} value={m.id}>{m.etiket}</option>
                                 ))}
                             </select>
