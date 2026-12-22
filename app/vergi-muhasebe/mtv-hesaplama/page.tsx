@@ -80,7 +80,6 @@ export default function MtvHesaplamaPage() {
                             Şu an bilinen tek resmî veri yeniden değerleme oranıdır: <strong>%{yuzde(siradaki.yenidenDegerlemeOrani)}</strong> ({siradaki.oranKaynagi}).
                             MTV tutarları her yıl bu oranda artar; ancak Cumhurbaşkanı, oranın %20&apos;sinden az ve %50 fazlasından çok olmamak üzere
                             farklı bir oran belirleyebilir. Buna göre {siradaki.yil} artışı %{yuzde(aralik.alt)} ile %{yuzde(aralik.ust)} arasında bir yerde olur.
-                            Bu yetki geçen yıl kullanıldı: yeniden değerleme oranı %25,49 iken {MTV_YILI} MTV&apos;si %18,95 artırıldı.
                         </p>
                         <p>
                             Kesin tutarlar, yıl sonunda Resmî Gazete&apos;de yayımlanan MTV Genel Tebliği ile belli olur ({MTV_YILI} tarifesi {MTV_GUNCEL.resmiGazete.split(",")[0]} tarihinde

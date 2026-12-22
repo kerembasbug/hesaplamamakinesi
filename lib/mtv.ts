@@ -8,7 +8,7 @@
  *  3. `MTV_SIRADAKI_YIL`ı `null` yapın (ya da bir sonraki yılın yeniden değerleme oranı ilan edilince doldurun).
  *  4. tests/mtv.test.mjs içindeki "yürürlükteki yıl" testini ve örnek hücreleri yeni tabloya göre güncelleyin.
  *  Tahmini (yeniden değerleme oranıyla çarpılmış) tutar bu dosyaya YAZILMAZ: Cumhurbaşkanı farklı oran
- *  belirleyebiliyor (2026'da %25,49 yerine %18,95 uygulandı).
+ *  belirleyebiliyor.
  *
  * 2026 tarifesi:
  * Kaynak: Motorlu Taşıtlar Vergisi Genel Tebliği (Seri No: 58), Resmî Gazete 31/12/2025,
@@ -180,7 +180,7 @@ export const MTV_SIRADAKI_YIL: MtvSiradakiYil | null = {
     yil: 2027,
     yenidenDegerlemeOrani: 27.83,
     oranKaynagi: "Vergi Usul Kanunu Genel Tebliği (Sıra No: 599), Resmî Gazete 24/11/2026, Sayı 33440",
-    sonKontrol: "2026-12-21",
+    sonKontrol: "2026-12-22",
 }
 
 /**
