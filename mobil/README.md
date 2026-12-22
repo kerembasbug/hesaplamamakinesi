@@ -3,8 +3,8 @@
 Sitenin hesaplayıcılarını internetsiz çalışan bir uygulama kutusuna (Capacitor) koyar.
 Plan ve kararlar: `docs/play-uygulama-plani.md` (ana depo klasöründe).
 
-**Durum (6 Aralık 2026):** iskelet + 22 hesaplayıcı tarayıcıda denendi, deneme paketi (APK) derlendi; telefonda henüz açılmadı.
-Mağazaya hiçbir şey gönderilmedi; imza anahtarı, simge ve mağaza görselleri henüz yok.
+**Durum (22 Aralık 2026):** 22 hesaplayıcı Android 16 sanal telefonda denendi, imzalı mağaza paketi hazır.
+Mağazaya hiçbir şey gönderilmedi. Gerçek telefonda henüz denenmedi.
 
 ## Nasıl çalışır
 
@@ -39,20 +39,30 @@ Deneme paketi (imzasız, mağazaya gitmez):
 cd android && JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home" ./gradlew assembleDebug
 ```
 
+Mağaza paketi (imzalı): `npm run android`, sonra `cd android && ./gradlew bundleRelease`
+→ `android/app/build/outputs/bundle/release/app-release.aab`. Her yeni sürümde `versionCode` artırılır.
+
+## İmza anahtarı
+
+`android/release.keystore` + `android/keystore.properties` (git'e girmez). Yedekler:
+`~/hesaplama-app-anahtar/` ve `/Volumes/MAINBACKUP/claude/genel/hesaplama-app-anahtar/`.
+
+## Mağaza malzemesi (`magaza/`)
+
+`metinler.md` (ad, açıklama, form cevapları), `simge-512.png`, `gorsel/` (6 ekran + kapak).
+Yeniden üretim: `python3 magaza/simge.py`, `python3 magaza/gorseller.py`.
+
 ## Yayından önce kalanlar
 
-- [ ] Sanal ve gerçek telefonda deneme (geri tuşu, klavye, kenardan kenara ekran, eski Android)
-- [ ] Sitede `/veri/parametreler.json` yayını (onayla) ve uygulamanın onu okuduğunun doğrulanması
-- [ ] Sitede `/uygulama-gizlilik` sayfası (uygulama içinden bağlantı veriliyor, sayfa henüz yok)
-- [ ] Simge, açılış ekranı, mağaza görselleri ve metinleri
-- [ ] İmza anahtarı (iki yere yedekle) ve mağaza paketi (AAB)
-- [ ] 2027 rakamları açıklanınca site güncellemesi
-- [ ] Play Console kaydı ve formlar (plan, bölüm 3)
+- [ ] Gerçek telefonda deneme
+- [ ] 2027 rakamları açıklanınca site güncellemesi (`lib/constants/tr-2026.ts`, `lib/kira-artis.ts`), sonra
+      paketi ve `magaza/ham/` ekran görüntülerini yenileme
+- [ ] Play Console kaydı ve formlar; incelemeye gönderme (kullanıcı onayıyla)
 
 ## Bilinen eksikler
 
-- Kira artışı ekranındaki "sonraki oran şu tarihte açıklanacak" cümlesi pakete gömülü tarihten
-  gelir; uzaktan güncellenmez. Tarih geçtikten sonra bayat görünür.
+- Kira artışı ekranındaki TÜİK bülten tarihi pakete gömülüdür; uzaktan güncellenmez.
+- Tarayıcı bileşeni (WebView) 111'den eskiyse uygulama yerine `public/eski-telefon.html` açılır.
 - Çalışma günü hesaplayıcısı tatil listesi doğrulanmadığı için uygulamaya alınmadı
   (ayrıntı `src/katalog.tsx`). İşsizlik maaşı ve mevduat faizi 6 Aralık'ta sitede
   düzeltilip eklendi (22 hesaplayıcı).
