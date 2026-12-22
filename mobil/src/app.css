@@ -13,3 +13,7 @@ body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
 
 .guvenli-ust { padding-top: env(safe-area-inset-top); }
 .guvenli-alt { padding-bottom: max(env(safe-area-inset-bottom), 1rem); }
+
+/* Renkli başlıklı kartlarda başlık kartın üst kenarına otursun (kartın kendi üst boşluğu kalkar). */
+[data-slot="card"]:has(> [data-slot="card-header"][class*="bg-gradient"]) { padding-top: 0; padding-bottom: 0; gap: 0; }
+[data-slot="card-header"][class*="bg-gradient"] { padding-block: 1rem; }

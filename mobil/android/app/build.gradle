@@ -1,5 +1,10 @@
 apply plugin: 'com.android.application'
 
+// İmza bilgisi depoda durmaz: mobil/android/keystore.properties
+def imzaDosyasi = rootProject.file("keystore.properties")
+def imza = new Properties()
+if (imzaDosyasi.exists()) { imzaDosyasi.withInputStream { imza.load(it) } }
+
 android {
     namespace = "com.hesaplamamakinesi.app"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -16,8 +21,19 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        release {
+            if (imzaDosyasi.exists()) {
+                storeFile rootProject.file(imza["storeFile"])
+                storePassword imza["storePassword"]
+                keyAlias imza["keyAlias"]
+                keyPassword imza["keyPassword"]
+            }
+        }
+    }
     buildTypes {
         release {
+            if (imzaDosyasi.exists()) { signingConfig signingConfigs.release }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
