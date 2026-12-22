@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
+import { sayiOku } from "@/lib/sayi"
 
 type CalculationType = "valueOfPercent" | "percentOfValue" | "percentChange" | "addPercent" | "subtractPercent"
 
@@ -18,8 +19,8 @@ export function PercentageCalculator() {
     const [copied, setCopied] = useState(false)
 
     const calculate = useCallback(() => {
-        const v1 = parseFloat(value1.replace(/,/g, "."))
-        const v2 = parseFloat(value2.replace(/,/g, "."))
+        const v1 = sayiOku(value1)
+        const v2 = sayiOku(value2)
 
         if (isNaN(v1) || isNaN(v2)) {
             setResult(null)

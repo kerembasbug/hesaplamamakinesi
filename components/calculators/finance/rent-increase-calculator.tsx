@@ -15,19 +15,7 @@ import {
     sonKayit,
     kiraArtisHesapla,
 } from "@/lib/kira-artis"
-
-/** Oran: "31,13" ya da "31.13" — binlik ayırıcı beklenmez. */
-const oranSayi = (s: string) => parseFloat(s.replace(",", "."))
-
-/**
- * Tutar: "20.000", "20000", "20.000,50" ya da "20000.5".
- * Virgül varsa noktalar binliktir; yoksa yalnızca üç haneli gruplar binlik sayılır.
- */
-const tutarSayi = (s: string) => {
-    if (s.includes(",")) return parseFloat(s.replace(/\./g, "").replace(",", "."))
-    if (/^\d{1,3}(\.\d{3})+$/.test(s)) return parseFloat(s.replace(/\./g, ""))
-    return parseFloat(s)
-}
+import { oranOku, sayiOku } from "@/lib/sayi"
 
 const tl = (n: number) =>
     new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", minimumFractionDigits: 2 }).format(n)
@@ -45,14 +33,14 @@ export function RentIncreaseCalculator() {
     const [seciliAy, setSeciliAy] = useState<string | null>(son.yenilemeAyi)
 
     const sonuc = useMemo(() => {
-        const k = tutarSayi(kira)
-        const o = oranSayi(oran)
+        const k = sayiOku(kira)
+        const o = oranOku(oran)
         if (!Number.isFinite(k) || !Number.isFinite(o) || k <= 0 || o < 0) return null
         return kiraArtisHesapla(k, o)
     }, [kira, oran])
 
     const yasalSinir = KIRA_TUFE_VERISI.find((k) => k.yenilemeAyi === seciliAy)
-    const sinirUstu = yasalSinir !== undefined && oranSayi(oran) > yasalSinir.oran
+    const sinirUstu = yasalSinir !== undefined && oranOku(oran) > yasalSinir.oran
 
     return (
         <div className="w-full max-w-2xl mx-auto space-y-6">

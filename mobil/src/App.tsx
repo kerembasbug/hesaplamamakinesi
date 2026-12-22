@@ -1,10 +1,10 @@
-import { useEffect, useState, useSyncExternalStore } from "react"
+import { useEffect, useState } from "react"
 import { ArrowLeft, ChevronRight, ExternalLink, Info, Search, ShieldAlert } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { KAYNAKLAR, guncellemeEtiketi } from "@/lib/constants/tr-2026"
 import { GRUPLAR, aracAra, aracBul, type Arac } from "./katalog"
-import { bekleyeniUygula, veriSurumu, veriyeAboneOl } from "./veri-yukle"
+import { bekleyeniUygula } from "./veri-yukle"
 
 const SITE = "https://hesaplamamakinesi.com"
 const izli = (yol: string, konum: string) => `${SITE}${yol}?utm_source=android-app&utm_medium=app&utm_campaign=${konum}`
@@ -241,9 +241,6 @@ function KaynaklarEkrani() {
 
 export function App() {
     const adres = useAdres()
-    // Yeni rakam geldiyse ekranı yeniden kurar (yalnız ana ekrandayken uygulanır).
-    const surum = useSyncExternalStore(veriyeAboneOl, veriSurumu)
-
     useEffect(() => {
         if (adres === "/") bekleyeniUygula()
     }, [adres])
@@ -251,7 +248,7 @@ export function App() {
     const arac = adres.startsWith("/arac/") ? aracBul(adres.slice("/arac/".length)) : undefined
 
     return (
-        <div key={surum} className="min-h-full bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+        <div className="min-h-full bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
             {arac ? <AracEkrani key={arac.id} arac={arac} /> : adres === "/kaynaklar" ? <KaynaklarEkrani /> : <AnaEkran />}
         </div>
     )

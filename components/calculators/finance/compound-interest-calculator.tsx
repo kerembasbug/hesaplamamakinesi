@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Separator } from "@/components/ui/separator"
+import { oranOku, sayiOku } from "@/lib/sayi"
 
 type CompoundFrequency = "1" | "4" | "12" | "365"
 
@@ -27,8 +28,8 @@ export function CompoundInterestCalculator() {
     const [copied, setCopied] = useState<string | null>(null)
 
     const calculateCompoundInterest = useCallback(() => {
-        const p = parseFloat(principal.replace(/,/g, "."))
-        const r = parseFloat(rate.replace(/,/g, ".")) / 100
+        const p = sayiOku(principal)
+        const r = oranOku(rate) / 100
         const t = parseInt(years)
         const n = parseInt(frequency)
 

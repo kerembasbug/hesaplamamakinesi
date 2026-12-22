@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Separator } from "@/components/ui/separator"
 import { MEVDUAT_STOPAJI, mevduatStopajOrani, mevduatStopajiSuresiDoldu } from "@/lib/constants/tr-2026"
+import { oranOku, sayiOku } from "@/lib/sayi"
 
 const yuzde = (oran: number) => `%${(oran * 100).toLocaleString("tr-TR", { maximumFractionDigits: 1 })}`
 const SON_GUN = new Date(`${MEVDUAT_STOPAJI.gecerlilikSonu}T00:00:00`).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })
@@ -31,8 +32,8 @@ export function DepositCalculator() {
     const [copied, setCopied] = useState<string | null>(null)
 
     const calculateDeposit = useCallback(() => {
-        const p = parseFloat(principal.replace(/,/g, "."))
-        const annualRate = parseFloat(rate.replace(/,/g, "."))
+        const p = sayiOku(principal)
+        const annualRate = oranOku(rate)
         const days = parseInt(termDays)
 
         if (isNaN(p) || isNaN(annualRate) || p <= 0 || annualRate <= 0) {

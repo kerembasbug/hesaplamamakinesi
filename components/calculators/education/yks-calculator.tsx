@@ -123,7 +123,7 @@ export function YksCalculator() {
                             <GraduationCap className="h-7 w-7" />
                         </div>
                         <div>
-                            <CardTitle className="text-2xl">YKS Net Hesaplama 2025</CardTitle>
+                            <CardTitle className="text-2xl">YKS Net Hesaplama</CardTitle>
                             <CardDescription className="text-orange-100">
                                 TYT ve AYT net hesaplayıcı
                             </CardDescription>

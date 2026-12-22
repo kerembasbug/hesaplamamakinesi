@@ -6,24 +6,25 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
-import {
-    ASGARI_UCRET,
-    DAMGA_VERGISI,
-    ISSIZLIK_MAASI,
-    VERGI_YILI,
-    guncellemeEtiketi,
-    issizlikOdenegiHesapla,
-} from "@/lib/constants/tr-2026"
 
-const binde = (oran: number) => (oran * 1000).toLocaleString("tr-TR", { maximumFractionDigits: 2 })
+import { ASGARI_UCRET, DAMGA_VERGISI, ISSIZLIK_MAASI, VERGI_YILI } from "@/lib/constants/tr-2026"
+import { sayiOku } from "@/lib/sayi"
+
+// 4447 sayılı Kanun md. 50: günlük ödenek, son 4 aylık prime esas günlük ortalama brüt kazancın %40'ı;
+// aylık brüt asgari ücretin %80'ini geçemez; damga vergisi dışında kesinti yapılmaz.
+// https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4447.pdf
+// Brüt asgari ücret 2026: 33.030 TL (Asgari Ücret Tespit Komisyonu Kararı, RG 26/12/2025 sayı 33119) — tr-2026.ts'ten okunur.
+const ASGARI_UCRET_BRUT = ASGARI_UCRET.brutAylik
+const ISSIZLIK_ORANI = ISSIZLIK_MAASI.oran // Brüt ücretin %40'ı
+const TAVAN_CARPAN = ISSIZLIK_MAASI.ustSinirCarpani // Asgari ücretin %80'ini geçemez
+const DAMGA_ORANI = DAMGA_VERGISI.ucret // binde 7,59
 
 export function UnemploymentCalculator() {
     const [brutMaas, setBrutMaas] = useState<string>("")
     const [calismaSuresi, setCalismaSuresi] = useState<string>("600")
     const [result, setResult] = useState<{
         aylikOdeme: number
-        brutOdeme: number
-        damgaVergisi: number
+        aylikNet: number
         gunlukOdeme: number
         toplamGun: number
         toplamOdeme: number
@@ -32,7 +33,7 @@ export function UnemploymentCalculator() {
     const [copied, setCopied] = useState(false)
 
     const calculate = useCallback(() => {
-        const brut = parseFloat(brutMaas.replace(/\./g, "").replace(",", "."))
+        const brut = sayiOku(brutMaas)
         const gun = parseInt(calismaSuresi)
 
         if (isNaN(brut) || brut <= 0 || isNaN(gun)) {
@@ -40,7 +41,18 @@ export function UnemploymentCalculator() {
             return
         }
 
-        const odenek = issizlikOdenegiHesapla(brut)
+        // Tavan hesaplama: Asgari ücretin %80'i
+        const tavanMiktar = ASGARI_UCRET_BRUT * TAVAN_CARPAN
+
+        // Brüt maaşın %40'ı
+        let hesaplananMaas = brut * ISSIZLIK_ORANI
+        let tavanUygulandiMi = false
+
+        // Tavan kontrolü
+        if (hesaplananMaas > tavanMiktar) {
+            hesaplananMaas = tavanMiktar
+            tavanUygulandiMi = true
+        }
 
         // Ödeme süresi (gün cinsinden)
         let toplamGun = 0
@@ -48,17 +60,18 @@ export function UnemploymentCalculator() {
         else if (gun >= 900 && gun < 1080) toplamGun = 240 // 8 ay
         else if (gun >= 1080) toplamGun = 300 // 10 ay
 
-        const gunlukOdeme = odenek.net / 30
-        const toplamOdeme = gunlukOdeme * toplamGun
+        const gunlukOdeme = hesaplananMaas / 30
+        const toplamOdeme = (hesaplananMaas / 30) * toplamGun
+
+        const damga = hesaplananMaas * DAMGA_ORANI
 
         setResult({
-            aylikOdeme: odenek.net,
-            brutOdeme: odenek.brut,
-            damgaVergisi: odenek.damgaVergisi,
+            aylikOdeme: Math.round(hesaplananMaas * 100) / 100,
+            aylikNet: Math.round((hesaplananMaas - damga) * 100) / 100,
             gunlukOdeme: Math.round(gunlukOdeme * 100) / 100,
             toplamGun,
             toplamOdeme: Math.round(toplamOdeme * 100) / 100,
-            tavanUygulandiMi: odenek.tavanUygulandi,
+            tavanUygulandiMi
         })
     }, [brutMaas, calismaSuresi])
 
@@ -128,12 +141,11 @@ export function UnemploymentCalculator() {
                             <div className="text-sm text-blue-700 dark:text-blue-300">
                                 <strong>{VERGI_YILI} Yılı Değerleri:</strong>
                                 <ul className="mt-1 space-y-1">
-                                    <li>• Asgari Ücret (Brüt): {formatCurrency(ASGARI_UCRET.brutAylik)}</li>
-                                    <li>• Tavan: Brüt asgari ücretin %{ISSIZLIK_MAASI.ustSinirCarpani * 100}&apos;i = {formatCurrency(ASGARI_UCRET.brutAylik * ISSIZLIK_MAASI.ustSinirCarpani)}</li>
-                                    <li>• Ödeme Oranı: Brüt maaşın %{ISSIZLIK_MAASI.oran * 100}&apos;ı</li>
-                                    <li>• Kesinti: yalnız damga vergisi (binde {binde(DAMGA_VERGISI.ucret)})</li>
+                                    <li>• Asgari Ücret (Brüt): {formatCurrency(ASGARI_UCRET_BRUT)}</li>
+                                    <li>• Tavan: Asgari ücretin %80'i = {formatCurrency(ASGARI_UCRET_BRUT * TAVAN_CARPAN)}</li>
+                                    <li>• Ödeme Oranı: Brüt maaşın %40'ı</li>
+                                    <li>• Kesinti: Yalnız damga vergisi (binde 7,59)</li>
                                 </ul>
-                                <p className="mt-2 text-xs">{guncellemeEtiketi()}</p>
                             </div>
                         </div>
                     </div>
@@ -162,11 +174,9 @@ export function UnemploymentCalculator() {
                         )}
 
                         <div className="text-center p-6 rounded-2xl bg-gradient-to-r from-blue-500 to-indigo-500 text-white">
-                            <p className="text-sm text-blue-100 mb-1">Aylık İşsizlik Maaşınız (net)</p>
+                            <p className="text-sm text-blue-100 mb-1">Aylık İşsizlik Maaşınız</p>
                             <p className="text-4xl font-bold">{formatCurrency(result.aylikOdeme)}</p>
-                            <p className="mt-1 text-sm text-blue-100">
-                                Brüt {formatCurrency(result.brutOdeme)} − damga vergisi {formatCurrency(result.damgaVergisi)}
-                            </p>
+                            <p className="text-sm text-blue-100 mt-1">Damga vergisi düşülünce ele geçen: {formatCurrency(result.aylikNet)}</p>
                         </div>
 
                         <div className="grid sm:grid-cols-3 gap-4">

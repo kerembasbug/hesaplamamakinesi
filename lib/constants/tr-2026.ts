@@ -22,7 +22,6 @@ export const KAYNAKLAR = {
     gib: { ad: "Gelir İdaresi Başkanlığı", url: "https://www.gib.gov.tr/" },
     sgk: { ad: "Sosyal Güvenlik Kurumu", url: "https://www.sgk.gov.tr/" },
     csgb: { ad: "Çalışma ve Sosyal Güvenlik Bakanlığı", url: "https://www.csgb.gov.tr/" },
-    iskur: { ad: "Türkiye İş Kurumu (İŞKUR)", url: "https://www.iskur.gov.tr/" },
 } as const satisfies Record<string, Kaynak>
 
 /* ------------------------------------------------------------------ ASGARİ ÜCRET */
@@ -204,37 +203,8 @@ export const ISSIZLIK_MAASI = {
     oran: 0.4,
     /** Ödenek, brüt asgari ücretin %80'ini aşamaz. */
     ustSinirCarpani: 0.8,
-    kaynak: KAYNAKLAR.iskur,
+    kaynak: KAYNAKLAR.csgb,
 } as const
-
-export type IssizlikOdenegi = {
-    /** %40 kuralıyla bulunan tutar (tavan uygulanmadan). */
-    hesaplanan: number
-    /** Brüt asgari ücretin %80'i. */
-    tavan: number
-    tavanUygulandi: boolean
-    brut: number
-    /** Ödenekten kesilen tek kalem: damga vergisi (ücret oranı, binde 7,59). */
-    damgaVergisi: number
-    net: number
-}
-
-/**
- * Aylık işsizlik ödeneği (4447 s. Kanun md. 50). Ödenekten damga vergisi
- * dışında kesinti yapılmaz. Kontrol: 2026 tavanı 26.424,00 brüt →
- * 26.223,44 net; asgari ücretli 13.212,00 brüt → 13.111,72 net.
- *
- * @param ortalamaBrut  Son 4 ayın aylık ortalama brüt (prime esas) kazancı
- */
-export function issizlikOdenegiHesapla(ortalamaBrut: number): IssizlikOdenegi {
-    const kurus = (n: number) => Math.round(n * 100) / 100
-    const tavan = kurus(ASGARI_UCRET.brutAylik * ISSIZLIK_MAASI.ustSinirCarpani)
-    const hesaplanan = kurus(Math.max(0, ortalamaBrut) * ISSIZLIK_MAASI.oran)
-    const tavanUygulandi = hesaplanan > tavan
-    const brut = tavanUygulandi ? tavan : hesaplanan
-    const damgaVergisi = kurus(brut * DAMGA_VERGISI.ucret)
-    return { hesaplanan, tavan, tavanUygulandi, brut, damgaVergisi, net: kurus(brut - damgaVergisi) }
-}
 
 /* ------------------------------------------------------------ MEVDUAT STOPAJI */
 

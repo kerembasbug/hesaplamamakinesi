@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { oranOku, sayiOku } from "@/lib/sayi"
 
 type DocumentType = "contract" | "salary" | "tender" | "receipt" | "custom"
 
@@ -33,7 +34,7 @@ export function StampTaxCalculator() {
     const [copied, setCopied] = useState(false)
 
     const calculateStampTax = useCallback(() => {
-        const value = parseFloat(documentValue.replace(/,/g, "."))
+        const value = sayiOku(documentValue)
 
         if (isNaN(value) || value <= 0) {
             setResult(null)
@@ -42,7 +43,7 @@ export function StampTaxCalculator() {
 
         let rate: number
         if (documentType === "custom") {
-            rate = parseFloat(customRate.replace(/,/g, ".")) / 1000
+            rate = oranOku(customRate) / 1000
             if (isNaN(rate)) rate = 0.00948
         } else {
             rate = stampTaxRates[documentType].rate
@@ -215,7 +216,7 @@ export function StampTaxCalculator() {
                     <div className="flex items-start gap-3">
                         <FileText className="h-5 w-5 text-violet-500 mt-0.5" />
                         <div className="text-sm text-slate-600 dark:text-slate-400">
-                            <p className="font-medium text-slate-900 dark:text-white mb-2">Damga Vergisi Oranları (2026)</p>
+                            <p className="font-medium text-slate-900 dark:text-white mb-2">Damga Vergisi Oranları</p>
                             <ul className="space-y-1">
                                 <li>• Sözleşmeler, taahhütnameler: Binde 9.48</li>
                                 <li>• Maaş, ücret, ikramiye: Binde 7.59</li>

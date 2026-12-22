@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
+import { oranOku, sayiOku } from "@/lib/sayi"
 
 interface CalculationResult {
     futureNominalValue: number
@@ -24,8 +25,8 @@ export function InflationCalculator() {
     const [copied, setCopied] = useState<string | null>(null)
 
     const calculateInflation = useCallback(() => {
-        const a = parseFloat(amount.replace(/,/g, "."))
-        const rate = parseFloat(inflationRate.replace(/,/g, ".")) / 100
+        const a = sayiOku(amount)
+        const rate = oranOku(inflationRate) / 100
         const y = parseInt(years)
 
         if (isNaN(a) || isNaN(rate) || isNaN(y) || a <= 0 || rate < 0 || y <= 0) {

@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
+import { sayiOku } from "@/lib/sayi"
 
 interface CalculationResult {
     roi: number
@@ -21,8 +22,8 @@ export function RoiCalculator() {
     const [copied, setCopied] = useState<string | null>(null)
 
     const calculateROI = useCallback(() => {
-        const inv = parseFloat(investment.replace(/,/g, "."))
-        const final = parseFloat(finalValue.replace(/,/g, "."))
+        const inv = sayiOku(investment)
+        const final = sayiOku(finalValue)
 
         if (isNaN(inv) || isNaN(final) || inv <= 0) {
             setResult(null)

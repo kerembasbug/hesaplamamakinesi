@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
+import { sayiOku, sonucYaz } from "@/lib/sayi"
 
 const weightUnits = [
     { value: "ton", label: "Ton", factor: 1000 },
@@ -27,7 +28,7 @@ export function WeightConverter() {
     const [copied, setCopied] = useState(false)
 
     const convert = useCallback(() => {
-        const value = parseFloat(fromValue.replace(/,/g, "."))
+        const value = sayiOku(fromValue)
         if (isNaN(value)) { setResult(null); return }
 
         const fromFactor = weightUnits.find(u => u.value === fromUnit)?.factor || 1
@@ -35,7 +36,7 @@ export function WeightConverter() {
 
         const baseValue = value * fromFactor
         const converted = baseValue / toFactor
-        setResult((Math.round(converted * 1000000) / 1000000).toString())
+        setResult(sonucYaz(converted))
     }, [fromValue, fromUnit, toUnit])
 
     useEffect(() => { convert() }, [convert])

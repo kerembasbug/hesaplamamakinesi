@@ -1,66 +1,36 @@
 "use client"
 
 import { useState, useEffect, useCallback } from "react"
-import { CreditCard, Copy, Check, Calculator, TrendingUp, PiggyBank } from "lucide-react"
+import { CreditCard, Copy, Check, Calculator } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
-
-interface CalculationResult {
-    monthlyPayment: number
-    totalPayment: number
-    totalInterest: number
-    schedule: { month: number; payment: number; principal: number; interest: number; balance: number }[]
-}
+import { oranOku, sayiOku } from "@/lib/sayi"
+import { krediHesapla, type KrediSonucu, type KrediTuru } from "@/lib/kredi"
 
 export function LoanCalculator() {
     const [principal, setPrincipal] = useState<string>("")
     const [rate, setRate] = useState<string>("")
+    const [type, setType] = useState<KrediTuru>("ihtiyac")
     const [term, setTerm] = useState<string>("")
-    const [result, setResult] = useState<CalculationResult | null>(null)
+    const [result, setResult] = useState<KrediSonucu | null>(null)
     const [copied, setCopied] = useState<string | null>(null)
     const [showSchedule, setShowSchedule] = useState(false)
 
     const calculateLoan = useCallback(() => {
-        const p = parseFloat(principal.replace(/,/g, "."))
-        const annualRate = parseFloat(rate.replace(/,/g, "."))
+        const p = sayiOku(principal)
+        const monthlyRate = oranOku(rate)
         const months = parseInt(term)
 
-        if (isNaN(p) || isNaN(annualRate) || isNaN(months) || p <= 0 || annualRate <= 0 || months <= 0) {
+        if (isNaN(p) || isNaN(monthlyRate) || isNaN(months) || p <= 0 || monthlyRate < 0 || months <= 0 || months > 600) {
             setResult(null)
             return
         }
 
-        const monthlyRate = annualRate / 100 / 12
-        const monthlyPayment = (p * monthlyRate * Math.pow(1 + monthlyRate, months)) / (Math.pow(1 + monthlyRate, months) - 1)
-        const totalPayment = monthlyPayment * months
-        const totalInterest = totalPayment - p
-
-        // Generate amortization schedule
-        const schedule: CalculationResult["schedule"] = []
-        let balance = p
-        for (let month = 1; month <= Math.min(months, 12); month++) {
-            const interest = balance * monthlyRate
-            const principalPart = monthlyPayment - interest
-            balance -= principalPart
-            schedule.push({
-                month,
-                payment: Math.round(monthlyPayment * 100) / 100,
-                principal: Math.round(principalPart * 100) / 100,
-                interest: Math.round(interest * 100) / 100,
-                balance: Math.max(0, Math.round(balance * 100) / 100)
-            })
-        }
-
-        setResult({
-            monthlyPayment: Math.round(monthlyPayment * 100) / 100,
-            totalPayment: Math.round(totalPayment * 100) / 100,
-            totalInterest: Math.round(totalInterest * 100) / 100,
-            schedule
-        })
-    }, [principal, rate, term])
+        setResult(krediHesapla(p, monthlyRate, months, type))
+    }, [principal, rate, term, type])
 
     useEffect(() => {
         calculateLoan()
@@ -101,6 +71,14 @@ export function LoanCalculator() {
                     </div>
                 </CardHeader>
                 <CardContent className="p-6 space-y-6">
+                    <div className="grid grid-cols-2 gap-2" role="group" aria-label="Kredi türü">
+                        <Button variant={type === "ihtiyac" ? "default" : "outline"} aria-pressed={type === "ihtiyac"} onClick={() => setType("ihtiyac")} className={`h-12 ${type === "ihtiyac" ? "bg-indigo-600 hover:bg-indigo-700 text-white" : ""}`}>
+                            İhtiyaç / Taşıt
+                        </Button>
+                        <Button variant={type === "konut" ? "default" : "outline"} aria-pressed={type === "konut"} onClick={() => setType("konut")} className={`h-12 ${type === "konut" ? "bg-indigo-600 hover:bg-indigo-700 text-white" : ""}`}>
+                            Konut
+                        </Button>
+                    </div>
                     <div className="grid gap-4 sm:grid-cols-3">
                         <div className="space-y-2">
                             <Label htmlFor="principal" className="text-sm font-medium text-slate-700 dark:text-slate-300">
@@ -122,7 +100,7 @@ export function LoanCalculator() {
 
                         <div className="space-y-2">
                             <Label htmlFor="rate" className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                                Yıllık Faiz (%)
+                                Aylık Faiz (%)
                             </Label>
                             <div className="relative">
                                 <span className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">%</span>
@@ -130,7 +108,7 @@ export function LoanCalculator() {
                                     id="rate"
                                     type="text"
                                     inputMode="decimal"
-                                    placeholder="2.49"
+                                    placeholder="3,49"
                                     value={rate}
                                     onChange={(e) => setRate(e.target.value.replace(/[^0-9.,]/g, ""))}
                                     className="pr-8 h-12 border-slate-300 focus:border-indigo-500"
@@ -167,12 +145,12 @@ export function LoanCalculator() {
                         <div className="flex items-center justify-between p-4 rounded-lg bg-gradient-to-r from-indigo-500 to-indigo-600 text-white">
                             <div>
                                 <p className="text-sm text-indigo-100">Aylık Taksit</p>
-                                <p className="text-3xl font-bold">{formatCurrency(result.monthlyPayment)}</p>
+                                <p className="text-3xl font-bold">{formatCurrency(result.taksit)}</p>
                             </div>
                             <Button
                                 variant="secondary"
                                 size="sm"
-                                onClick={() => copyToClipboard(result.monthlyPayment.toFixed(2), "monthly")}
+                                onClick={() => copyToClipboard(result.taksit.toFixed(2), "monthly")}
                                 className="bg-white/20 hover:bg-white/30 text-white border-0"
                             >
                                 {copied === "monthly" ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
@@ -184,13 +162,13 @@ export function LoanCalculator() {
                                 <div>
                                     <p className="text-sm text-slate-500 dark:text-slate-400">Toplam Geri Ödeme</p>
                                     <p className="text-xl font-bold text-slate-900 dark:text-white">
-                                        {formatCurrency(result.totalPayment)}
+                                        {formatCurrency(result.toplamOdeme)}
                                     </p>
                                 </div>
                                 <Button
                                     variant="outline"
                                     size="sm"
-                                    onClick={() => copyToClipboard(result.totalPayment.toFixed(2), "total")}
+                                    onClick={() => copyToClipboard(result.toplamOdeme.toFixed(2), "total")}
                                 >
                                     {copied === "total" ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
                                 </Button>
@@ -200,19 +178,25 @@ export function LoanCalculator() {
                                 <div>
                                     <p className="text-sm text-red-600 dark:text-red-400">Toplam Faiz</p>
                                     <p className="text-xl font-bold text-red-700 dark:text-red-300">
-                                        {formatCurrency(result.totalInterest)}
+                                        {formatCurrency(result.toplamFaiz)}
                                     </p>
                                 </div>
                                 <Button
                                     variant="outline"
                                     size="sm"
-                                    onClick={() => copyToClipboard(result.totalInterest.toFixed(2), "interest")}
+                                    onClick={() => copyToClipboard(result.toplamFaiz.toFixed(2), "interest")}
                                     className="text-red-600 hover:bg-red-100"
                                 >
                                     {copied === "interest" ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
                                 </Button>
                             </div>
                         </div>
+
+                        <p className="text-sm text-slate-600 dark:text-slate-400">
+                            {type === "ihtiyac"
+                                ? `Taksite, faiz üzerinden alınan KKDF (%15) ve BSMV (%15) dahildir. Toplam vergi: ${formatCurrency(result.toplamVergi)}`
+                                : "Konut kredisinde KKDF alınmaz. Üzerinize kayıtlı başka konut varsa banka BSMV ekleyebilir; bu tutar hesaba dahil değildir."}
+                        </p>
 
                         <Separator />
 
@@ -233,18 +217,18 @@ export function LoanCalculator() {
                                                 <th className="py-2 px-3 text-left font-medium text-slate-600 dark:text-slate-400">Ay</th>
                                                 <th className="py-2 px-3 text-right font-medium text-slate-600 dark:text-slate-400">Taksit</th>
                                                 <th className="py-2 px-3 text-right font-medium text-slate-600 dark:text-slate-400">Anapara</th>
-                                                <th className="py-2 px-3 text-right font-medium text-slate-600 dark:text-slate-400">Faiz</th>
+                                                <th className="py-2 px-3 text-right font-medium text-slate-600 dark:text-slate-400">{type === "ihtiyac" ? "Faiz + vergi" : "Faiz"}</th>
                                                 <th className="py-2 px-3 text-right font-medium text-slate-600 dark:text-slate-400">Kalan</th>
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            {result.schedule.map((row) => (
-                                                <tr key={row.month} className="border-b border-slate-100 dark:border-slate-800">
-                                                    <td className="py-2 px-3 text-slate-900 dark:text-white">{row.month}</td>
-                                                    <td className="py-2 px-3 text-right text-slate-900 dark:text-white">{formatCurrency(row.payment)}</td>
-                                                    <td className="py-2 px-3 text-right text-green-600">{formatCurrency(row.principal)}</td>
-                                                    <td className="py-2 px-3 text-right text-red-600">{formatCurrency(row.interest)}</td>
-                                                    <td className="py-2 px-3 text-right text-slate-600 dark:text-slate-400">{formatCurrency(row.balance)}</td>
+                                            {result.plan.slice(0, 12).map((row) => (
+                                                <tr key={row.ay} className="border-b border-slate-100 dark:border-slate-800">
+                                                    <td className="py-2 px-3 text-slate-900 dark:text-white">{row.ay}</td>
+                                                    <td className="py-2 px-3 text-right text-slate-900 dark:text-white">{formatCurrency(row.taksit)}</td>
+                                                    <td className="py-2 px-3 text-right text-green-600">{formatCurrency(row.anapara)}</td>
+                                                    <td className="py-2 px-3 text-right text-red-600">{formatCurrency(row.faiz + row.vergi)}</td>
+                                                    <td className="py-2 px-3 text-right text-slate-600 dark:text-slate-400">{formatCurrency(row.kalan)}</td>
                                                 </tr>
                                             ))}
                                         </tbody>
@@ -255,28 +239,6 @@ export function LoanCalculator() {
                     </CardContent>
                 </Card>
             )}
-
-            <Card className="border-slate-200 dark:border-slate-800">
-                <CardContent className="p-4">
-                    <div className="grid sm:grid-cols-3 gap-4 text-center">
-                        <div className="p-3 rounded-lg bg-blue-50 dark:bg-blue-900/20">
-                            <PiggyBank className="h-6 w-6 text-blue-500 mx-auto mb-2" />
-                            <p className="text-xs text-slate-600 dark:text-slate-400">İhtiyaç Kredisi</p>
-                            <p className="text-sm font-semibold text-slate-900 dark:text-white">%2.49 - %4.99</p>
-                        </div>
-                        <div className="p-3 rounded-lg bg-green-50 dark:bg-green-900/20">
-                            <TrendingUp className="h-6 w-6 text-green-500 mx-auto mb-2" />
-                            <p className="text-xs text-slate-600 dark:text-slate-400">Konut Kredisi</p>
-                            <p className="text-sm font-semibold text-slate-900 dark:text-white">%1.89 - %2.79</p>
-                        </div>
-                        <div className="p-3 rounded-lg bg-purple-50 dark:bg-purple-900/20">
-                            <CreditCard className="h-6 w-6 text-purple-500 mx-auto mb-2" />
-                            <p className="text-xs text-slate-600 dark:text-slate-400">Taşıt Kredisi</p>
-                            <p className="text-sm font-semibold text-slate-900 dark:text-white">%2.29 - %3.49</p>
-                        </div>
-                    </div>
-                </CardContent>
-            </Card>
         </div>
     )
 }

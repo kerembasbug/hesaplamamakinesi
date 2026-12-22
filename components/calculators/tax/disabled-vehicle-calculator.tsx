@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
+import { sayiOku } from "@/lib/sayi"
 
 // 2025 ÖTV Oranları (Motor Hacmi ve Fiyata Göre)
 const otvOranlari = [
@@ -30,7 +31,7 @@ export function DisabledVehicleCalculator() {
     const [copied, setCopied] = useState(false)
 
     const calculate = useCallback(() => {
-        const fiyat = parseFloat(aracFiyati.replace(/\./g, "").replace(",", "."))
+        const fiyat = sayiOku(aracFiyati)
         const motor = parseInt(motorHacmi)
         const engelli = parseInt(engelliOrani)
 
@@ -112,7 +113,7 @@ export function DisabledVehicleCalculator() {
                             <Car className="h-7 w-7" />
                         </div>
                         <div>
-                            <CardTitle className="text-2xl">Engelli Araç İndirimi Hesaplama 2025</CardTitle>
+                            <CardTitle className="text-2xl">Engelli Araç İndirimi Hesaplama</CardTitle>
                             <CardDescription className="text-purple-100">
                                 ÖTV ve KDV muafiyetinizi hesaplayın
                             </CardDescription>

@@ -214,7 +214,7 @@ export const categories: Category[] = [
         icon: ClipboardList
       },
       {
-        name: "MTV Hesaplama 2025",
+        name: "MTV Hesaplama 2026",
         slug: "mtv-hesaplama",
         description: "Motorlu taşıtlar vergisi hesaplayın",
         icon: Receipt

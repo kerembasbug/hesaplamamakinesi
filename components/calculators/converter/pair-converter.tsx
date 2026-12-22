@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { convert, getUnit, getUnitCategory, unitSymbol } from "@/lib/units/registry"
 import { formatResult } from "@/lib/units/format"
+import { sayiOku } from "@/lib/sayi"
 
 type PairConverterProps = {
     categorySlug: string
@@ -35,7 +36,7 @@ export function PairConverter({ categorySlug, fromSlug, toSlug, defaultValue }: 
 
     const result = useMemo(() => {
         if (!category || !from || !to) return null
-        const value = Number.parseFloat(raw.replace(/\./g, "").replace(/,/g, "."))
+        const value = sayiOku(raw)
         if (!Number.isFinite(value)) return null
         return convert(category, from, to, value)
     }, [category, from, to, raw])

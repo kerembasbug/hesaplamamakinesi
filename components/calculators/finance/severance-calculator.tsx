@@ -6,58 +6,31 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { guncelKidemTavani, guncellemeEtiketi } from "@/lib/constants/tr-2026"
+import { DAMGA_VERGISI, guncelKidemTavani, guncellemeEtiketi } from "@/lib/constants/tr-2026"
+import { sayiOku } from "@/lib/sayi"
+import { tazminatHesapla, type TazminatSonucu } from "@/lib/kidem"
 
 export function SeveranceCalculator() {
     const [salary, setSalary] = useState<string>("")
     const [years, setYears] = useState<string>("")
     const [months, setMonths] = useState<string>("")
     const [calculationType, setCalculationType] = useState<"kidem" | "ihbar" | "both">("both")
-    const [result, setResult] = useState<{
-        kidem: number
-        ihbar: number
-        total: number
-        ihbarDays: number
-    } | null>(null)
+    const [result, setResult] = useState<TazminatSonucu | null>(null)
 
     // Kıdem tazminatı tavanı yılda iki kez güncellenir; geçerli tavan
     // lib/constants/tr-2026.ts üzerinden okunur.
     const KIDEM_CEILING = guncelKidemTavani()
 
-    const calculateIhbarDays = (totalMonths: number): number => {
-        if (totalMonths < 6) return 14 // 0-6 ay: 2 hafta
-        if (totalMonths < 18) return 28 // 6-18 ay: 4 hafta
-        if (totalMonths < 36) return 42 // 18-36 ay: 6 hafta
-        return 56 // 36+ ay: 8 hafta
-    }
-
     const calculate = () => {
-        const grossSalary = parseFloat(salary) || 0
+        const grossSalary = sayiOku(salary) || 0
         const workYears = parseInt(years) || 0
         const workMonths = parseInt(months) || 0
-        const totalMonths = workYears * 12 + workMonths
 
-        if (grossSalary <= 0 || totalMonths <= 0) {
+        if (grossSalary <= 0 || workYears < 0 || workMonths < 0 || workYears * 12 + workMonths <= 0) {
             setResult(null)
             return
         }
-
-        // Kıdem tazminatı hesaplama
-        // Tavan sınırı uygulanmış brüt maaş
-        const effectiveSalary = Math.min(grossSalary, KIDEM_CEILING)
-        const kidemAmount = effectiveSalary * workYears + (effectiveSalary / 12) * workMonths
-
-        // İhbar tazminatı hesaplama
-        const ihbarDays = calculateIhbarDays(totalMonths)
-        const dailySalary = grossSalary / 30
-        const ihbarAmount = dailySalary * ihbarDays
-
-        setResult({
-            kidem: kidemAmount,
-            ihbar: ihbarAmount,
-            total: kidemAmount + ihbarAmount,
-            ihbarDays: ihbarDays
-        })
+        setResult(tazminatHesapla(grossSalary, workYears, workMonths, KIDEM_CEILING, DAMGA_VERGISI.ucret))
     }
 
     const formatCurrency = (value: number) => {
@@ -83,8 +56,9 @@ export function SeveranceCalculator() {
                             <Label htmlFor="salary">Brüt Maaş (TL)</Label>
                             <Input
                                 id="salary"
-                                type="number"
-                                placeholder="35000"
+                                type="text"
+                                inputMode="decimal"
+                                placeholder="50.000"
                                 value={salary}
                                 onChange={(e) => setSalary(e.target.value)}
                             />
@@ -148,24 +122,36 @@ export function SeveranceCalculator() {
                             {(calculationType === "kidem" || calculationType === "both") && (
                                 <div className="rounded-lg bg-white dark:bg-slate-800 p-4">
                                     <p className="text-sm text-slate-500 dark:text-slate-400">
-                                        Kıdem Tazminatı
+                                        Kıdem Tazminatı (net)
                                     </p>
                                     <p className="text-2xl font-bold text-slate-900 dark:text-white">
-                                        {formatCurrency(result.kidem)}
+                                        {formatCurrency(result.kidemNet)}
                                     </p>
-                                    <p className="text-xs text-slate-500 mt-1">
-                                        Tavan: {formatCurrency(KIDEM_CEILING)}
+                                    {result.kidemHakki ? (
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                            Brüt {formatCurrency(result.kidemBrut)} − damga vergisi {formatCurrency(result.kidemDamga)}
+                                        </p>
+                                    ) : (
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                            Kıdem tazminatı için aynı işyerinde en az 1 yıl çalışmış olmak gerekir.
+                                        </p>
+                                    )}
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                        Tavan: {formatCurrency(KIDEM_CEILING)}{result.tavanUygulandi ? " (maaşınız tavanı aştığı için tavan uygulandı)" : ""}
                                     </p>
-                                    <p className="text-xs text-slate-400 mt-1">{guncellemeEtiketi()}</p>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{guncellemeEtiketi()}</p>
                                 </div>
                             )}
                             {(calculationType === "ihbar" || calculationType === "both") && (
                                 <div className="rounded-lg bg-white dark:bg-slate-800 p-4">
                                     <p className="text-sm text-slate-500 dark:text-slate-400">
-                                        İhbar Tazminatı ({result.ihbarDays} gün)
+                                        İhbar Tazminatı (brüt, {result.ihbarGun} gün)
                                     </p>
                                     <p className="text-2xl font-bold text-slate-900 dark:text-white">
-                                        {formatCurrency(result.ihbar)}
+                                        {formatCurrency(result.ihbarBrut)}
+                                    </p>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                        Bu tutardan gelir vergisi ve damga vergisi kesilir.
                                     </p>
                                 </div>
                             )}
@@ -173,10 +159,10 @@ export function SeveranceCalculator() {
                         {calculationType === "both" && (
                             <div className="mt-4 rounded-lg bg-indigo-100 dark:bg-indigo-900 p-4">
                                 <p className="text-sm text-indigo-600 dark:text-indigo-300">
-                                    Toplam Tazminat
+                                    Toplam Tazminat (brüt)
                                 </p>
                                 <p className="text-3xl font-bold text-indigo-700 dark:text-indigo-200">
-                                    {formatCurrency(result.total)}
+                                    {formatCurrency(result.kidemBrut + result.ihbarBrut)}
                                 </p>
                             </div>
                         )}

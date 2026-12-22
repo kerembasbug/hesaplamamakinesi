@@ -8,12 +8,15 @@ import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 
 const taxiData = {
+    // İBB taksi ücret tarifesi (C ve alt segment), 20.07.2026'dan itibaren geçerli:
+    // https://tuhim.ibb.gov.tr/media/27490/2027ucretler.pdf — "Yolculuk başına minimum ücret" 230 TL.
     istanbul: {
-        acilis: 24.55,
-        kmBasi: 17.62,
-        indiBindi: 90,
+        acilis: 71.94,
+        kmBasi: 47.92,
+        indiBindi: 230,
         birimZaman: 120 // 1 saat bekleme/yavaş trafik maliyeti yaklaşık
     },
+    // Ankara: 2025 tarifesi; 2026 UKOME kararı teyit edilemedi, güncellenmedi.
     ankara: {
         acilis: 25,
         kmBasi: 20,
@@ -86,7 +89,7 @@ export function TaxiCalculator() {
                         <div>
                             <CardTitle className="text-2xl">Taksi Ücreti Hesaplama</CardTitle>
                             <CardDescription className="text-yellow-100">
-                                İstanbul ve Ankara 2025 güncel tarifeleri
+                                İstanbul 2026 ve Ankara 2025 tarifeleri
                             </CardDescription>
                         </div>
                     </div>
@@ -146,7 +149,7 @@ export function TaxiCalculator() {
 
                     <div className="p-4 rounded-xl bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 text-sm italic text-yellow-800 dark:text-yellow-300">
                         <Info className="h-4 w-4 inline mr-2" />
-                        Tarife Notu: {city === "istanbul" ? "Açılış 24.55 TL, KM başı 17.62 TL" : "Açılış 25.00 TL, KM başı 20.00 TL"}. İndi-bindi {taxiData[city].indiBindi} TL.
+                        Tarife Notu: {city === "istanbul" ? "İstanbul (20 Temmuz 2026 tarifesi): açılış 71,94 TL, km başı 47,92 TL, minimum ücret" : "Ankara (2025 tarifesi): açılış 25,00 TL, km başı 20,00 TL, indi-bindi"} {taxiData[city].indiBindi} TL.
                     </div>
                 </CardContent>
             </Card>

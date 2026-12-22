@@ -9,6 +9,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Switch } from "@/components/ui/switch"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
+import { oranOku, sayiOku } from "@/lib/sayi"
 
 type VatRate = "1" | "10" | "20"
 
@@ -26,14 +27,14 @@ export function VatCalculator() {
     const [copied, setCopied] = useState<string | null>(null)
 
     const calculateVat = useCallback(() => {
-        const numAmount = parseFloat(amount.replace(/,/g, "."))
+        const numAmount = sayiOku(amount)
 
         if (isNaN(numAmount) || numAmount <= 0) {
             setResult(null)
             return
         }
 
-        const rate = parseFloat(vatRate) / 100
+        const rate = oranOku(vatRate) / 100
 
         let netAmount: number
         let vatAmount: number

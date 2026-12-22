@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { sayiOku } from "@/lib/sayi"
 
 type GoldType = "gram" | "ceyrek" | "yarim" | "tam" | "cumhuriyet" | "ata"
 
@@ -37,7 +38,7 @@ export function GoldCalculator() {
     })
 
     const calculate = () => {
-        const inputAmount = parseFloat(amount) || 0
+        const inputAmount = sayiOku(amount) || 0
         if (inputAmount <= 0) {
             setResult(null)
             return

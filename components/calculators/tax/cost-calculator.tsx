@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
+import { oranOku, sayiOku } from "@/lib/sayi"
 
 interface CostItem {
     id: string
@@ -51,12 +52,12 @@ export function CostCalculator() {
 
     const calculateCost = useCallback(() => {
         const totalCost = costItems.reduce((sum, item) => {
-            const amount = parseFloat(item.amount.replace(/,/g, "."))
+            const amount = sayiOku(item.amount)
             return sum + (isNaN(amount) ? 0 : amount)
         }, 0)
 
         const qty = parseInt(quantity) || 1
-        const margin = parseFloat(profitMargin.replace(/,/g, ".")) || 0
+        const margin = oranOku(profitMargin) || 0
 
         if (totalCost <= 0) {
             setResult(null)

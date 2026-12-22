@@ -107,8 +107,8 @@ export default function TazminatHesaplamaPage() {
 
                 <h3>Kıdem tazminatından vergi kesilir mi?</h3>
                 <p>
-                    Kıdem tazminatından gelir vergisi ve damga vergisi kesilmez. Ancak ihbar tazminatından
-                    gelir vergisi ve damga vergisi kesintisi yapılır.
+                    Tavana kadar olan kıdem tazminatından gelir vergisi kesilmez; yalnız damga vergisi (binde 7,59)
+                    kesilir. İhbar tazminatından ise hem gelir vergisi hem damga vergisi kesilir.
                 </p>
 
                 <h3>İstifa edersem tazminat alabilir miyim?</h3>

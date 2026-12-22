@@ -67,6 +67,11 @@ export default function KrediHesaplamaPage() {
                     <strong>Formül:</strong> Aylık Taksit = Anapara × [Aylık Faiz × (1 + Aylık Faiz)^Vade] / [(1 + Aylık Faiz)^Vade - 1]
                 </p>
                 <p>
+                    <strong>Vergiler:</strong> İhtiyaç ve taşıt kredisinde bankalar faizin üzerine %15 KKDF ve %15 BSMV ekler.
+                    Örneğin aylık %3 faiz, taksit hesabında %3,90 olarak uygulanır. 100.000 TL&apos;lik 36 ay vadeli kredide aylık
+                    %2,49 faizle taksit vergisiz 4.238,59 TL, vergilerle 4.743,79 TL olur. Konut kredisinde KKDF alınmaz.
+                </p>
+                <p>
                     Bu karmaşık formülü manuel olarak hesaplamak yerine, kredi hesaplama aracımız saniyeler
                     içinde doğru sonucu verir. Ayrıca ödeme planınızı detaylı olarak görebilir, her ay ne
                     kadar anapara ve faiz ödeyeceğinizi takip edebilirsiniz.
@@ -74,23 +79,21 @@ export default function KrediHesaplamaPage() {
 
                 <h2>Kredi Türleri ve Faiz Oranları</h2>
                 <p>
-                    Türkiye&apos;de en yaygın kredi türleri ve güncel faiz aralıkları şunlardır:
+                    Türkiye&apos;de en yaygın kredi türleri şunlardır. Bankalar faizi aylık oran olarak ilan eder; güncel oranı bankanızdan öğrenip hesaplayıcıya yazabilirsiniz:
                 </p>
                 <ul>
                     <li>
                         <strong>Konut Kredisi:</strong> Ev satın almak veya inşa etmek için kullanılır.
-                        Genellikle en düşük faiz oranlarına sahiptir (%1.89 - %2.79 aylık). Vadeler 120 aya
+                        Genellikle en düşük faiz oranlarına sahiptir. Vadeler 120 aya
                         kadar uzayabilir.
                     </li>
                     <li>
                         <strong>İhtiyaç Kredisi:</strong> Eğitim, sağlık, düğün, tatil gibi kişisel
-                        ihtiyaçlar için kullanılır. Faiz oranları konut kredisine göre daha yüksektir
-                        (%2.49 - %4.99 aylık). Vadeler genellikle 36-60 ay arasındadır.
+                        ihtiyaçlar için kullanılır. Faiz oranları konut kredisine göre daha yüksektir. Vadeler genellikle 36-60 ay arasındadır.
                     </li>
                     <li>
                         <strong>Taşıt Kredisi:</strong> Araç satın almak için kullanılır. Araç teminat
-                        olarak gösterildiğinden faiz oranları ihtiyaç kredisinden biraz düşük olabilir
-                        (%2.29 - %3.49 aylık).
+                        olarak gösterildiğinden faiz oranları ihtiyaç kredisinden biraz düşük olabilir.
                     </li>
                 </ul>
 

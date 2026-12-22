@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
+import { oranOku, sayiOku } from "@/lib/sayi"
 
 export function RayicBedelCalculator() {
     const [marketValue, setMarketValue] = useState<string>("5000000")
@@ -17,8 +18,8 @@ export function RayicBedelCalculator() {
     const [copied, setCopied] = useState(false)
 
     const calculate = useCallback(() => {
-        const mv = parseFloat(marketValue.replace(",", "."))
-        const cr = parseFloat(cityRate.replace(",", "."))
+        const mv = sayiOku(marketValue)
+        const cr = oranOku(cityRate)
 
         if (isNaN(mv) || isNaN(cr) || mv <= 0) {
             setResult(null)

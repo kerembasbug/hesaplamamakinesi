@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
+import { sayiOku, sonucYaz } from "@/lib/sayi"
 
 const temperatureUnits = [
     { value: "c", label: "Celsius (°C)" },
@@ -21,7 +22,7 @@ export function TemperatureConverter() {
     const [copied, setCopied] = useState(false)
 
     const convert = useCallback(() => {
-        const value = parseFloat(fromValue.replace(/,/g, "."))
+        const value = sayiOku(fromValue)
         if (isNaN(value)) { setResult(null); return }
 
         let celsius: number
@@ -43,7 +44,7 @@ export function TemperatureConverter() {
             default: converted = celsius
         }
 
-        setResult((Math.round(converted * 100) / 100).toString())
+        setResult(sonucYaz(converted, 2))
     }, [fromValue, fromUnit, toUnit])
 
     useEffect(() => { convert() }, [convert])

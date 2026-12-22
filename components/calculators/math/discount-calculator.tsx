@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
+import { oranOku, sayiOku } from "@/lib/sayi"
 
 export function DiscountCalculator() {
     const [price, setPrice] = useState<string>("")
@@ -17,8 +18,8 @@ export function DiscountCalculator() {
     const [copied, setCopied] = useState(false)
 
     const calculate = useCallback(() => {
-        const p = parseFloat(price.replace(",", "."))
-        const r = parseFloat(discountRate.replace(",", "."))
+        const p = sayiOku(price)
+        const r = oranOku(discountRate)
 
         if (isNaN(p) || isNaN(r) || p <= 0) {
             setResult(null)

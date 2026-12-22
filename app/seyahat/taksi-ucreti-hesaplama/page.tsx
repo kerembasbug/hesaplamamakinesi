@@ -6,9 +6,9 @@ import { calculatorSchema } from "@/lib/schema"
 import { TarifeUyarisi } from "@/components/content/tarife-uyarisi"
 
 export const metadata = buildMetadata({
-    title: "Taksi Ücreti Hesaplama 2026",
-    description: "İstanbul ve Ankara için 2026 taksi ücreti hesaplama aracı. Açılış ücreti, kilometre tarifesi ve indi-bindi ile tahmini taksi masrafınızı bulun.",
-    keywords: ["istanbul taksi hesaplama", "ankara taksi hesaplama", "taksi ücreti hesaplama 2025", "istanbul taksi ücreti", "ankara taksi ücreti"],
+    title: "Taksi Ücreti Hesaplama İstanbul 2026",
+    description: "İstanbul 2026 ve Ankara 2025 tarifeleriyle taksi ücreti hesaplama aracı. Açılış ücreti, kilometre tarifesi ve indi-bindi ile tahmini taksi masrafınızı bulun.",
+    keywords: ["istanbul taksi hesaplama", "ankara taksi hesaplama", "istanbul taksi ücreti 2026", "istanbul taksi ücreti", "ankara taksi ücreti"],
     path: "/seyahat/taksi-ucreti-hesaplama",
 })
 
@@ -17,8 +17,8 @@ export default function TaksiHesaplamaPage() {
         <div className="max-w-4xl mx-auto">
             <JsonLd
                 data={calculatorSchema({
-                    name: "Taksi Ücreti Hesaplama 2025",
-                    description: "İstanbul ve Ankara için güncel 2025 taksi ücreti hesaplama aracı. Açılış ücreti, km maliyeti ve indi-bindi ücretleri ile tahmini taksi masrafınızı bulun.",
+                    name: "Taksi Ücreti Hesaplama İstanbul 2026",
+                    description: "İstanbul 2026 ve Ankara 2025 tarifeleriyle taksi ücreti hesaplama aracı. Açılış ücreti, km maliyeti ve indi-bindi ücretleri ile tahmini taksi masrafınızı bulun.",
                     path: "/seyahat/taksi-ucreti-hesaplama",
                     applicationCategory: "TravelApplication",
                 })}
@@ -35,14 +35,16 @@ export default function TaksiHesaplamaPage() {
             <TaxiCalculator />
 
             <article className="mt-12 prose prose-slate dark:prose-invert max-w-none">
-                <TarifeUyarisi yil={2025} konu="taksi tarifesi" kaynakAdi="ilgili büyükşehir belediyesi UKOME kararları" kaynakUrl="https://www.ibb.istanbul/" />
+                <TarifeUyarisi yil={2025} konu="Ankara taksi tarifesi" kaynakAdi="Ankara Büyükşehir Belediyesi UKOME kararları" kaynakUrl="https://www.ankara.bel.tr/" />
 
-                <h2>İstanbul Taksi Ücretleri 2025</h2>
-                <p>İstanbul'da taksi ücretleri UKOME kararı ile güncellenmektedir. 2025 yılı itibarıyla geçerli olan sarı taksi tarifesi şu şekildedir:</p>
+                {/* Kaynak: İBB taksi ücret tarifesi, 20.07.2026'dan itibaren: https://tuhim.ibb.gov.tr/media/27490/2027ucretler.pdf */}
+                <h2>İstanbul Taksi Ücretleri 2026</h2>
+                <p>İstanbul'da taksi ücretleri UKOME kararı ile güncellenmektedir. 20 Temmuz 2026'dan itibaren geçerli olan sarı taksi (C ve alt segment) tarifesi şu şekildedir (<a href="https://tuhim.ibb.gov.tr/media/27490/2027ucretler.pdf" target="_blank" rel="noopener">İBB tarifesi</a>):</p>
                 <ul>
-                    <li><strong>Açılış Ücreti:</strong> 24.55 TL</li>
-                    <li><strong>KM Başı Ücret:</strong> 17.62 TL</li>
-                    <li><strong>İndi-Bindi Ücreti:</strong> 90 TL</li>
+                    <li><strong>Açılış Ücreti:</strong> 71,94 TL</li>
+                    <li><strong>KM Başı Ücret:</strong> 47,92 TL</li>
+                    <li><strong>Bekleme (Zaman) Ücreti:</strong> 598,90 TL/saat</li>
+                    <li><strong>Yolculuk Başına Minimum Ücret:</strong> 230 TL</li>
                 </ul>
 
                 <h2>Ankara Taksi Ücretleri 2025</h2>

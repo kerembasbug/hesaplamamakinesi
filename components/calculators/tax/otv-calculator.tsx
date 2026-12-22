@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Separator } from "@/components/ui/separator"
+import { sayiOku } from "@/lib/sayi"
 
 type EngineType = "benzin" | "dizel" | "hibrit" | "elektrik"
 type EngineSize = "1600" | "2000" | "2500" | "2500plus"
@@ -39,7 +40,7 @@ export function OtvCalculator() {
     const [copied, setCopied] = useState<string | null>(null)
 
     const calculateOTV = useCallback(() => {
-        const price = parseFloat(basePrice.replace(/,/g, "."))
+        const price = sayiOku(basePrice)
 
         if (isNaN(price) || price <= 0) {
             setResult(null)

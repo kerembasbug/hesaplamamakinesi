@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
+import { sayiOku } from "@/lib/sayi"
 
 export function WageDifferenceCalculator() {
     const [currentWage, setCurrentWage] = useState<string>("50000")
@@ -17,8 +18,8 @@ export function WageDifferenceCalculator() {
     const [copied, setCopied] = useState(false)
 
     const calculate = useCallback(() => {
-        const cw = parseFloat(currentWage.replace(",", "."))
-        const nw = parseFloat(newWage.replace(",", "."))
+        const cw = sayiOku(currentWage)
+        const nw = sayiOku(newWage)
 
         if (isNaN(cw) || isNaN(nw) || cw <= 0 || nw <= 0) {
             setResult(null)
@@ -114,7 +115,7 @@ export function WageDifferenceCalculator() {
                             <p className="text-sm text-slate-500 mb-2 uppercase font-bold tracking-wider">Maaş Farkı Tutarı</p>
                             <p className="text-5xl font-black text-indigo-600 dark:text-indigo-400">{formatCurrency(result.maasFarki)}</p>
                             <div className="mt-6 flex justify-center gap-4 text-sm text-slate-500">
-                                <span>Zam Oranı: <strong>%{((parseFloat(newWage) - parseFloat(currentWage)) / parseFloat(currentWage) * 100).toFixed(2)}</strong></span>
+                                <span>Zam Oranı: <strong>%{((sayiOku(newWage) - sayiOku(currentWage)) / sayiOku(currentWage) * 100).toFixed(2)}</strong></span>
                             </div>
                         </div>
                     </CardContent>

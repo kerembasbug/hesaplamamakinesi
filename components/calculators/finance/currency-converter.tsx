@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
+import { sayiOku } from "@/lib/sayi"
 
 const currencyNames: Record<string, string> = {
     TRY: "Türk Lirası",
@@ -148,7 +149,7 @@ export function CurrencyConverter() {
     }, [fetchRates])
 
     const convert = useCallback(() => {
-        const numAmount = parseFloat(amount.replace(/,/g, "."))
+        const numAmount = sayiOku(amount)
 
         if (isNaN(numAmount) || numAmount <= 0) {
             setResult(null)

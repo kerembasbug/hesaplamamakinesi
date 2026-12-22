@@ -16,6 +16,7 @@ import {
     VERGI_YILI,
     guncellemeEtiketi,
 } from "@/lib/constants/tr-2026"
+import { sayiOku } from "@/lib/sayi"
 
 interface CalculationResult {
     grossSalary: number
@@ -38,7 +39,7 @@ export function IncomeTaxCalculator() {
     const [copied, setCopied] = useState<string | null>(null)
 
     const calculateIncomeTax = useCallback(() => {
-        const gross = parseFloat(grossSalary.replace(/\./g, "").replace(/,/g, "."))
+        const gross = sayiOku(grossSalary)
 
         if (isNaN(gross) || gross <= 0) {
             setResult(null)

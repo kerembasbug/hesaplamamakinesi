@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { KURUMLAR_VERGISI } from "@/lib/constants/tr-2026"
+import { sayiOku } from "@/lib/sayi"
 
 interface CalculationResult {
     annualProfit: number
@@ -22,7 +23,7 @@ export function CorporateTaxCalculator() {
     const [copied, setCopied] = useState<string | null>(null)
 
     const calculateCorporateTax = useCallback(() => {
-        const profit = parseFloat(annualProfit.replace(/,/g, "."))
+        const profit = sayiOku(annualProfit)
 
         if (isNaN(profit) || profit <= 0) {
             setResult(null)

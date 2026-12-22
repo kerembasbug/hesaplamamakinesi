@@ -1,27 +1,21 @@
 /**
  * Güncel rakamları getirir ve uygular.
  *
- * Açılışta (ekran çizilmeden önce): telefonda saklı son rakam uygulanır.
- * Arka planda: siteden yenisi istenir; geçerliyse saklanır. Kullanıcı o sırada
- * bir hesaplayıcıdaysa yazdıkları silinmesin diye yeni rakam ana ekrana
- * dönüldüğünde uygulanır.
+ * Açılışta: telefonda saklı son rakam, hesaplayıcı modülleri YÜKLENMEDEN önce
+ * uygulanır (main.tsx, App'i bu yüzden sonradan yükler). Bazı hesaplayıcılar
+ * rakamı modül yüklenirken bir kez okuyup sabitliyor; sıra bozulursa eski
+ * rakamla kalırlar.
+ * Arka planda: siteden yenisi istenir; geçerliyse saklanır ve sayfa baştan
+ * yüklenir. Kullanıcı o sırada bir hesaplayıcıdaysa yazdıkları silinmesin diye
+ * bu, ana ekrana dönüldüğünde yapılır.
  * İnternet yoksa ya da veri süzgeçten geçmezse hiçbir şey değişmez.
  */
-import { parametreleriUygula } from "./parametreler"
-import { dogrula } from "./uzak-veri"
+import { dahaYeniMi, parametreleriUygula } from "./parametreler"
 
 const ADRES = "https://hesaplamamakinesi.com/veri/parametreler.json"
 const ANAHTAR = "hm-parametreler-v1"
 
-let surum = 0
-let bekleyen: unknown = null
-const dinleyiciler = new Set<() => void>()
-
-export const veriSurumu = () => surum
-export function veriyeAboneOl(d: () => void) {
-    dinleyiciler.add(d)
-    return () => dinleyiciler.delete(d)
-}
+let yenilemeBekliyor = false
 
 function sakliOku(): unknown {
     try {
@@ -32,21 +26,17 @@ function sakliOku(): unknown {
     }
 }
 
-/** Ekran çizilmeden önce çağrılır. */
+/** Hesaplayıcılar yüklenmeden önce çağrılır. */
 export function sakliVeriyiUygula() {
     const v = sakliOku()
     if (v) parametreleriUygula(v)
 }
 
-/** Ana ekrana dönüldüğünde çağrılır; bekleyen yeni rakam varsa uygular. */
+/** Ana ekrana dönüldüğünde çağrılır; saklanmış yeni rakam varsa sayfayı baştan yükler. */
 export function bekleyeniUygula() {
-    if (bekleyen === null) return
-    const v = bekleyen
-    bekleyen = null
-    if (parametreleriUygula(v)) {
-        surum++
-        dinleyiciler.forEach((d) => d())
-    }
+    if (!yenilemeBekliyor) return
+    yenilemeBekliyor = false
+    window.location.reload()
 }
 
 export async function guncelVeriyiGetir(anaEkranda: () => boolean) {
@@ -55,17 +45,13 @@ export async function guncelVeriyiGetir(anaEkranda: () => boolean) {
         if (!yanit.ok) return
         const metin = await yanit.text()
         if (metin === localStorage.getItem(ANAHTAR)) return
-        const v: unknown = JSON.parse(metin)
-        // Geçersiz veri ne uygulanır ne saklanır.
-        if (!dogrula(v)) return
-        bekleyen = v
+        // Geçersiz ya da şu ankinden eski veri ne uygulanır ne saklanır.
+        if (!dahaYeniMi(JSON.parse(metin))) return
+        // Saklanamazsa yenileme de yapılmaz; yoksa her açılışta sonsuz döngü olur.
+        localStorage.setItem(ANAHTAR, metin)
+        yenilemeBekliyor = true
         if (anaEkranda()) bekleyeniUygula()
-        try {
-            localStorage.setItem(ANAHTAR, metin)
-        } catch {
-            /* depolama dolu: bir sonraki açılışta yeniden indirilir */
-        }
     } catch {
-        /* internet yok: paketteki ya da saklı rakamla devam */
+        /* internet yok ya da depolama dolu: eldeki rakamla devam */
     }
 }

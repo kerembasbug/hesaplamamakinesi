@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { bordroHesapla, nettenBrute } from "@/lib/payroll"
 import { guncellemeEtiketi } from "@/lib/constants/tr-2026"
+import { sayiOku } from "@/lib/sayi"
 
 const AYLAR = [
     "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
@@ -33,7 +34,7 @@ export function SalaryCalculator() {
     } | null>(null)
 
     const calculate = () => {
-        const inputAmount = parseFloat(amount.replace(/\./g, "").replace(/,/g, ".")) || 0
+        const inputAmount = sayiOku(amount) || 0
         if (inputAmount <= 0) {
             setResult(null)
             return

@@ -37,6 +37,12 @@ function dilimleriYaz(hedef: P.VergiDilimi[], kaynak: { ustSinir: number | null;
     for (const d of kaynak) hedef.push({ ustSinir: d.ustSinir === null ? Number.POSITIVE_INFINITY : d.ustSinir, oran: d.oran })
 }
 
+/** Veri geçerli mi ve şu an kullanılan rakamlardan eski değil mi? */
+export function dahaYeniMi(ham: unknown): boolean {
+    const v = dogrula(ham)
+    return v !== null && (v.vergiYili > VERGI_YILI || (v.vergiYili === VERGI_YILI && v.sonGuncelleme >= SON_GUNCELLEME))
+}
+
 /**
  * Uzaktan gelen veriyi uygular. Veri geçersizse ya da paketteki rakamdan eskiyse
  * dokunmaz ve false döner.
