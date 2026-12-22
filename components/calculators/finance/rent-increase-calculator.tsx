@@ -80,7 +80,7 @@ export function RentIncreaseCalculator() {
                             ))}
                         </div>
                         <p className="text-xs text-slate-500 dark:text-slate-400">
-                            Bir sonraki oran TÜİK'in {tarihAdi(SONRAKI_BULTEN)} tarihli bülteninde yer alır. Listede olmayan bir ayın oranını aşağıdaki alana kendiniz yazabilirsiniz.
+                            Bir sonraki oran TÜİK&apos;in {tarihAdi(SONRAKI_BULTEN)} tarihli bülteninde yer alır. Listede olmayan bir ayın oranını aşağıdaki alana kendiniz yazabilirsiniz.
                         </p>
                     </div>
 
