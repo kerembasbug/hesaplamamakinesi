@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { DAMGA_VERGISI, guncelKidemTavani, guncellemeEtiketi } from "@/lib/constants/tr-2026"
+import { DAMGA_VERGISI, KIDEM_TAZMINATI, guncelKidemTavani } from "@/lib/constants/tr-2026"
 import { sayiOku } from "@/lib/sayi"
 import { tazminatHesapla, type TazminatSonucu } from "@/lib/kidem"
 
@@ -139,7 +139,7 @@ export function SeveranceCalculator() {
                                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                                         Tavan: {formatCurrency(KIDEM_CEILING)}{result.tavanUygulandi ? " (maaşınız tavanı aştığı için tavan uygulandı)" : ""}
                                     </p>
-                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{guncellemeEtiketi()}</p>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Tavan dönemi: {KIDEM_TAZMINATI.tavanDonemi}</p>
                                 </div>
                             )}
                             {(calculationType === "ihbar" || calculationType === "both") && (

@@ -6,8 +6,8 @@ import { calculatorSchema } from "@/lib/schema"
 import { GuncellemeNotu, SgkParametreleri, UcretDisiVergiDilimleri, UcretVergiDilimleri } from "@/components/content/vergi-tablolari"
 
 export const metadata = buildMetadata({
-    title: "Gelir Vergisi Hesaplama 2026",
-    description: "2026 gelir vergisi hesaplama aracı. Brüt maaştan net maaşı, SGK ve damga vergisi kesintilerini ve asgari ücret istisnasını güncel dilimlerle görün.",
+    title: "Gelir Vergisi Hesaplama 2027",
+    description: "2027 gelir vergisi hesaplama aracı. Brüt maaştan net maaşı, SGK ve damga vergisi kesintilerini ve asgari ücret istisnasını güncel dilimlerle görün.",
     keywords: ["gelir vergisi hesaplama", "net maaş hesaplama", "brüt net maaş", "vergi dilimi", "sgk kesintisi", "maaş hesaplama"],
     path: "/vergi-muhasebe/gelir-vergisi-hesaplama",
 })
@@ -18,7 +18,7 @@ export default function GelirVergisiHesaplamaPage() {
             <JsonLd
                 data={calculatorSchema({
                     name: "Gelir Vergisi Hesaplama",
-                    description: "Online gelir vergisi hesaplama aracı. Brüt maaştan net maaş hesaplayın. SGK, işsizlik sigortası, damga vergisi ve gelir vergisi kesintilerini görün. 2024 vergi dilimleri.",
+                    description: "Online gelir vergisi hesaplama aracı. Brüt maaştan net maaş hesaplayın. SGK, işsizlik sigortası, damga vergisi ve gelir vergisi kesintilerini görün. 2027 vergi dilimleri.",
                     path: "/vergi-muhasebe/gelir-vergisi-hesaplama",
                     applicationCategory: "FinanceApplication",
                 })}
@@ -52,15 +52,15 @@ export default function GelirVergisiHesaplamaPage() {
                     Çalışanların ayrıca beyanname vermesi gerekmez (istisnai durumlar hariç).
                 </p>
 
-                <h2>2026 Gelir Vergisi Dilimleri</h2>
+                <h2>2027 Gelir Vergisi Dilimleri</h2>
                 <p>
-                    2026 yılı ücret gelirleri için geçerli gelir vergisi tarifesi şöyledir. Bu tablo, sitedeki
+                    2027 yılı ücret gelirleri için geçerli gelir vergisi tarifesi şöyledir. Bu tablo, sitedeki
                     tüm hesaplayıcıların kullandığı merkezî veri dosyasından üretilir; mevzuat değiştiğinde
                     tablo ve hesaplama birlikte güncellenir.
                 </p>
                 <UcretVergiDilimleri />
                 <p>
-                    Vergi dilimleri kümülatif olarak uygulanır: yıllık matrahınız 250.000 TL ise ilk 190.000 TL&apos;ye
+                    Vergi dilimleri kümülatif olarak uygulanır: yıllık matrahınız 300.000 TL ise ilk 240.000 TL&apos;ye
                     %15, kalan 60.000 TL&apos;ye %20 uygulanır. Ücret dışı gelirlerde (kira, serbest meslek, ticari
                     kazanç) üçüncü dilimin üst sınırı farklıdır:
                 </p>
@@ -82,7 +82,7 @@ export default function GelirVergisiHesaplamaPage() {
                 <h2>Prime Esas Kazanç Tavanı</h2>
                 <p>
                     SGK ve işsizlik primleri sınırsız değildir. Prime esas kazanç üst sınırını aşan maaşlarda
-                    prim, brüt maaşın tamamı üzerinden değil tavan tutarı üzerinden hesaplanır. 2026 parametreleri:
+                    prim, brüt maaşın tamamı üzerinden değil tavan tutarı üzerinden hesaplanır. 2027 parametreleri:
                 </p>
                 <SgkParametreleri />
 
@@ -144,9 +144,9 @@ export default function GelirVergisiHesaplamaPage() {
 
                 <h3>İşveren maliyeti nedir?</h3>
                 <p>
-                    İşveren, brüt maaşın üzerine SGK işveren payını (%20,5; 5 puanlık teşvikten yararlanan
-                    işyerlerinde %15,5) ve işsizlik işveren payını (%2) da öder. Teşviksiz durumda işverenin
-                    toplam maliyeti brüt maaştan yaklaşık %22,5 daha fazladır; hesaplayıcı bu tutarı ayrıca
+                    İşveren, brüt maaşın üzerine SGK işveren payını (%21,75; prim indiriminden yararlanan
+                    işyerlerinde %19,75, imalat sektöründe %16,75) ve işsizlik işveren payını (%2) da öder. Teşviksiz durumda işverenin
+                    toplam maliyeti brüt maaştan %23,75 daha fazladır; hesaplayıcı bu tutarı ayrıca
                     gösterir.
                 </p>
 

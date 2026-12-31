@@ -3,7 +3,6 @@ import { buildMetadata } from "@/lib/seo"
 import { Breadcrumb } from "@/components/layout/breadcrumb"
 import { JsonLd } from "@/components/seo/json-ld"
 import { calculatorSchema } from "@/lib/schema"
-import { GuncellemeNotu } from "@/components/content/vergi-tablolari"
 
 export const metadata = buildMetadata({
     title: "Tazminat Hesaplama - Kıdem ve İhbar",
@@ -56,11 +55,16 @@ export default function TazminatHesaplamaPage() {
                     <li>İş sözleşmesinin işveren tarafından feshi (haklı fesih hariç)</li>
                 </ul>
 
-                <h2>2026 Kıdem Tazminatı Tavanı</h2>
+                <h2>Kıdem Tazminatı Tavanı (2026 ve 2027)</h2>
                 <p>
                     Kıdem tazminatı tavanı, devlet memurlarına ödenen en yüksek emekli ikramiyesine göre belirlenir.
                     2026 yılının ikinci yarısı (1 Temmuz – 31 Aralık) için tavan tutarı <strong>73.729,87 TL</strong>, ilk yarısı için <strong>64.948,77 TL</strong>&apos;dir. Brüt maaşınız bu tutarın
                     üzerindeyse, hesaplama tavan üzerinden yapılır.
+                </p>
+                <p>
+                    1 Ocak – 30 Haziran 2027 tavanı, ocak ayındaki memur maaş katsayısıyla birlikte Hazine ve Maliye Bakanlığı genelgesiyle
+                    belli olur; 1 Ocak 2027 itibarıyla açıklanmadı. Hesaplayıcı o zamana kadar son resmî tavanı (73.729,87 TL) kullanır.
+                    Tavanda ödeme günü değil, iş sözleşmesinin sona erdiği tarih esas alınır.
                 </p>
 
                 <h2>İhbar Tazminatı Nedir?</h2>
@@ -131,7 +135,6 @@ export default function TazminatHesaplamaPage() {
                     <li>Kıdem tazminatı hakkı 5 yıllık zamanaşımına tabidir.</li>
                     <li>İşe iade davasını kazanan işçi, boşta geçen süre için de tazminat talep edebilir.</li>
                 </ul>
-                <GuncellemeNotu kaynakAdi="Çalışma ve Sosyal Güvenlik Bakanlığı" kaynakUrl="https://www.csgb.gov.tr/" />
             </article>
         </div>
     )

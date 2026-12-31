@@ -10,6 +10,9 @@
  *  Tahmini (yeniden değerleme oranıyla çarpılmış) tutar bu dosyaya YAZILMAZ: Cumhurbaşkanı farklı oran
  *  belirleyebiliyor.
  *
+ * 2027 tarifesi: Seri No: 59, Resmî Gazete 31/12/2026, Sayı 33477 (5. Mükerrer).
+ * https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-15.pdf
+ *
  * 2026 tarifesi:
  * Kaynak: Motorlu Taşıtlar Vergisi Genel Tebliği (Seri No: 58), Resmî Gazete 31/12/2025,
  * Sayı 33124 (5. Mükerrer), (I) ve (I/A) sayılı tarifeler.
@@ -25,7 +28,7 @@
  */
 
 /** Hesaplayıcının ve sayfanın kullandığı, Resmî Gazete'de yayımlanmış en güncel tarifenin yılı. */
-export const MTV_YILI = 2026
+export const MTV_YILI = 2027
 
 /** Yaş dilimleri (tarifedeki sütunlar). */
 export const MTV_YAS_DILIMLERI = ["1-3", "4-6", "7-11", "12-15", "16+"] as const
@@ -130,6 +133,84 @@ export const MTV_TARIFESI_2026: readonly MtvMotorDilimi[] = [
     },
 ]
 
+/** (I) ve (I/A) sayılı tarifeler, resmî tebliğ tablosundan okundu; her hücre 2026 × 1,2783 ile sağlandı. */
+export const MTV_TARIFESI_2027: readonly MtvMotorDilimi[] = [
+    {
+        id: "0-1300", etiket: "1300 cm³ ve aşağısı",
+        degerDilimleri: [
+            { satir: 1, ustSinir: 395100, vergi: [7350, 5125, 2860, 2159, 758] },
+            { satir: 2, ustSinir: 692100, vergi: [8077, 5636, 3143, 2378, 837] },
+            { satir: 3, ustSinir: INF, vergi: [8822, 6144, 3442, 2597, 902] },
+        ],
+        eskiTescil: [7350, 5125, 2860, 2159, 758],
+    },
+    {
+        id: "1301-1600", etiket: "1301 – 1600 cm³",
+        degerDilimleri: [
+            { satir: 4, ustSinir: 395100, vergi: [12803, 9600, 5565, 3933, 1509] },
+            { satir: 5, ustSinir: 692100, vergi: [14090, 10563, 6128, 4314, 1649] },
+            { satir: 6, ustSinir: INF, vergi: [15375, 11520, 6672, 4710, 1799] },
+        ],
+        eskiTescil: [12803, 9600, 5565, 3933, 1509],
+    },
+    {
+        id: "1601-1800", etiket: "1601 – 1800 cm³",
+        degerDilimleri: [
+            { satir: 7, ustSinir: 990800, vergi: [24891, 19463, 11438, 6976, 2701] },
+            { satir: 8, ustSinir: INF, vergi: [27165, 21219, 12495, 7623, 2949] },
+        ],
+        eskiTescil: [22632, 17677, 10411, 6336, 2450],
+    },
+    {
+        id: "1801-2000", etiket: "1801 – 2000 cm³",
+        degerDilimleri: [
+            { satir: 9, ustSinir: 990800, vergi: [39216, 30199, 17750, 10563, 4151] },
+            { satir: 10, ustSinir: INF, vergi: [42789, 32959, 19362, 11520, 4534] },
+        ],
+        eskiTescil: [35662, 27455, 16137, 9600, 3781],
+    },
+    {
+        id: "2001-2500", etiket: "2001 – 2500 cm³",
+        degerDilimleri: [
+            { satir: 11, ustSinir: 1237500, vergi: [58836, 42711, 26683, 15934, 6302] },
+            { satir: 12, ustSinir: INF, vergi: [64192, 46591, 29104, 17392, 6874] },
+        ],
+        eskiTescil: [53484, 38824, 24258, 14486, 5725],
+    },
+    {
+        id: "2501-3000", etiket: "2501 – 3000 cm³",
+        degerDilimleri: [
+            { satir: 13, ustSinir: 2476700, vergi: [82034, 71376, 44584, 23978, 8788] },
+            { satir: 14, ustSinir: INF, vergi: [89504, 77854, 48643, 26161, 9591] },
+        ],
+        eskiTescil: [74584, 64878, 40527, 21787, 7995],
+    },
+    {
+        id: "3001-3500", etiket: "3001 – 3500 cm³",
+        degerDilimleri: [
+            { satir: 15, ustSinir: 2476700, vergi: [124946, 112431, 67719, 33802, 12379] },
+            { satir: 16, ustSinir: INF, vergi: [136319, 122640, 73874, 36864, 13521] },
+        ],
+        eskiTescil: [113588, 102206, 61560, 30718, 11265],
+    },
+    {
+        id: "3501-4000", etiket: "3501 – 4000 cm³",
+        degerDilimleri: [
+            { satir: 17, ustSinir: 3965000, vergi: [196454, 169645, 99901, 44584, 17750] },
+            { satir: 18, ustSinir: INF, vergi: [214333, 185059, 109001, 48643, 19362] },
+        ],
+        eskiTescil: [178605, 154223, 90820, 40527, 16137],
+    },
+    {
+        id: "4001+", etiket: "4001 cm³ ve yukarısı",
+        degerDilimleri: [
+            { satir: 19, ustSinir: 4708200, vergi: [321561, 241121, 142804, 64178, 24891] },
+            { satir: 20, ustSinir: INF, vergi: [350784, 263049, 155790, 70011, 27165] },
+        ],
+        eskiTescil: [292322, 219209, 129817, 58331, 22632],
+    },
+]
+
 export type MtvTarifeKaydi = {
     yil: number
     tarife: readonly MtvMotorDilimi[]
@@ -142,6 +223,13 @@ export type MtvTarifeKaydi = {
 
 /** Resmî Gazete'de yayımlanmış tarifeler, yıla göre. Yayımlanmamış yıl buraya girmez. */
 export const MTV_TARIFELERI: Readonly<Record<number, MtvTarifeKaydi>> = {
+    2027: {
+        yil: 2027,
+        tarife: MTV_TARIFESI_2027,
+        teblig: "59 Seri No.lu MTV Genel Tebliği",
+        resmiGazete: "31/12/2026, Sayı 33477 (5. Mükerrer)",
+        kaynakUrl: "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-15.pdf",
+    },
     2026: {
         yil: 2026,
         tarife: MTV_TARIFESI_2026,
@@ -176,12 +264,7 @@ export type MtvSiradakiYil = {
     sonKontrol: string
 }
 
-export const MTV_SIRADAKI_YIL: MtvSiradakiYil | null = {
-    yil: 2027,
-    yenidenDegerlemeOrani: 27.83,
-    oranKaynagi: "Vergi Usul Kanunu Genel Tebliği (Sıra No: 599), Resmî Gazete 24/11/2026, Sayı 33440",
-    sonKontrol: "2026-12-22",
-}
+export const MTV_SIRADAKI_YIL: MtvSiradakiYil | null = null
 
 /**
  * 197 sayılı Kanun md. 10: Cumhurbaşkanı, yeniden değerleme oranının %50 fazlasını geçmemek ve
@@ -215,7 +298,6 @@ const MTV_SAYFA_METINLERI: Readonly<Record<number, { baslik: string; aciklama: s
         baslik: "MTV Hesaplama 2026 - Taşıt Vergisi",
         aciklama: "2026 MTV hesaplama aracı. Araç yaşı, motor hacmi ve araç değerine göre motorlu taşıtlar vergisini hesaplayın; Ocak ve Temmuz taksitleri gösterilir.",
     },
-    // 2027 tarifesi yayımlanıp MTV_YILI 2027 yapıldığında kullanılacak (blog planı 6. hafta kartı).
     2027: {
         baslik: "MTV Hesaplama 2027: Yeni Tarife ve Taksit Tarihleri",
         aciklama: "2027 MTV hesaplama aracı. Motor hacmi, araç yaşı ve taşıt değerine göre yeni tarifedeki yıllık vergiyi, iki taksiti ve son ödeme günlerini görün.",

@@ -1,4 +1,4 @@
-// Mevduat stopajı — TL, 11444 s. Cumhurbaşkanı Kararı (RG 20.06.2026), 31.12.2026'ya kadar.
+// Mevduat stopajı — TL, 10041 s. Cumhurbaşkanı Kararı (RG 09.07.2025); bitiş tarihi yok.
 import { test } from "node:test"
 import assert from "node:assert/strict"
 
@@ -10,8 +10,8 @@ test("stopaj: 6 aya kadar %17,5, 1 yıla kadar %15, üstü %10", () => {
     for (const g of [367, 730]) assert.equal(mevduatStopajOrani(g), 0.1, `${g} gün`)
 })
 
-test("stopaj: geçerlilik sonu 31.12.2026 dahil, ertesi gün dolmuş sayılır", () => {
-    assert.equal(MEVDUAT_STOPAJI.gecerlilikSonu, "2026-12-31")
-    assert.equal(mevduatStopajiSuresiDoldu(new Date(2026, 11, 31, 23, 59)), false)
-    assert.equal(mevduatStopajiSuresiDoldu(new Date(2027, 0, 1, 0, 1)), true)
+test("stopaj: kontrol günü geçmeden uyarı çıkmaz, ertesi gün çıkar", () => {
+    assert.equal(MEVDUAT_STOPAJI.gecerlilikSonu, "2027-12-31")
+    assert.equal(mevduatStopajiSuresiDoldu(new Date(2027, 11, 31, 23, 59)), false)
+    assert.equal(mevduatStopajiSuresiDoldu(new Date(2028, 0, 1, 0, 1)), true)
 })

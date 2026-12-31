@@ -7,10 +7,10 @@ import { ASGARI_UCRET, DAMGA_VERGISI, ISSIZLIK_MAASI } from "../lib/constants/tr
 
 const kurus = (n) => Math.round(n * 100) / 100
 
-test("2026 tavan: 33.030 × %80 = 26.424 TL brüt, damga sonrası 26.223,44 TL", () => {
+test("2027 tavan: 42.966 × %80 = 34.372,80 TL brüt, damga sonrası 34.111,91 TL", () => {
     const tavan = ASGARI_UCRET.brutAylik * ISSIZLIK_MAASI.ustSinirCarpani
-    assert.equal(kurus(tavan), 26424)
-    assert.equal(kurus(tavan - tavan * DAMGA_VERGISI.ucret), 26223.44)
+    assert.equal(kurus(tavan), 34372.8)
+    assert.equal(kurus(tavan - tavan * DAMGA_VERGISI.ucret), 34111.91)
 })
 
 test("tavan altı örnek: 50.000 TL brüt ortalama → %40 = 20.000 TL", () => {

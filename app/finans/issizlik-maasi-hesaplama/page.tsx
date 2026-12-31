@@ -6,9 +6,9 @@ import { calculatorSchema } from "@/lib/schema"
 import { TarifeUyarisi } from "@/components/content/tarife-uyarisi"
 
 export const metadata = buildMetadata({
-    title: "İşsizlik Maaşı Hesaplama 2026",
-    description: "2026 işsizlik maaşı hesaplama aracı. Brüt maaşınıza ve çalışma sürenize göre işsizlik ödeneği tutarınızı, süresini ve tavan sınırını hesaplayın.",
-    keywords: ["işsizlik maaşı hesaplama 2026", "işsizlik ödeneği", "işsizlik maaşı", "işkur işsizlik maaşı", "2026 işsizlik"],
+    title: "İşsizlik Maaşı Hesaplama 2027",
+    description: "2027 işsizlik maaşı hesaplama aracı. Brüt maaşınıza ve çalışma sürenize göre işsizlik ödeneği tutarınızı, süresini ve tavan sınırını hesaplayın.",
+    keywords: ["işsizlik maaşı hesaplama 2027", "işsizlik ödeneği", "işsizlik maaşı", "işkur işsizlik maaşı", "2027 işsizlik"],
     path: "/finans/issizlik-maasi-hesaplama",
 })
 
@@ -17,8 +17,8 @@ export default function IssizlikMaasiPage() {
         <div className="max-w-4xl mx-auto">
             <JsonLd
                 data={calculatorSchema({
-                    name: "İşsizlik Maaşı Hesaplama 2026",
-                    description: "2026 işsizlik maaşı hesaplama aracı. Brüt maaşınıza ve çalışma sürenize göre işsizlik ödeneği tutarınızı, süresini ve tavan sınırını hesaplayın.",
+                    name: "İşsizlik Maaşı Hesaplama 2027",
+                    description: "2027 işsizlik maaşı hesaplama aracı. Brüt maaşınıza ve çalışma sürenize göre işsizlik ödeneği tutarınızı, süresini ve tavan sınırını hesaplayın.",
                     path: "/finans/issizlik-maasi-hesaplama",
                     applicationCategory: "FinanceApplication",
                 })}
@@ -29,7 +29,7 @@ export default function IssizlikMaasiPage() {
             ]} />
 
             <div className="mb-8">
-                <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">İşsizlik Maaşı Hesaplama 2026</h1>
+                <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">İşsizlik Maaşı Hesaplama 2027</h1>
                 <p className="text-slate-600 dark:text-slate-400">Brüt maaşınıza ve prim gününüze göre işsizlik ödeneği tutarınızı hesaplayın.</p>
             </div>
 
@@ -37,12 +37,12 @@ export default function IssizlikMaasiPage() {
 
             <article className="mt-12 prose prose-slate dark:prose-invert max-w-none">
                 {/* Kaynak: 4447 s.K. md. 50 https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4447.pdf; asgari ücret lib/constants/tr-2026.ts */}
-                <TarifeUyarisi yil={2026} konu="işsizlik ödeneği tutarları" kaynakAdi="İŞKUR" kaynakUrl="https://www.iskur.gov.tr/" />
+                <TarifeUyarisi yil={2027} konu="işsizlik ödeneği tutarları" kaynakAdi="İŞKUR" kaynakUrl="https://www.iskur.gov.tr/" />
 
                 <h2>İşsizlik Maaşı Nedir?</h2>
                 <p>İşsizlik maaşı, işini kaybeden sigortalı çalışanlara İŞKUR tarafından ödenen maddi destektir. 4447 sayılı İşsizlik Sigortası Kanunu kapsamında, belirli koşulları sağlayan işsizlere ödeme yapılır.</p>
 
-                <h2>2026 İşsizlik Maaşı Şartları</h2>
+                <h2>2027 İşsizlik Maaşı Şartları</h2>
                 <ul>
                     <li>Son 120 gün hizmet akdine tabi çalışmış olmak</li>
                     <li>Son 3 yılda en az 600 gün işsizlik sigortası primi ödemiş olmak</li>

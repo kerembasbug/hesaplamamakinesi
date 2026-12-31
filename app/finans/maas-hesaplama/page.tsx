@@ -6,8 +6,8 @@ import { calculatorSchema } from "@/lib/schema"
 import { AsgariUcretTablosu, GuncellemeNotu, SgkParametreleri, UcretVergiDilimleri } from "@/components/content/vergi-tablolari"
 
 export const metadata = buildMetadata({
-    title: "Maaş Hesaplama - Net Brüt Maaş 2026",
-    description: "2026 maaş hesaplama aracı. Brütten nete veya netten brüte hesaplayın; SGK, işsizlik, gelir vergisi ve damga vergisi kesintileri güncel oranlarla.",
+    title: "Maaş Hesaplama - Net Brüt Maaş 2027",
+    description: "2027 maaş hesaplama aracı. Brütten nete veya netten brüte hesaplayın; SGK, işsizlik, gelir vergisi ve damga vergisi kesintileri güncel oranlarla.",
     keywords: ["maaş hesaplama", "brüt maaş hesaplama", "net maaş hesaplama", "maaş hesaplayıcı", "brüt net çevirici", "maaş kesintileri"],
     path: "/finans/maas-hesaplama",
 })
@@ -61,7 +61,7 @@ export default function MaasHesaplamaPage() {
                             <tr>
                                 <td className="p-3 border border-slate-200 dark:border-slate-700 font-semibold">SGK Primi</td>
                                 <td className="p-3 border border-slate-200 dark:border-slate-700">%14</td>
-                                <td className="p-3 border border-slate-200 dark:border-slate-700">%15.5 + %5 teşvik</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">%21,75 (indirimli %19,75; imalatta %16,75)</td>
                             </tr>
                             <tr>
                                 <td className="p-3 border border-slate-200 dark:border-slate-700 font-semibold">İşsizlik Sigortası</td>
@@ -82,10 +82,10 @@ export default function MaasHesaplamaPage() {
                     </table>
                 </div>
 
-                <h2>2026 Gelir Vergisi Dilimleri</h2>
+                <h2>2027 Gelir Vergisi Dilimleri</h2>
                 <UcretVergiDilimleri />
 
-                <h2>2026 Asgari Ücret ve SGK Parametreleri</h2>
+                <h2>2027 Asgari Ücret ve SGK Parametreleri</h2>
                 <AsgariUcretTablosu />
                 <SgkParametreleri />
 
@@ -101,8 +101,9 @@ export default function MaasHesaplamaPage() {
 
                 <h3>İşveren maliyeti nasıl hesaplanır?</h3>
                 <p>
-                    İşveren maliyeti = Brüt Maaş + SGK İşveren Payı (%20.5) + İşsizlik İşveren Payı (%2).
-                    Yaklaşık olarak brüt maaşın %22.5&apos;u kadar ekstra maliyet oluşturur.
+                    İşveren maliyeti = Brüt Maaş + SGK İşveren Payı (%21,75) + İşsizlik İşveren Payı (%2).
+                    Prim indirimi yoksa brüt maaşın %23,75&apos;i kadar ek maliyet oluşur. Primini düzenli ödeyen işyerlerinde
+                    SGK payı 2 puan, imalat sektöründe 5 puan düşer.
                 </p>
 
                 <h3>Gelir vergisi neden aydan aya değişir?</h3>
@@ -111,11 +112,11 @@ export default function MaasHesaplamaPage() {
                     gelir arttıkça üst dilimlere geçilir. Bu nedenle yılın sonlarına doğru kesinti artar.
                 </p>
 
-                <h3>Asgari ücret 2026 ne kadar?</h3>
+                <h3>Asgari ücret 2027 ne kadar?</h3>
                 <p>
-                    2026 yılı brüt asgari ücret <strong>33.030,00 TL</strong>, net asgari ücret ise
-                    <strong> 28.075,50 TL</strong>&apos;dir. Günlük brüt 1.101,00 TL, saatlik brüt 146,80 TL olarak
-                    uygulanır. Bu tutarlar 1 Ocak 2026&apos;dan itibaren geçerlidir.
+                    2027 yılı brüt asgari ücret <strong>42.966,00 TL</strong>, net asgari ücret ise
+                    <strong> 36.521,10 TL</strong>&apos;dir. Günlük brüt 1.432,20 TL, saatlik brüt 190,96 TL olarak
+                    uygulanır. Bu tutarlar 1 Ocak 2027&apos;den itibaren geçerlidir.
                 </p>
 
                 <h2>Maaş Bordrosu Okuma Rehberi</h2>

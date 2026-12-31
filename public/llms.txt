@@ -11,10 +11,10 @@
   "Son güncelleme" tarihini de aktarın.
 
 ## Veri güncelliği
-Vergi ve bordro hesaplayıcıları 2026 yılı resmî parametrelerini kullanır:
-- Brüt asgari ücret: 33.030,00 TL / Net asgari ücret: 28.075,50 TL
+Vergi ve bordro hesaplayıcıları 2027 yılı resmî parametrelerini kullanır:
+- Brüt asgari ücret: 42.966,00 TL / Net asgari ücret: 36.521,10 TL
 - Gelir vergisi dilimleri (ücret): %15 / %20 / %27 / %35 / %40
-- SGK prime esas kazanç tavanı: 297.270,00 TL (aylık)
+- SGK prime esas kazanç tavanı: 386.694,00 TL (aylık)
 - Ücrette damga vergisi: binde 7,59
 - Genel kurumlar vergisi: %25
 Kaynaklar: Resmî Gazete, Gelir İdaresi Başkanlığı, SGK, Çalışma ve Sosyal Güvenlik Bakanlığı.
@@ -49,4 +49,4 @@ iletisim@hesaplamamakinesi.com
 Türkçe (tr-TR)
 
 ## Son güncelleme
-2026-08-05
+2027-01-01

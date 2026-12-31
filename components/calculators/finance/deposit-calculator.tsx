@@ -12,7 +12,6 @@ import { MEVDUAT_STOPAJI, mevduatStopajOrani, mevduatStopajiSuresiDoldu } from "
 import { oranOku, sayiOku } from "@/lib/sayi"
 
 const yuzde = (oran: number) => `%${(oran * 100).toLocaleString("tr-TR", { maximumFractionDigits: 1 })}`
-const SON_GUN = new Date(`${MEVDUAT_STOPAJI.gecerlilikSonu}T00:00:00`).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })
 
 type TermType = "30" | "60" | "90" | "180" | "365"
 
@@ -253,12 +252,12 @@ export function DepositCalculator() {
                             <p>
                                 TL vadeli mevduatta stopaj (vergi kesintisi) vadeye göre değişir: 6 aya kadar{" "}
                                 {yuzde(MEVDUAT_STOPAJI.altiAyaKadar)}, 1 yıla kadar {yuzde(MEVDUAT_STOPAJI.birYilaKadar)}, 1 yıldan uzun{" "}
-                                {yuzde(MEVDUAT_STOPAJI.birYildanUzun)}. Bu oranlar {SON_GUN} tarihine kadar geçerlidir. Net faiz,
+                                {yuzde(MEVDUAT_STOPAJI.birYildanUzun)}. Net faiz,
                                 stopaj düşüldükten sonraki tutardır.
                             </p>
                             {mevduatStopajiSuresiDoldu() && (
                                 <p className="mt-2 font-medium text-amber-700 dark:text-amber-400">
-                                    Bu oranların geçerlilik süresi doldu. Bankanızdan güncel stopaj oranını teyit edin.
+                                    Bu oranlar bir süredir kontrol edilmedi. Bankanızdan güncel stopaj oranını teyit edin.
                                 </p>
                             )}
                         </div>

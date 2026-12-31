@@ -156,7 +156,7 @@ export default function KurumlarVergisiPage() {
                     olup fiilen üretim yapan kurumların üretim kazançlarında ise 1 puan indirimle %24 uygulanır.
                     İlk kez halka açılan kurumlar beş yıl boyunca 2 puanlık ek indirimden yararlanır.
                 </p>
-                <GuncellemeNotu kaynakAdi="Gelir İdaresi Başkanlığı" kaynakUrl="https://www.gib.gov.tr/" />
+                <GuncellemeNotu yil={2026} guncelleme="2026-08-05" kaynakAdi="Gelir İdaresi Başkanlığı" kaynakUrl="https://www.gib.gov.tr/" />
             </article>
         </div>
     )

@@ -17,6 +17,7 @@ import {
  */
 
 const tl = (n: number) => n.toLocaleString("tr-TR")
+const tlKurus = (n: number) => n.toLocaleString("tr-TR", { minimumFractionDigits: 2 })
 
 function DilimTablosu({ tarife }: { tarife: VergiDilimi[] }) {
     return (
@@ -72,17 +73,17 @@ export function AsgariUcretTablosu() {
                 <tbody>
                     <tr>
                         <td>Aylık</td>
-                        <td>{tl(ASGARI_UCRET.brutAylik)} TL</td>
-                        <td>{tl(ASGARI_UCRET.netAylik)} TL</td>
+                        <td>{tlKurus(ASGARI_UCRET.brutAylik)} TL</td>
+                        <td>{tlKurus(ASGARI_UCRET.netAylik)} TL</td>
                     </tr>
                     <tr>
                         <td>Günlük</td>
-                        <td>{tl(ASGARI_UCRET.brutGunluk)} TL</td>
-                        <td>{tl(ASGARI_UCRET.netGunluk)} TL</td>
+                        <td>{tlKurus(ASGARI_UCRET.brutGunluk)} TL</td>
+                        <td>{tlKurus(ASGARI_UCRET.netGunluk)} TL</td>
                     </tr>
                     <tr>
                         <td>Saatlik (brüt)</td>
-                        <td>{tl(ASGARI_UCRET.brutSaatlik)} TL</td>
+                        <td>{tlKurus(ASGARI_UCRET.brutSaatlik)} TL</td>
                         <td>—</td>
                     </tr>
                 </tbody>
@@ -120,7 +121,7 @@ export function SgkParametreleri() {
                     </tr>
                     <tr>
                         <td>İşveren sigorta primi</td>
-                        <td>%{SGK.isverenSigortaPrimi * 100} (teşvikli %{SGK.isverenSigortaPrimiTesvikli * 100})</td>
+                        <td>%{tl(SGK.isverenSigortaPrimi * 100)} (indirimli %{tl(SGK.isverenSigortaPrimiTesvikli * 100)}, imalatta %{tl(SGK.isverenSigortaPrimiImalat * 100)})</td>
                     </tr>
                     <tr>
                         <td>İşveren işsizlik primi</td>
@@ -171,7 +172,7 @@ export function KurumlarVergisiTablosu() {
             <table>
                 <thead>
                     <tr>
-                        <th>{VERGI_YILI} Kurumlar Vergisi</th>
+                        <th>2026 Kurumlar Vergisi</th>
                         <th>Oran</th>
                     </tr>
                 </thead>
@@ -189,15 +190,21 @@ export function KurumlarVergisiTablosu() {
 }
 
 /** Sayfa altına konan güncellik ve kaynak notu — E-E-A-T sinyali. */
-export function GuncellemeNotu({ kaynakAdi, kaynakUrl }: { kaynakAdi?: string; kaynakUrl?: string }) {
-    const tarih = new Date(SON_GUNCELLEME).toLocaleDateString("tr-TR", {
+export function GuncellemeNotu({ kaynakAdi, kaynakUrl, yil = VERGI_YILI, guncelleme = SON_GUNCELLEME }: {
+    kaynakAdi?: string
+    kaynakUrl?: string
+    /** Oranı yeni yıl için henüz doğrulanmamış sayfa kendi yılını ve tarihini verir. */
+    yil?: number
+    guncelleme?: string
+}) {
+    const tarih = new Date(guncelleme).toLocaleDateString("tr-TR", {
         day: "numeric",
         month: "long",
         year: "numeric",
     })
     return (
         <p className="text-sm">
-            <strong>Veri güncelliği:</strong> Bu sayfadaki tutar ve oranlar {VERGI_YILI} yılı için geçerlidir.
+            <strong>Veri güncelliği:</strong> Bu sayfadaki tutar ve oranlar {yil} yılı için geçerlidir.
             Son güncelleme: {tarih}.
             {kaynakAdi && kaynakUrl ? (
                 <>

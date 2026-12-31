@@ -14,19 +14,21 @@ export const DEFAULT_UPDATED_AT = "2026-01-27"
 export const CONTENT_UPDATED_AT: Record<string, string> = {
     "/": "2026-08-05",
 
-    // 2026 vergi/ücret verileriyle güncellenen sayfalar
+    // 2027 vergi/ücret verileriyle güncellenen sayfalar
     "/vergi-muhasebe": "2026-08-05",
-    "/vergi-muhasebe/gelir-vergisi-hesaplama": "2026-08-05",
+    "/vergi-muhasebe/gelir-vergisi-hesaplama": "2027-01-01",
     "/vergi-muhasebe/kdv-hesaplama": "2026-08-05",
     "/vergi-muhasebe/kurumlar-vergisi": "2026-08-05",
     "/finans": "2026-08-05",
-    "/finans/maas-hesaplama": "2026-08-05",
-    "/finans/tazminat-hesaplama": "2026-08-05",
+    "/finans/maas-hesaplama": "2027-01-01",
+    "/finans/tazminat-hesaplama": "2027-01-01",
+    "/finans/issizlik-maasi-hesaplama": "2027-01-01",
+    "/vergi-muhasebe/mtv-hesaplama": "2027-01-01",
     // TÜİK her ay yeni oran açıkladığında lib/kira-artis.ts ile birlikte güncellenir
     "/finans/kira-artis-hesaplama": "2026-12-04",
 
-    // TL stopajı vadeye göre (11444 s. Karar, 31.12.2026'ya kadar)
-    "/finans/mevduat-faizi-hesaplama": "2026-12-06",
+    // TL stopajı vadeye göre (10041 s. Karar, bitiş tarihi yok)
+    "/finans/mevduat-faizi-hesaplama": "2027-01-01",
 
     // Yeni programatik birim dönüşüm bölümü
     "/birim": "2026-08-05",

@@ -1,40 +1,42 @@
+// 2027 MTV tarifesi — 59 Seri No.lu MTV Genel Tebliği (RG 31/12/2026, 5. Mükerrer), resmî tabloyla elle karşılaştırma.
+// https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-15.pdf
 // 2026 MTV tarifesi — 58 Seri No.lu MTV Genel Tebliği (RG 31/12/2025, 5. Mükerrer) tablosuyla elle karşılaştırma.
 // https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5-23.pdf
 import { test } from "node:test"
 import assert from "node:assert/strict"
 
 import {
-    MTV_TARIFESI_2026, MTV_TARIFESI, MTV_TARIFELERI, MTV_YILI, MTV_GUNCEL, MTV_SIRADAKI_YIL,
+    MTV_TARIFESI_2026, MTV_TARIFESI_2027, MTV_TARIFESI, MTV_TARIFELERI, MTV_YILI, MTV_GUNCEL, MTV_SIRADAKI_YIL,
     mtvHesapla, degerDilimiEtiketi, mtvTarifeKaydi, mtvTaksitSonGunleri, mtvArtisAraligi, mtvSayfaMetni,
 } from "../lib/mtv.ts"
 
-test("1300 cc altı, 1–3 yaş, 2018 sonrası tescil, en düşük değer dilimi (satır 1) = 5.750 TL", () => {
+test("1300 cc altı, 1–3 yaş, 2018 sonrası tescil, en düşük değer dilimi (satır 1) = 7.350 TL", () => {
     assert.deepEqual(
         mtvHesapla({ motorId: "0-1300", yas: "1-3", tescil2018veSonrasi: true, satir: 1 }),
-        { yillik: 5750, ocak: 2875, temmuz: 2875 },
+        { yillik: 7350, ocak: 3675, temmuz: 3675 },
     )
 })
 
 test("tablodan örnek hücreler", () => {
     const y = (motorId, yas, satir) => mtvHesapla({ motorId, yas, tescil2018veSonrasi: true, satir }).yillik
-    assert.equal(y("1301-1600", "4-6", 6), 9012)       // satır 6, 4–6 yaş
-    assert.equal(y("1601-1800", "1-3", 8), 21251)      // satır 8
-    assert.equal(y("4001+", "12-15", 19), 50206)       // satır 19
-    assert.equal(y("4001+", "16+", 20), 21251)         // satır 20
+    assert.equal(y("1301-1600", "4-6", 6), 11520)       // satır 6, 4–6 yaş
+    assert.equal(y("1601-1800", "1-3", 8), 27165)      // satır 8
+    assert.equal(y("4001+", "12-15", 19), 64178)       // satır 19
+    assert.equal(y("4001+", "16+", 20), 27165)         // satır 20
 })
 
 test("31/12/2017 ve öncesi tescil (I/A) tarifesi", () => {
     const y = (motorId, yas) => mtvHesapla({ motorId, yas, tescil2018veSonrasi: false }).yillik
-    assert.equal(y("0-1300", "7-11"), 2238)
-    assert.equal(y("1301-1600", "12-15"), 3077)
-    assert.equal(y("1601-1800", "16+"), 1917)
-    assert.equal(y("4001+", "1-3"), 228681)
+    assert.equal(y("0-1300", "7-11"), 2860)
+    assert.equal(y("1301-1600", "12-15"), 3933)
+    assert.equal(y("1601-1800", "16+"), 2450)
+    assert.equal(y("4001+", "1-3"), 292322)
 })
 
 test("tarife yapısı: 20 satır, sıralı numaralar, artan değer sınırları", () => {
     const satirlar = MTV_TARIFESI_2026.flatMap((m) => m.degerDilimleri.map((d) => d.satir))
     assert.deepEqual(satirlar, Array.from({ length: 20 }, (_, i) => i + 1))
-    for (const m of MTV_TARIFESI_2026) {
+    for (const m of [...MTV_TARIFESI_2026, ...MTV_TARIFESI_2027]) {
         const s = m.degerDilimleri.map((d) => d.ustSinir)
         for (let i = 1; i < s.length; i++) assert.ok(s[i] > s[i - 1], m.id)
         assert.equal(s.at(-1), Number.POSITIVE_INFINITY)
@@ -59,13 +61,13 @@ test("hatalı girdi reddedilir", () => {
 
 // ── Yıl yapısı: yayımlanmamış yılın tarifesi kullanılmaz, tahmin üretilmez ──────────────────────────
 
-test("yürürlükteki yıl 2026: MTV_TARIFESI, 58 Seri No.lu tebliğin tablosudur", () => {
-    // 2027 tarifesi eklenip MTV_YILI değiştirildiğinde bu test bilerek kırılır: yeni tebliğin
+test("yürürlükteki yıl 2027: MTV_TARIFESI, 59 Seri No.lu tebliğin tablosudur", () => {
+    // 2028 tarifesi eklenip MTV_YILI değiştirildiğinde bu test bilerek kırılır: yeni tebliğin
     // seri numarası ve Resmî Gazete adresiyle birlikte güncelleyin.
-    assert.equal(MTV_YILI, 2026)
-    assert.equal(MTV_TARIFESI, MTV_TARIFESI_2026)
-    assert.equal(MTV_GUNCEL.yil, 2026)
-    assert.match(MTV_GUNCEL.teblig, /58 Seri No/)
+    assert.equal(MTV_YILI, 2027)
+    assert.equal(MTV_TARIFESI, MTV_TARIFESI_2027)
+    assert.equal(MTV_GUNCEL.yil, 2027)
+    assert.match(MTV_GUNCEL.teblig, /59 Seri No/)
     assert.match(MTV_GUNCEL.kaynakUrl, /^https:\/\/www\.resmigazete\.gov\.tr\//)
 })
 
@@ -81,7 +83,8 @@ test("her tarife kaydı kendi yılını, tebliğini ve Resmî Gazete kaynağın�
 
 test("yıl verilmezse yürürlükteki tarife; yıl verilirse o yılın tarifesi", () => {
     const g = { motorId: "1301-1600", yas: "1-3", tescil2018veSonrasi: true, satir: 4 }
-    assert.deepEqual(mtvHesapla(g), mtvHesapla(g, 2026))
+    assert.deepEqual(mtvHesapla(g), mtvHesapla(g, 2027))
+    assert.equal(mtvHesapla(g, 2027).yillik, 12803)
     assert.equal(mtvHesapla(g, 2026).yillik, 10016)
 })
 
@@ -120,8 +123,8 @@ test("taksit son günleri: ay sonu, hafta sonuna rastlarsa izleyen ilk iş gün�
 })
 
 test("sayfa başlığı yıla göre: yayımlanmamış yıl başlığa yazılmaz", () => {
-    assert.equal(mtvSayfaMetni().baslik, "MTV Hesaplama 2026 - Taşıt Vergisi")
-    assert.doesNotMatch(mtvSayfaMetni().baslik + mtvSayfaMetni().aciklama, /2027/)
+    assert.equal(mtvSayfaMetni().baslik, "MTV Hesaplama 2027: Yeni Tarife ve Taksit Tarihleri")
+    assert.doesNotMatch(mtvSayfaMetni().baslik + mtvSayfaMetni().aciklama, /2028/)
     assert.equal(mtvSayfaMetni(2027).baslik, "MTV Hesaplama 2027: Yeni Tarife ve Taksit Tarihleri")
     assert.match(mtvSayfaMetni(2030).baslik, /^MTV Hesaplama 2030/)
     for (const yil of [2026, 2027, 2030]) {
@@ -129,4 +132,17 @@ test("sayfa başlığı yıla göre: yayımlanmamış yıl başlığa yazılmaz"
         assert.ok(baslik.length >= 15 && baslik.length <= 70, `${yil} başlık uzunluğu`)
         assert.ok(aciklama.length >= 120 && aciklama.length <= 160, `${yil} açıklama uzunluğu: ${aciklama.length}`)
     }
+})
+
+test("2027 tablosunun her hücresi 2026 × 1,2783 (vergi 1 TL'ye, taşıt değeri 100 TL'ye aşağı yuvarlanır)", () => {
+    MTV_TARIFESI_2027.forEach((m, i) => {
+        const e = MTV_TARIFESI_2026[i]
+        assert.equal(m.id, e.id)
+        assert.deepEqual([...m.eskiTescil], e.eskiTescil.map((x) => Math.floor((x * 12783) / 10000)))
+        m.degerDilimleri.forEach((d, k) => {
+            const o = e.degerDilimleri[k]
+            assert.deepEqual([...d.vergi], o.vergi.map((x) => Math.floor((x * 12783) / 10000)))
+            if (Number.isFinite(o.ustSinir)) assert.equal(d.ustSinir, Math.floor((o.ustSinir * 12783) / 1000000) * 100)
+        })
+    })
 })

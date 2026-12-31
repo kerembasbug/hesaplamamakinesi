@@ -7,7 +7,6 @@ import { calculatorSchema } from "@/lib/schema"
 import { MEVDUAT_STOPAJI, mevduatStopajOrani } from "@/lib/constants/tr-2026"
 
 const yuzde = (oran: number) => `%${(oran * 100).toLocaleString("tr-TR", { maximumFractionDigits: 1 })}`
-const SON_GUN = new Date(`${MEVDUAT_STOPAJI.gecerlilikSonu}T00:00:00`).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })
 const tlTam = (n: number) => Math.round(n).toLocaleString("tr-TR")
 // Sayfadaki örnek: 100.000 TL, yıllık %45, 90 gün.
 const ORNEK_BRUT = (100000 * 0.45 * 90) / 365
@@ -90,8 +89,9 @@ export default function MevduatFaiziHesaplamaPage() {
                     </tbody>
                 </table>
                 <p>
-                    Bu oranlar 11444 sayılı Cumhurbaşkanı Kararı ile {SON_GUN} tarihine kadar uzatılmıştır
-                    (Resmî Gazete, 20 Haziran 2026). Sonrası için yeni karar yayımlanabilir.
+                    Bu oranlar 10041 sayılı Cumhurbaşkanı Kararı ile belirlendi (Resmî Gazete, 9 Temmuz 2025) ve kararda bir bitiş
+                    tarihi yoktur; yeni bir karar çıkana kadar geçerlidir. Yıl sonunda dolan ve 2027 sonuna uzatılan süre
+                    mevduata değil, devlet tahvili ve Hazine bonosuna aittir.
                 </p>
                 <p>
                     Örneğin, 100.000 TL&apos;yi %45 yıllık faizle 90 gün vadeli mevduata yatırdığınızda:

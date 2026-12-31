@@ -1,5 +1,6 @@
 /**
- * 2026 yılı Türkiye vergi, ücret ve SGK parametreleri — TEK KAYNAK.
+ * Türkiye vergi, ücret ve SGK parametreleri — TEK KAYNAK. Yürürlükteki yıl: VERGI_YILI.
+ * (Dosya adı 2026'dan kaldı; mobil uygulama da bu yoldan okuduğu için değiştirilmedi.)
  *
  * Tüm hesaplayıcılar bu dosyadan okur. Bir değeri güncellerken:
  *   1. Resmî kaynağı (Resmî Gazete / GİB / SGK genelgesi / ÇSGB) doğrula
@@ -11,8 +12,8 @@
  * yanlış sonuç görürse geri gelmez.
  */
 
-export const VERGI_YILI = 2026
-export const SON_GUNCELLEME = "2026-08-05"
+export const VERGI_YILI = 2027
+export const SON_GUNCELLEME = "2027-01-01"
 
 /** Sayfalarda gösterilen kaynak etiketi. */
 export type Kaynak = { ad: string; url: string }
@@ -27,13 +28,17 @@ export const KAYNAKLAR = {
 /* ------------------------------------------------------------------ ASGARİ ÜCRET */
 
 export const ASGARI_UCRET = {
-    /** 1 Ocak 2026'dan itibaren geçerli aylık brüt asgari ücret. */
-    brutAylik: 33030.0,
+    /**
+     * 1 Ocak 2027'den itibaren: Asgari Ücret Tespit Komisyonu Kararı 2026/1, RG 25/12/2026 Sayı 33471,
+     * günlük brüt 1.432,20 TL. Aylık = günlük × 30; net = brüt × 0,85; saatlik = aylık / 225.
+     * https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-6-1.pdf
+     */
+    brutAylik: 42966.0,
     /** Bekâr, çocuksuz çalışan için aylık net asgari ücret. */
-    netAylik: 28075.5,
-    brutGunluk: 1101.0,
-    netGunluk: 935.85,
-    brutSaatlik: 146.8,
+    netAylik: 36521.1,
+    brutGunluk: 1432.2,
+    netGunluk: 1217.37,
+    brutSaatlik: 190.96,
     kaynak: KAYNAKLAR.csgb,
 } as const
 
@@ -41,21 +46,23 @@ export const ASGARI_UCRET = {
 
 export const SGK = {
     /** Prime esas kazanç aylık alt sınırı (= brüt asgari ücret). */
-    pekAltSinirAylik: 33030.0,
-    /** Prime esas kazanç aylık üst sınırı. 2026'da alt sınırın 9 katı. */
-    pekUstSinirAylik: 297270.0,
-    pekAltSinirGunluk: 1101.0,
-    pekUstSinirGunluk: 9909.0,
+    pekAltSinirAylik: 42966.0,
+    /** Prime esas kazanç aylık üst sınırı. Alt sınırın 9 katı (5510 s.K. md. 82). */
+    pekUstSinirAylik: 386694.0,
+    pekAltSinirGunluk: 1432.2,
+    pekUstSinirGunluk: 12889.8,
 
     /** Çalışan kesintileri. */
     calisanSigortaPrimi: 0.14,
     calisanIssizlikPrimi: 0.01,
 
-    /** İşveren payları (5 puanlık teşvik uygulanmadan). */
-    isverenSigortaPrimi: 0.205,
+    /** İşveren payı, prim indirimi uygulanmadan (malullük-yaşlılık-ölüm 12 + sağlık 7,5 + kısa vadeli 2,25). */
+    isverenSigortaPrimi: 0.2175,
     isverenIssizlikPrimi: 0.02,
-    /** 5510 sayılı Kanun teşviki uygulanınca işveren SGK payı. */
-    isverenSigortaPrimiTesvikli: 0.155,
+    /** 5510 s.K. md. 81/1-ı indirimiyle: genel 2 puan. */
+    isverenSigortaPrimiTesvikli: 0.1975,
+    /** Aynı indirim imalat sektöründe 5 puan. */
+    isverenSigortaPrimiImalat: 0.1675,
 
     kaynak: KAYNAKLAR.sgk,
 } as const
@@ -69,25 +76,26 @@ export type VergiDilimi = {
 }
 
 /**
- * 2026 gelir vergisi tarifesi.
+ * 2027 gelir vergisi tarifesi: Gelir Vergisi Genel Tebliği (Seri No: 337), RG 31/12/2026 Sayı 33477
+ * (5. Mükerrer). https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-20.pdf
  *
  * Ücret gelirleri ile ücret dışı gelirler 3. dilimden itibaren ayrışır:
- * ücrette 400.000–1.500.000 aralığı %27 iken, diğer gelirlerde bu aralık
- * 400.000–1.000.000'dur.
+ * ücrette 500.000–1.900.000 aralığı %27 iken, diğer gelirlerde bu aralık
+ * 500.000–1.270.000'dur.
  */
 export const GELIR_VERGISI_UCRET: VergiDilimi[] = [
-    { ustSinir: 190000, oran: 0.15 },
-    { ustSinir: 400000, oran: 0.2 },
-    { ustSinir: 1500000, oran: 0.27 },
-    { ustSinir: 5300000, oran: 0.35 },
+    { ustSinir: 240000, oran: 0.15 },
+    { ustSinir: 500000, oran: 0.2 },
+    { ustSinir: 1900000, oran: 0.27 },
+    { ustSinir: 6700000, oran: 0.35 },
     { ustSinir: Number.POSITIVE_INFINITY, oran: 0.4 },
 ]
 
 export const GELIR_VERGISI_UCRET_DISI: VergiDilimi[] = [
-    { ustSinir: 190000, oran: 0.15 },
-    { ustSinir: 400000, oran: 0.2 },
-    { ustSinir: 1000000, oran: 0.27 },
-    { ustSinir: 5300000, oran: 0.35 },
+    { ustSinir: 240000, oran: 0.15 },
+    { ustSinir: 500000, oran: 0.2 },
+    { ustSinir: 1270000, oran: 0.27 },
+    { ustSinir: 6700000, oran: 0.35 },
     { ustSinir: Number.POSITIVE_INFINITY, oran: 0.4 },
 ]
 
@@ -155,10 +163,16 @@ export const ASGARI_UCRET_ISTISNASI = {
 /**
  * Kıdem tazminatı tavanı yılda iki kez güncellenir. Aşağıdaki tutarlar
  * gelir vergisinden istisna tavanlardır.
+ *
+ * 2027 TAVANI HENÜZ AÇIKLANMADI (kontrol: 1 Ocak 2027). Genelge yayımlanana kadar iki yarıyıla da son
+ * resmî tavan (1 Temmuz – 31 Aralık 2026) yazılıdır; site ve mobil uygulama eski yarıyıla düşmesin diye.
+ * Genelge çıkınca: tavanIlkYariyil = yeni tutar, tavanDonemi ve tazminat sayfasındaki metin güncellenir.
  */
 export const KIDEM_TAZMINATI = {
-    tavanIlkYariyil: 64948.77,
+    tavanIlkYariyil: 73729.87,
     tavanIkinciYariyil: 73729.87,
+    /** Hesaplayıcıda tavanın yanında gösterilir. */
+    tavanDonemi: "1 Temmuz – 31 Aralık 2026; 2027 tavanı henüz açıklanmadı",
     kaynak: KAYNAKLAR.csgb,
 } as const
 
@@ -209,13 +223,14 @@ export const ISSIZLIK_MAASI = {
 /* ------------------------------------------------------------ MEVDUAT STOPAJI */
 
 /**
- * TL mevduat faizine uygulanan stopaj (GVK geçici 67, 2006/10731 sayılı Karar).
- * Oranlar 10041 sayılı Cumhurbaşkanı Kararı (Temmuz 2025) ile belirlendi;
- * 11444 sayılı Karar (RG 20.06.2026, sayı 33286) ile 31.12.2026'ya uzatıldı.
+ * TL mevduat faizine uygulanan stopaj (GVK geçici 67, 2006/10731 sayılı Karar md. 1/d).
+ * Oranlar 10041 sayılı Cumhurbaşkanı Kararı (RG 09.07.2025, sayı 32951) ile belirlendi ve BİTİŞ TARİHİ YOKTUR.
+ * Dikkat: 11444 (RG 20.06.2026) ve 12187 (RG 31.12.2026) sayılı kararlardaki "31/12" tarihleri mevduata değil,
+ * yalnız devlet tahvili, Hazine bonosu ve kamu kira sertifikalarına aittir. (Metinler 1 Oca 2027'de okundu.)
  * Döviz mevduatı farklı oranlara tabidir; bu tablo yalnız TL içindir.
  *
- * gecerlilikSonu geçince yeni Karar'a bakılmalı: sayfa o tarihten sonra
- * kullanıcıya uyarı gösterir.
+ * gecerlilikSonu yasal bir tarih DEĞİL, bizim yeniden kontrol günümüzdür: geçince sayfa "teyit edin" notu gösterir.
+ * Alan adı mobil uygulamanın veri biçimi yüzünden korunuyor; ekranda tarih olarak yazılmaz.
  */
 export const MEVDUAT_STOPAJI = {
     /** Vadesiz, ihbarlı ve 6 aya kadar (6 ay dahil) vadeli. */
@@ -224,7 +239,7 @@ export const MEVDUAT_STOPAJI = {
     birYilaKadar: 0.15,
     /** 1 yıldan uzun vadeli. */
     birYildanUzun: 0.1,
-    gecerlilikSonu: "2026-12-31",
+    gecerlilikSonu: "2027-12-31",
     kaynak: KAYNAKLAR.resmiGazete,
 } as const
 
@@ -238,7 +253,7 @@ export function mevduatStopajOrani(vadeGun: number): number {
     return MEVDUAT_STOPAJI.birYildanUzun
 }
 
-/** Stopaj tablosunun geçerlilik süresi dolmuş mu? */
+/** Stopaj tablosunun yeniden kontrol günü geçti mi? */
 export function mevduatStopajiSuresiDoldu(bugun: Date = new Date()): boolean {
     const yerel = `${bugun.getFullYear()}-${String(bugun.getMonth() + 1).padStart(2, "0")}-${String(bugun.getDate()).padStart(2, "0")}`
     return yerel > MEVDUAT_STOPAJI.gecerlilikSonu

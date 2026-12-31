@@ -194,7 +194,7 @@ export function IncomeTaxCalculator() {
                                 <p className="text-xs text-slate-500 dark:text-slate-400">Aylık işveren maliyeti</p>
                                 <p className="font-semibold text-slate-900 dark:text-white">{formatCurrency(result.employerCost)}</p>
                                 <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                                    Brüt + işveren SGK (%20,5) + işsizlik (%2), teşviksiz.
+                                    Brüt + işveren SGK (%21,75) + işsizlik (%2), teşviksiz.
                                 </p>
                             </div>
                         </div>

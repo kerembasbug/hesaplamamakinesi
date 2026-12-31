@@ -113,7 +113,7 @@ export default function KdvHesaplamaPage() {
                     <li>Elektronik defter (e-Defter) tutma zorunluluğunu takip edin.</li>
                     <li>Vergi takvimini asla kaçırmayın; gecikme cezaları yüksektir.</li>
                 </ul>
-                <GuncellemeNotu kaynakAdi="Gelir İdaresi Başkanlığı" kaynakUrl="https://www.gib.gov.tr/" />
+                <GuncellemeNotu yil={2026} guncelleme="2026-08-05" kaynakAdi="Gelir İdaresi Başkanlığı" kaynakUrl="https://www.gib.gov.tr/" />
             </article>
         </div>
     )
