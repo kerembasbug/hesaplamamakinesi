@@ -1,12 +1,33 @@
+import Link from "next/link"
 import { OtvCalculator } from "@/components/calculators/tax/otv-calculator"
 import { buildMetadata } from "@/lib/seo"
 import { Breadcrumb } from "@/components/layout/breadcrumb"
 import { JsonLd } from "@/components/seo/json-ld"
 import { calculatorSchema } from "@/lib/schema"
-import { TarifeUyarisi } from "@/components/content/tarife-uyarisi"
+import { GuncellemeNotu } from "@/components/content/vergi-tablolari"
+import { ASGARI_OTV, OTV_TARIFESI, otvHesapla, type Dilim } from "@/lib/otv"
+
+const tl = (n: number) => `${n.toLocaleString("tr-TR")} TL`
+
+/** Dilimleri "x – y arası: %oran" satırlarına çevirir. */
+function DilimListesi({ dilimler }: { dilimler: readonly Dilim[] }) {
+    return (
+        <ul>
+            {dilimler.map(({ ustSinir, oran }, i) => {
+                const alt = i > 0 ? dilimler[i - 1].ustSinir : 0
+                const aralik = dilimler.length === 1 && ustSinir === Infinity
+                    ? "Bütün matrahlarda"
+                    : ustSinir === Infinity ? `${tl(alt)} üzeri` : alt ? `${tl(alt)} – ${tl(ustSinir)} arası` : `${tl(ustSinir)}'ye kadar matrah`
+                return <li key={ustSinir}>{aralik}: %{oran}</li>
+            })}
+        </ul>
+    )
+}
+
+const ORNEK = otvHesapla(700000, { yakit: "benzin", motor: "1400", sarjli: false, guclu: false })
 
 export const metadata = buildMetadata({
-    title: "ÖTV Hesaplama 2026 - Araç ÖTV Oranları",
+    title: "ÖTV Hesaplama 2027 - Araç ÖTV Oranları",
     description: "Online ÖTV hesaplama aracı. Araç alırken ödeyeceğiniz ÖTV ve toplam satış fiyatını hesaplayın. Motor hacmi ve yakıt tipine göre güncel ÖTV oranları.",
     keywords: ["ötv hesaplama", "araç ötv", "özel tüketim vergisi", "araba vergisi hesaplama", "ötv oranları", "araç vergi hesaplama"],
     path: "/vergi-muhasebe/otv-hesaplama",
@@ -40,8 +61,6 @@ export default function OtvHesaplamaPage() {
             <OtvCalculator />
 
             <article className="mt-12 prose prose-slate dark:prose-invert max-w-none">
-                <TarifeUyarisi yil={2024} konu="ÖTV oranları ve matrah dilimleri" kaynakAdi="Gelir İdaresi Başkanlığı" kaynakUrl="https://www.gib.gov.tr/" />
-
                 <h2>ÖTV Nedir?</h2>
                 <p>
                     ÖTV (Özel Tüketim Vergisi), belirli mal grupları üzerinden bir defaya mahsus olarak
@@ -54,41 +73,53 @@ export default function OtvHesaplamaPage() {
                     bir yer tutmaktadır.
                 </p>
 
-                <h2>Araçlarda ÖTV Oranları (2024)</h2>
+                <h2>Araçlarda ÖTV Oranları (2027)</h2>
                 <p>
-                    Benzinli ve dizel araçlar için ÖTV oranları motor hacmine ve matrah tutarına göre değişir:
+                    Oran; yakıt tipine, motor hacmine ve aracın vergisiz fiyatına (matrah) göre belirlenir ve matrahın
+                    tamamına uygulanır. Aşağıdaki oranlar 10115 sayılı Cumhurbaşkanı Kararı ile 24 Temmuz 2025&apos;ten
+                    beri geçerlidir. Dilimler yılbaşında kendiliğinden artmaz; yeni bir karar çıkana kadar aynı kalır.
                 </p>
 
-                <h3>1600 cc ve altı motor hacmi</h3>
-                <ul>
-                    <li>130.000 TL&apos;ye kadar matrah: %45</li>
-                    <li>130.000 - 215.000 TL arası: %50</li>
-                    <li>215.000 TL üzeri: %80</li>
-                </ul>
+                <h3>Benzinli, LPG&apos;li ve dizel: 1400 cc ve altı</h3>
+                <DilimListesi dilimler={OTV_TARIFESI.m1400} />
 
-                <h3>1600 - 2000 cc arası motor hacmi</h3>
-                <ul>
-                    <li>130.000 TL&apos;ye kadar matrah: %45</li>
-                    <li>130.000 - 215.000 TL arası: %50</li>
-                    <li>215.000 TL üzeri: %80</li>
-                </ul>
+                <h3>Benzinli, LPG&apos;li ve dizel: 1401–1600 cc</h3>
+                <DilimListesi dilimler={OTV_TARIFESI.m1600} />
 
-                <h3>2000 - 2500 cc arası motor hacmi</h3>
-                <ul>
-                    <li>Tüm matrah dilimlerinde: %80</li>
-                </ul>
+                <h3>Benzinli, LPG&apos;li ve dizel: 1601–2000 cc</h3>
+                <DilimListesi dilimler={OTV_TARIFESI.m2000} />
 
-                <h3>2500 cc üzeri motor hacmi</h3>
-                <ul>
-                    <li>Tüm matrah dilimlerinde: %220</li>
-                </ul>
+                <h3>Benzinli, LPG&apos;li ve dizel: 2000 cc üstü</h3>
+                <DilimListesi dilimler={OTV_TARIFESI.m2000ustu} />
 
-                <h3>Elektrikli araçlar</h3>
-                <ul>
-                    <li>1.400.000 TL&apos;ye kadar matrah: %10</li>
-                    <li>1.400.000 - 2.100.000 TL arası: %40</li>
-                    <li>2.100.000 TL üzeri: %50</li>
-                </ul>
+                <h3>Elektrikli: motor gücü 160 kW ve altı</h3>
+                <DilimListesi dilimler={OTV_TARIFESI.elektrik160} />
+
+                <h3>Elektrikli: motor gücü 160 kW üstü</h3>
+                <DilimListesi dilimler={OTV_TARIFESI.elektrik160ustu} />
+
+                <h3>Hibrit: 1601–1800 cc, elektrik motoru 50 kW üstü</h3>
+                <DilimListesi dilimler={OTV_TARIFESI.hibrit1800} />
+
+                <h3>Hibrit: 2001–2500 cc, elektrik motoru 100 kW üstü</h3>
+                <DilimListesi dilimler={OTV_TARIFESI.hibrit2500} />
+
+                <h3>Şarj edilebilir hibrit: 1600 cc ve altı</h3>
+                <DilimListesi dilimler={OTV_TARIFESI.sarjli1600} />
+
+                <h3>Şarj edilebilir hibrit: 1601–1800 cc</h3>
+                <DilimListesi dilimler={OTV_TARIFESI.sarjli1800} />
+                <p>
+                    Şarj edilebilir hibrit oranları, emisyonu 25 g/km&apos;nin altında ve elektrikli menzili en az 70 km
+                    olan araçlar içindir. Bu grupların dışında kalan hibritler, aynı motor hacmindeki benzinli araç gibi
+                    vergilendirilir.
+                </p>
+
+                <h3>2027 asgari ÖTV tutarı</h3>
+                <p>
+                    Otomobilde hesaplanan ÖTV {tl(ASGARI_OTV)}&apos;den az olamaz. Bu tutar 1 Ocak 2027&apos;de yürürlüğe
+                    girdi ve her yıl yeniden değerleme oranında artar.
+                </p>
 
                 <h2>Araç Fiyatı Nasıl Hesaplanır?</h2>
                 <p>
@@ -102,24 +133,21 @@ export default function OtvHesaplamaPage() {
                     <li><strong>Toplam Satış Fiyatı:</strong> ÖTV Dahil Fiyat + KDV</li>
                 </ol>
                 <p>
-                    Örneğin, 1.4 motor, 200.000 TL matrah fiyatlı bir araç için:
+                    Örneğin, 1.4 benzinli motorlu, {tl(ORNEK.matrah)} matrahlı bir araç için:
                 </p>
                 <ul>
-                    <li>ÖTV = 200.000 × %50 = 100.000 TL</li>
-                    <li>ÖTV Dahil = 200.000 + 100.000 = 300.000 TL</li>
-                    <li>KDV = 300.000 × %20 = 60.000 TL</li>
-                    <li>Toplam = 300.000 + 60.000 = 360.000 TL</li>
+                    <li>ÖTV = {tl(ORNEK.matrah)} × %{ORNEK.oran} = {tl(ORNEK.otv)}</li>
+                    <li>ÖTV dahil = {tl(ORNEK.otvDahil)}</li>
+                    <li>KDV = {tl(ORNEK.otvDahil)} × %20 = {tl(ORNEK.kdv)}</li>
+                    <li>Toplam = {tl(ORNEK.toplam)}</li>
                 </ul>
 
                 <h2>ÖTV İndirimi ve Muafiyetler</h2>
                 <ul>
                     <li>
-                        <strong>Engelli Araç İndirimi:</strong> Belirli engellilik oranına sahip vatandaşlar,
-                        5 yılda bir ÖTV&apos;siz araç alabilir.
-                    </li>
-                    <li>
-                        <strong>Şehit Yakınları:</strong> Şehit eş ve çocukları ÖTV muafiyetinden
-                        yararlanabilir.
+                        <strong>Engelli araç istisnası:</strong> Şartları taşıyan engelliler 10 yılda bir kez ÖTV
+                        ödemeden araç alabilir. Ayrıntı ve hesap için{" "}
+                        <Link href="/vergi-muhasebe/engelli-arac-indirimi">engelli araç indirimi</Link> sayfasına bakın.
                     </li>
                     <li>
                         <strong>Diplomatik Muafiyet:</strong> Yabancı diplomatik misyonlar için ÖTV
@@ -137,20 +165,21 @@ export default function OtvHesaplamaPage() {
 
                 <h3>Hibrit araçlarda ÖTV oranı nedir?</h3>
                 <p>
-                    Hibrit araçlar için ÖTV oranları, motor hacmine göre benzinli araçlarla
-                    aynı oranlarda uygulanmaktadır. Ancak bazı teşvikler söz konusu olabilir.
+                    Motor hacmine ve elektrik motorunun gücüne bağlıdır. 1601–1800 cc ve elektrik motoru 50 kW&apos;ı geçen
+                    hibritlerde %70 veya %80, şartları sağlayan 1600 cc&apos;ye kadar şarj edilebilir hibritlerde %45 veya
+                    %75 uygulanır. Diğerleri benzinli araçlarla aynı orandan vergilendirilir.
                 </p>
 
                 <h3>İkinci el araçta ÖTV ödenir mi?</h3>
                 <p>
                     Hayır, ÖTV sadece sıfır araç satışlarında bir defaya mahsus ödenir. İkinci el
-                    araç alımlarında ÖTV ödenmez, ancak noter harcı ve tapu masrafları vardır.
+                    araç alımlarında ÖTV ödenmez, ancak noterde yapılan satış için masraf ödenir.
                 </p>
 
                 <h3>ÖTV oranları ne zaman değişir?</h3>
                 <p>
-                    ÖTV oranları ve matrah dilimleri Cumhurbaşkanlığı kararnamesiyle değiştirilebilir.
-                    Önemli ekonomik gelişmelerde veya yıl başlarında değişiklik yapılabilir.
+                    ÖTV oranları ve matrah dilimleri Cumhurbaşkanı kararıyla, yılın herhangi bir gününde
+                    değişebilir. Karar Resmî Gazete&apos;de yayımlanır.
                 </p>
 
                 <h2>Araç Alırken Dikkat Edilecekler</h2>
@@ -161,6 +190,7 @@ export default function OtvHesaplamaPage() {
                     <li>İkinci el piyasasında düşük ÖTV&apos;li araçlar daha değerli olabilir</li>
                     <li>Engelli indirimi şartlarını araştırın</li>
                 </ul>
+                <GuncellemeNotu kaynakAdi="Resmî Gazete, 10115 sayılı Karar" kaynakUrl="https://www.resmigazete.gov.tr/eskiler/2025/07/20250724-5.pdf" />
             </article>
         </div>
     )

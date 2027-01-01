@@ -6,9 +6,9 @@ import { calculatorSchema } from "@/lib/schema"
 import { GuncellemeNotu, KurumlarVergisiTablosu } from "@/components/content/vergi-tablolari"
 
 export const metadata = buildMetadata({
-    title: "Kurumlar Vergisi Hesaplama 2026",
-    description: "Kurumlar vergisi hesaplama aracı. Şirket kazancınız üzerinden ödenecek vergiyi 2026 oranlarıyla hesaplayın; ihracat ve üretim indirimleri dahildir.",
-    keywords: ["kurumlar vergisi hesaplama", "şirket vergisi", "kurumlar vergisi oranı", "şirket kazanç vergisi", "kurumlar vergisi 2026"],
+    title: "Kurumlar Vergisi Hesaplama 2027",
+    description: "Kurumlar vergisi hesaplama aracı. Şirket kazancınız üzerinden ödenecek vergiyi 2027 oranlarıyla hesaplayın; ihracat ve üretim indirimleri dahildir.",
+    keywords: ["kurumlar vergisi hesaplama", "şirket vergisi", "kurumlar vergisi oranı", "şirket kazanç vergisi", "kurumlar vergisi 2027"],
     path: "/vergi-muhasebe/kurumlar-vergisi",
 })
 
@@ -18,7 +18,7 @@ export default function KurumlarVergisiPage() {
             <JsonLd
                 data={calculatorSchema({
                     name: "Kurumlar Vergisi Hesaplama",
-                    description: "Kurumlar vergisi hesaplama aracı. Şirket kazancınız üzerinden ödenecek vergiyi 2026 oranlarıyla hesaplayın; ihracat ve üretim indirimleri dahildir.",
+                    description: "Kurumlar vergisi hesaplama aracı. Şirket kazancınız üzerinden ödenecek vergiyi 2027 oranlarıyla hesaplayın; ihracat ve üretim indirimleri dahildir.",
                     path: "/vergi-muhasebe/kurumlar-vergisi",
                     applicationCategory: "FinanceApplication",
                 })}
@@ -48,7 +48,7 @@ export default function KurumlarVergisiPage() {
                     Kurumlar Vergisi Kanunu ile düzenlenmiştir.
                 </p>
                 <p>
-                    2026 yılı itibarıyla genel kurumlar vergisi oranı <strong>%25</strong> olarak
+                    2027 yılı itibarıyla genel kurumlar vergisi oranı <strong>%25</strong> olarak
                     uygulanmaktadır. Bu oran, şirketin elde ettiği safi kurum kazancı üzerinden
                     hesaplanır.
                 </p>
@@ -94,15 +94,15 @@ export default function KurumlarVergisiPage() {
 
                 <h3>İhracat İndirimi</h3>
                 <p>
-                    İhracat faaliyetlerinden elde edilen kazançların belirli bir kısmı
-                    vergi matrahından indirilebilir (güncel mevzuata bakınız).
+                    Yalnız ihracattan elde edilen kazançlara kurumlar vergisi oranı 5 puan indirimli uygulanır;
+                    genel oranda bu %20 demektir.
                 </p>
 
                 <h2>Geçici Vergi</h2>
                 <p>
                     Kurumlar vergisi mükellefleri, üçer aylık dönemler halinde geçici vergi
                     beyannamesi verir ve ödeme yapar. Geçici vergi oranı, kurumlar vergisi
-                    oranıyla aynıdır (%25).
+                    oranıyla aynıdır (genel oran %25).
                 </p>
                 <ul>
                     <li>1. Dönem (Ocak-Mart): Mayıs 17</li>
@@ -148,15 +148,25 @@ export default function KurumlarVergisiPage() {
                     <li>Bölgesel teşvik uygulamaları</li>
                     <li>KOBİ&apos;ler için özel indirimler</li>
                 </ul>
-                <h3>2026 Kurumlar Vergisi Oranları</h3>
+                <h3>2027 Kurumlar Vergisi Oranları</h3>
                 <KurumlarVergisiTablosu />
                 <p>
                     Genel oran %25&apos;tir. Banka, sigorta ve diğer finans kuruluşları %30 öder. İhracattan elde
-                    edilen kazançlara 5 puan indirim uygulanır ve oran %20&apos;ye iner; sanayi sicil belgesine sahip
-                    olup fiilen üretim yapan kurumların üretim kazançlarında ise 1 puan indirimle %24 uygulanır.
-                    İlk kez halka açılan kurumlar beş yıl boyunca 2 puanlık ek indirimden yararlanır.
+                    edilen kazançlara 5 puan indirim uygulanır ve oran %20&apos;ye iner. İlk kez halka açılan kurumlar
+                    beş yıl boyunca 2 puanlık ek indirimden yararlanır.
                 </p>
-                <GuncellemeNotu yil={2026} guncelleme="2026-08-05" kaynakAdi="Gelir İdaresi Başkanlığı" kaynakUrl="https://www.gib.gov.tr/" />
+                <h3>Üretim kazançlarında %12,5 (2027&apos;den itibaren)</h3>
+                <p>
+                    Sanayi sicil belgesi olup fiilen üretim yapan kurumların üretim kazancı ile zirai üretim yapan
+                    kurumların bu üretimden elde ettiği kazanç 2027&apos;den itibaren %12,5 oranında vergilendirilir.
+                    Kıymetli maden ve petrol rafinerileri ile tütün mamulü ve alkollü içki üreticileri kapsam dışıdır.
+                    Bu oranın uygulandığı kazanca ayrıca ihracat indirimi yapılmaz.
+                </p>
+                <p>
+                    <strong>2026 kazancı için:</strong> Nisan 2027&apos;de beyan edilecek 2026 üretim kazancında eski
+                    oran olan %24 geçerlidir; %12,5 uygulanmaz.
+                </p>
+                <GuncellemeNotu kaynakAdi="Resmî Gazete, 7582 sayılı Kanun" kaynakUrl="https://www.resmigazete.gov.tr/eskiler/2026/06/20260604-1.htm" />
             </article>
         </div>
     )

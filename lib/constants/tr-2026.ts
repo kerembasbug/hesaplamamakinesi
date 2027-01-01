@@ -193,8 +193,13 @@ export const KURUMLAR_VERGISI = {
     finans: 0.3,
     /** İhracat kazançları — 5 puan indirimli. */
     ihracat: 0.2,
-    /** Sanayi sicil belgeli üretim kazançları — 1 puan indirimli. */
-    uretim: 0.24,
+    /**
+     * Sanayi sicil belgeli üretim ve zirai üretim kazançları. 2027 ve sonrasının kazançlarına %12,5 (7582 s. Kanun md. 8,
+     * RG 04/06/2026). Rafineri, tütün ve alkol üreticileri hariç (7599 s. Kanun md. 11, RG 10/12/2026).
+     */
+    uretim: 0.125,
+    /** 2026 kazançları (beyanı Nisan 2027) için 1 puan indirimli eski oran. */
+    uretim2026: 0.24,
     /** İlk kez halka açılan kurumlarda 5 yıl boyunca 2 puan indirim. */
     halkaArzIndirimiPuan: 0.02,
     kaynak: KAYNAKLAR.gib,
@@ -204,7 +209,7 @@ export const KURUMLAR_VERGISI = {
 
 export const KDV_ORANLARI = [
     { oran: 0.01, etiket: "%1", alan: "Temel gıda (ekmek, un, pirinç, süt, yumurta), gazete, dergi" },
-    { oran: 0.1, etiket: "%10", alan: "Gıda ürünleri, tekstil, konaklama, sağlık hizmetleri, tarım ürünleri" },
+    { oran: 0.1, etiket: "%10", alan: "Lokanta ve kafe hizmetleri, tekstil, konaklama, sağlık hizmetleri, tarım ürünleri" },
     { oran: 0.2, etiket: "%20", alan: "Genel oran — elektronik, otomobil, mobilya, profesyonel hizmetler" },
 ] as const
 

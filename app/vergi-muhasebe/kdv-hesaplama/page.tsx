@@ -55,7 +55,7 @@ export default function KdvHesaplamaPage() {
                     ödedikleri KDV&apos;yi (indirilecek KDV) sattıkları ürünlerdeki KDV&apos;den (hesaplanan KDV) düşer ve sadece aradaki farkı devlete öder.
                 </p>
 
-                <h2>Türkiye&apos;de Güncel KDV Oranları (2026)</h2>
+                <h2>Türkiye&apos;de Güncel KDV Oranları (2027)</h2>
                 <KdvOranlariTablosu />
 
                 <h2>KDV Hesaplama Formülleri</h2>
@@ -113,7 +113,7 @@ export default function KdvHesaplamaPage() {
                     <li>Elektronik defter (e-Defter) tutma zorunluluğunu takip edin.</li>
                     <li>Vergi takvimini asla kaçırmayın; gecikme cezaları yüksektir.</li>
                 </ul>
-                <GuncellemeNotu yil={2026} guncelleme="2026-08-05" kaynakAdi="Gelir İdaresi Başkanlığı" kaynakUrl="https://www.gib.gov.tr/" />
+                <GuncellemeNotu kaynakAdi="Gelir İdaresi Başkanlığı" kaynakUrl="https://www.gib.gov.tr/" />
             </article>
         </div>
     )

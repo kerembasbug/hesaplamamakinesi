@@ -165,14 +165,14 @@ export function KurumlarVergisiTablosu() {
         { ad: "Genel oran", oran: KURUMLAR_VERGISI.genel },
         { ad: "Banka, sigorta ve finans kuruluşları", oran: KURUMLAR_VERGISI.finans },
         { ad: "İhracat kazançları (5 puan indirimli)", oran: KURUMLAR_VERGISI.ihracat },
-        { ad: "Sanayi sicil belgeli üretim kazançları (1 puan indirimli)", oran: KURUMLAR_VERGISI.uretim },
+        { ad: "Üretim kazançları (sanayi sicil belgeli ve zirai)", oran: KURUMLAR_VERGISI.uretim },
     ]
     return (
         <div className="table-scroll">
             <table>
                 <thead>
                     <tr>
-                        <th>2026 Kurumlar Vergisi</th>
+                        <th>{VERGI_YILI} Kurumlar Vergisi</th>
                         <th>Oran</th>
                     </tr>
                 </thead>

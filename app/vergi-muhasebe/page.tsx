@@ -9,7 +9,7 @@ import { categories } from "@/config/site-data"
 
 export const metadata = buildMetadata({
     title: "Vergi ve Muhasebe Hesaplamaları",
-    description: "KDV, gelir vergisi, ÖTV, MTV, damga vergisi ve kurumlar vergisi hesaplama araçları. 2026 güncel oranlarla ücretsiz online vergi hesaplayıcıları.",
+    description: "KDV, gelir vergisi, ÖTV, MTV, damga vergisi ve kurumlar vergisi hesaplama araçları. 2027 güncel oranlarla ücretsiz online vergi hesaplayıcıları.",
     keywords: ["vergi hesaplama", "kdv hesaplama", "gelir vergisi", "ötv hesaplama", "muhasebe"],
     path: "/vergi-muhasebe",
 })
@@ -94,7 +94,7 @@ export default function VergiMuhasebePage() {
 
                 <h2>Gelir Vergisi Hesaplama</h2>
                 <p>
-                    2026 yılı güncel gelir vergisi dilimleri ile ücret ve serbest meslek geliriniz
+                    2027 yılı güncel gelir vergisi dilimleri ile ücret ve serbest meslek geliriniz
                     üzerinden ödenecek vergiyi hesaplayın. Brütten nete, netten brüte hesaplama yapabilirsiniz.
                 </p>
 
@@ -128,7 +128,7 @@ export default function VergiMuhasebePage() {
                 <h3>Gelir vergisi dilimleri nasıl çalışır?</h3>
                 <p>
                     Gelir vergisi artan oranlı bir sistemle hesaplanır. Gelirinizin belirli dilimlerine farklı
-                    oranlar uygulanır. 2026 yılında en düşük dilim %15, en yüksek dilim %40&apos;tır.
+                    oranlar uygulanır. 2027 yılında en düşük dilim %15, en yüksek dilim %40&apos;tır.
                 </p>
 
                 <h3>Damga vergisi nedir?</h3>

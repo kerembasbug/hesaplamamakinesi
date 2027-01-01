@@ -15,15 +15,17 @@ export const CONTENT_UPDATED_AT: Record<string, string> = {
     "/": "2026-08-05",
 
     // 2027 vergi/ücret verileriyle güncellenen sayfalar
-    "/vergi-muhasebe": "2026-08-05",
+    "/vergi-muhasebe": "2027-01-01",
     "/vergi-muhasebe/gelir-vergisi-hesaplama": "2027-01-01",
-    "/vergi-muhasebe/kdv-hesaplama": "2026-08-05",
-    "/vergi-muhasebe/kurumlar-vergisi": "2026-08-05",
-    "/finans": "2026-08-05",
+    "/vergi-muhasebe/kdv-hesaplama": "2027-01-01",
+    "/vergi-muhasebe/kurumlar-vergisi": "2027-01-01",
+    "/finans": "2027-01-01",
     "/finans/maas-hesaplama": "2027-01-01",
     "/finans/tazminat-hesaplama": "2027-01-01",
     "/finans/issizlik-maasi-hesaplama": "2027-01-01",
     "/vergi-muhasebe/mtv-hesaplama": "2027-01-01",
+    "/vergi-muhasebe/otv-hesaplama": "2027-01-01",
+    "/vergi-muhasebe/engelli-arac-indirimi": "2027-01-01",
     // TÜİK her ay yeni oran açıkladığında lib/kira-artis.ts ile birlikte güncellenir
     "/finans/kira-artis-hesaplama": "2026-12-04",
 

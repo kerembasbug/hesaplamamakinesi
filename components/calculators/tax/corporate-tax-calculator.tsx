@@ -10,6 +10,8 @@ import { Separator } from "@/components/ui/separator"
 import { KURUMLAR_VERGISI } from "@/lib/constants/tr-2026"
 import { sayiOku } from "@/lib/sayi"
 
+type Tur = "genel" | "uretim" | "ihracat" | "finans"
+
 interface CalculationResult {
     annualProfit: number
     taxRate: number
@@ -19,6 +21,7 @@ interface CalculationResult {
 
 export function CorporateTaxCalculator() {
     const [annualProfit, setAnnualProfit] = useState<string>("")
+    const [tur, setTur] = useState<Tur>("genel")
     const [result, setResult] = useState<CalculationResult | null>(null)
     const [copied, setCopied] = useState<string | null>(null)
 
@@ -30,7 +33,7 @@ export function CorporateTaxCalculator() {
             return
         }
 
-        const taxRate = KURUMLAR_VERGISI.genel
+        const taxRate = KURUMLAR_VERGISI[tur]
         const corporateTax = profit * taxRate
         const netProfit = profit - corporateTax
 
@@ -40,7 +43,7 @@ export function CorporateTaxCalculator() {
             corporateTax: Math.round(corporateTax * 100) / 100,
             netProfit: Math.round(netProfit * 100) / 100
         })
-    }, [annualProfit])
+    }, [annualProfit, tur])
 
     useEffect(() => {
         calculateCorporateTax()
@@ -100,6 +103,22 @@ export function CorporateTaxCalculator() {
                         </div>
                         <p className="text-xs text-slate-500">Vergi matrahını (indirimler düşüldükten sonra) girin</p>
                     </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="kazancTuru" className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                            Kazanç türü (2027)
+                        </Label>
+                        <select
+                            id="kazancTuru"
+                            value={tur}
+                            onChange={(e) => setTur(e.target.value as Tur)}
+                            className="w-full h-12 px-3 rounded-md border border-slate-300 bg-white dark:bg-slate-800"
+                        >
+                            <option value="genel">Genel (%25)</option>
+                            <option value="uretim">Üretim kazancı (%12,5)</option>
+                            <option value="ihracat">İhracat kazancı (%20)</option>
+                            <option value="finans">Banka, sigorta ve finans (%30)</option>
+                        </select>
+                    </div>
                 </CardContent>
             </Card>
 
@@ -122,7 +141,7 @@ export function CorporateTaxCalculator() {
                             <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50">
                                 <p className="text-sm text-slate-500 dark:text-slate-400">Vergi Oranı</p>
                                 <p className="text-xl font-bold text-slate-900 dark:text-white">
-                                    %{result.taxRate}
+                                    %{result.taxRate.toLocaleString("tr-TR")}
                                 </p>
                             </div>
                         </div>
@@ -168,7 +187,7 @@ export function CorporateTaxCalculator() {
                 <CardContent className="p-4">
                     <h3 className="font-semibold text-slate-900 dark:text-white mb-3">Kurumlar Vergisi Hakkında</h3>
                     <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-                        <li>• 2026 genel kurumlar vergisi oranı <strong>%25</strong>&apos;tir (finans kuruluşlarında %30, ihracat kazancında %20, üretim kazancında %24)</li>
+                        <li>• 2027 genel kurumlar vergisi oranı <strong>%25</strong>&apos;tir (finans kuruluşlarında %30, ihracat kazancında %20, üretim kazancında %12,5)</li>
                         <li>• İhracat, Ar-Ge ve teknoloji geliştirme bölgelerinde indirimli oranlar uygulanabilir</li>
                         <li>• Beyanname Nisan ayının son gününe kadar verilmelidir</li>
                         <li>• Geçici vergi üçer aylık dönemlerde beyan edilir</li>

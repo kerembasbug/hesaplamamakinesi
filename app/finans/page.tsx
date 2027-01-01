@@ -143,8 +143,8 @@ export default function FinansPage() {
 
                 <h3>Mevduat faizi stopajı nedir?</h3>
                 <p>
-                    Mevduat faizi stopajı, vadeli mevduat getirisi üzerinden kesilen vergidir. 2024 yılı itibarıyla
-                    TL mevduatlarda %15, döviz mevduatlarında %25 oranında stopaj uygulanmaktadır.
+                    Mevduat faizi stopajı, vadeli mevduat getirisi üzerinden kesilen vergidir. TL
+                    mevduatta oran vadeye göre değişir; güncel oranlar mevduat faizi hesaplama sayfasındadır.
                 </p>
 
                 <h3>ROI (Yatırım Getirisi) nasıl hesaplanır?</h3>
