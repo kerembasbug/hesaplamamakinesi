@@ -17,7 +17,7 @@ export default function CalpolDozPage() {
             <JsonLd
                 data={calculatorSchema({
                     name: "Calpol Doz Hesaplama",
-                    description: "Çocuklar ve bebekler için kg bazlı Calpol doz hesaplama aracı. Çocuğunuzun kilosuna göre 120mg ve 250mg Calpol ölçeğini güvenle bulun.",
+                    description: "Çocuklar ve bebekler için kg bazlı Calpol doz hesaplama aracı. Çocuğunuzun kilosuna göre 120mg ve 250mg Calpol ölçeğini bulun.",
                     path: "/saglik-spor/calpol-doz-hesaplama",
                     applicationCategory: "HealthApplication",
                 })}
@@ -29,14 +29,15 @@ export default function CalpolDozPage() {
 
             <div className="mb-8">
                 <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Calpol (Parasetamol) Dozu Hesaplama</h1>
-                <p className="text-slate-600 dark:text-slate-400">Çocuğunuzun güncel ağırlığını girerek doktor onaylı dozaj rehberiyle uyumlu miktarı öğrenin.</p>
+                <p className="text-slate-600 dark:text-slate-400">Çocuğunuzun güncel ağırlığına göre bir dozda verilebilecek alt ve üst miktarı görün.</p>
             </div>
 
             <CalpolDoseCalculator />
 
             <article className="mt-12 prose prose-slate dark:prose-invert max-w-none">
                 <h2>Çocuklarda Doz Nasıl Hesaplanır?</h2>
-                <p>Çocuklarda ilaç dozajı yaşa göre değil, <strong>vücut ağırlığına (kiloya)</strong> göre hesaplanmalıdır. Parasetamol için standart olarak her dozda 10-15 mg/kg kullanılması önerilir.</p>
+                <p>Çocuklarda ilaç dozajı yaşa göre değil, <strong>vücut ağırlığına (kiloya)</strong> göre hesaplanmalıdır. Parasetamolde bir doz 10-15 mg/kg&apos;dır ve 6 saatte bir verilir. 30 kilonun üzerindeki çocuklarda tek doz 500 mg&apos;ı, günlük toplam 2 gramı geçmez; daha küçüklerde günlük üst sınır 60 mg/kg&apos;dır.</p>
+                <p>4 kilonun altındaki, erken doğan ya da 3 aydan küçük bebeklerde ve ateş 3 günden uzun sürdüğünde hekime danışmadan kullanmayın. Aynı gün parasetamol içeren başka bir ilaç da veriliyorsa dozlar toplanır.</p>
 
                 <h2>Calpol 120 mg ve Calpol 250 mg Arasındaki Fark Nedir?</h2>
                 <ul>
@@ -47,6 +48,8 @@ export default function CalpolDozPage() {
                 <div className="p-4 bg-orange-50 border-l-4 border-orange-500 text-orange-800 my-6">
                     <strong>Dikkat:</strong> Günlük toplam doz miktarını asla aşmayınız. İki doz arasında en az 4 saat (tercihen 6 saat) bekleyiniz. 24 saat içinde 4 dozdan fazla vermeyiniz.
                 </div>
+
+                <p className="text-sm">Kaynak: TİTCK onaylı kısa ürün bilgisi, parasetamol 120 mg/5 ml pediatrik süspansiyon (bölüm 4.2).</p>
 
                 <p className="text-sm italic">Uyarı: Bu sayfa bilgi amaçlıdır. Çocuğunuzun tedavisi için mutlaka pediatri uzmanına danışınız.</p>
             </article>

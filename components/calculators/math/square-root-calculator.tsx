@@ -27,7 +27,8 @@ export function SquareRootCalculator() {
             return
         }
 
-        const res = Math.pow(n, 1 / d)
+        // Negatif sayının tek dereceli kökü gerçektir: ∛-27 = -3. Math.pow burada NaN verir.
+        const res = Math.sign(n) * Math.pow(Math.abs(n), 1 / d)
         setResult((Math.round(res * 100000) / 100000).toString())
     }
 

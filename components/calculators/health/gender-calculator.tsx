@@ -6,40 +6,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 
-// Çin Takvimi Cinsiyet Tablosu (Anne Yaşı x Gebe Kalma Ayı)
-// true = Erkek, false = Kız
-const chineseGenderChart: Record<number, Record<number, boolean>> = {
-    18: { 1: true, 2: false, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true },
-    19: { 1: false, 2: true, 3: false, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: false, 11: true, 12: false },
-    20: { 1: true, 2: false, 3: true, 4: false, 5: false, 6: false, 7: false, 8: false, 9: false, 10: true, 11: false, 12: false },
-    21: { 1: false, 2: true, 3: true, 4: false, 5: false, 6: false, 7: false, 8: false, 9: false, 10: false, 11: false, 12: false },
-    22: { 1: true, 2: false, 3: false, 4: true, 5: true, 6: false, 7: false, 8: true, 9: false, 10: false, 11: false, 12: true },
-    23: { 1: false, 2: true, 3: true, 4: false, 5: true, 6: true, 7: false, 8: false, 9: false, 10: true, 11: true, 12: true },
-    24: { 1: true, 2: false, 3: true, 4: true, 5: false, 6: false, 7: true, 8: true, 9: true, 10: true, 11: true, 12: false },
-    25: { 1: false, 2: true, 3: false, 4: true, 5: true, 6: false, 7: false, 8: false, 9: true, 10: true, 11: true, 12: true },
-    26: { 1: true, 2: false, 3: true, 4: false, 5: true, 6: true, 7: false, 8: false, 9: false, 10: true, 11: false, 12: false },
-    27: { 1: false, 2: true, 3: false, 4: true, 5: false, 6: false, 7: true, 8: true, 9: true, 10: false, 11: true, 12: true },
-    28: { 1: true, 2: false, 3: true, 4: false, 5: false, 6: true, 7: true, 8: true, 9: true, 10: true, 11: false, 12: true },
-    29: { 1: false, 2: true, 3: false, 4: true, 5: true, 6: true, 7: true, 8: true, 9: false, 10: false, 11: false, 12: false },
-    30: { 1: true, 2: false, 3: false, 4: false, 5: false, 6: false, 7: false, 8: false, 9: false, 10: true, 11: true, 12: true },
-    31: { 1: true, 2: true, 3: false, 4: false, 5: false, 6: false, 7: false, 8: false, 9: false, 10: false, 11: true, 12: true },
-    32: { 1: true, 2: true, 3: true, 4: false, 5: false, 6: false, 7: false, 8: false, 9: false, 10: false, 11: false, 12: true },
-    33: { 1: false, 2: true, 3: true, 4: true, 5: false, 6: false, 7: false, 8: true, 9: false, 10: false, 11: false, 12: true },
-    34: { 1: true, 2: false, 3: true, 4: true, 5: true, 6: false, 7: false, 8: false, 9: false, 10: false, 11: true, 12: true },
-    35: { 1: true, 2: true, 3: false, 4: true, 5: true, 6: true, 7: false, 8: false, 9: true, 10: false, 11: true, 12: true },
-    36: { 1: false, 2: true, 3: true, 4: false, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true },
-    37: { 1: true, 2: true, 3: false, 4: true, 5: false, 6: true, 7: true, 8: false, 9: true, 10: true, 11: false, 12: false },
-    38: { 1: false, 2: true, 3: true, 4: false, 5: true, 6: false, 7: true, 8: true, 9: false, 10: true, 11: true, 12: false },
-    39: { 1: true, 2: false, 3: true, 4: true, 5: false, 6: true, 7: false, 8: false, 9: true, 10: false, 11: false, 12: false },
-    40: { 1: false, 2: true, 3: false, 4: true, 5: true, 6: false, 7: true, 8: false, 9: false, 10: true, 11: true, 12: true },
-    41: { 1: true, 2: false, 3: true, 4: false, 5: true, 6: true, 7: false, 8: true, 9: true, 10: false, 11: false, 12: true },
-    42: { 1: false, 2: true, 3: false, 4: true, 5: false, 6: true, 7: true, 8: false, 9: true, 10: true, 11: true, 12: false },
-    43: { 1: true, 2: false, 3: true, 4: false, 5: true, 6: false, 7: false, 8: true, 9: false, 10: false, 11: true, 12: true },
-    44: { 1: false, 2: true, 3: true, 4: true, 5: false, 6: true, 7: true, 8: true, 9: true, 10: true, 11: false, 12: false },
-    45: { 1: true, 2: false, 3: false, 4: true, 5: true, 6: false, 7: true, 8: true, 9: false, 10: false, 11: true, 12: true }
-}
+import { cinTakvimiTahmini } from "@/lib/cin-takvimi"
 
-const months = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+const months = Array.from({ length: 12 }, (_, i) => `${i + 1}. ay`)
 
 export function GenderCalculator() {
     const [anneYasi, setAnneYasi] = useState<string>("28")
@@ -50,16 +19,8 @@ export function GenderCalculator() {
         const yas = parseInt(anneYasi)
         const ay = parseInt(gebelikAyi)
 
-        if (yas >= 18 && yas <= 45 && ay >= 1 && ay <= 12) {
-            const isMale = chineseGenderChart[yas]?.[ay]
-            if (isMale !== undefined) {
-                setResult({ cinsiyet: isMale ? "erkek" : "kiz", guvenilirlik: 50 })
-            } else {
-                setResult(null)
-            }
-        } else {
-            setResult(null)
-        }
+        const cinsiyet = cinTakvimiTahmini(yas, ay)
+        setResult(cinsiyet && { cinsiyet, guvenilirlik: 50 })
     }, [anneYasi, gebelikAyi])
 
     useEffect(() => {
@@ -75,7 +36,7 @@ export function GenderCalculator() {
                             <Baby className="h-7 w-7" />
                         </div>
                         <div>
-                            <CardTitle className="text-2xl">Cinsiyet Hesaplama 2026</CardTitle>
+                            <CardTitle className="text-2xl">Cinsiyet Hesaplama</CardTitle>
                             <CardDescription className="text-pink-100">
                                 Çin Takvimi ile bebek cinsiyeti tahmini
                             </CardDescription>
@@ -114,6 +75,7 @@ export function GenderCalculator() {
                                     <option key={i} value={i + 1}>{ay}</option>
                                 ))}
                             </select>
+                            <p className="text-xs text-slate-500">Çin takviminin 1. ayı ocak sonu ile şubat ortası arasında başlar</p>
                         </div>
                     </div>
                 </CardContent>

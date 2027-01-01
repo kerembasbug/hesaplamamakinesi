@@ -6,28 +6,29 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 
+import { saatCevir } from "@/lib/tarih"
+
 const timeZones = [
-    { id: "Europe/Istanbul", label: "İstanbul (TR)", offset: 3 },
-    { id: "Europe/London", label: "Londra (UK)", offset: 0 },
-    { id: "Europe/Paris", label: "Paris (FR)", offset: 1 },
-    { id: "Europe/Berlin", label: "Berlin (DE)", offset: 1 },
-    { id: "Europe/Moscow", label: "Moskova (RU)", offset: 3 },
-    { id: "America/New_York", label: "New York (US)", offset: -5 },
-    { id: "America/Los_Angeles", label: "Los Angeles (US)", offset: -8 },
-    { id: "America/Chicago", label: "Chicago (US)", offset: -6 },
-    { id: "Asia/Tokyo", label: "Tokyo (JP)", offset: 9 },
-    { id: "Asia/Shanghai", label: "Şanghay (CN)", offset: 8 },
-    { id: "Asia/Dubai", label: "Dubai (AE)", offset: 4 },
-    { id: "Asia/Singapore", label: "Singapur (SG)", offset: 8 },
-    { id: "Australia/Sydney", label: "Sidney (AU)", offset: 11 },
-    { id: "Pacific/Auckland", label: "Auckland (NZ)", offset: 13 }
+    { id: "Europe/Istanbul", label: "İstanbul (TR)" },
+    { id: "Europe/London", label: "Londra (UK)" },
+    { id: "Europe/Paris", label: "Paris (FR)" },
+    { id: "Europe/Berlin", label: "Berlin (DE)" },
+    { id: "Europe/Moscow", label: "Moskova (RU)" },
+    { id: "America/New_York", label: "New York (US)" },
+    { id: "America/Los_Angeles", label: "Los Angeles (US)" },
+    { id: "America/Chicago", label: "Chicago (US)" },
+    { id: "Asia/Tokyo", label: "Tokyo (JP)" },
+    { id: "Asia/Shanghai", label: "Şanghay (CN)" },
+    { id: "Asia/Dubai", label: "Dubai (AE)" },
+    { id: "Asia/Singapore", label: "Singapur (SG)" },
+    { id: "Australia/Sydney", label: "Sidney (AU)" },
+    { id: "Pacific/Auckland", label: "Auckland (NZ)" }
 ]
 
 export function TimezoneConverter() {
     const [fromZone, setFromZone] = useState("Europe/Istanbul")
     const [toZone, setToZone] = useState("America/New_York")
     const [fromTime, setFromTime] = useState("")
-    const [toTime, setToTime] = useState("")
     const [currentTimes, setCurrentTimes] = useState<Record<string, string>>({})
 
     useEffect(() => {
@@ -48,19 +49,9 @@ export function TimezoneConverter() {
         return () => clearInterval(interval)
     }, [])
 
-    useEffect(() => {
-        if (fromTime) {
-            const [hours, minutes] = fromTime.split(':').map(Number)
-            const fromOffset = timeZones.find(tz => tz.id === fromZone)?.offset || 0
-            const toOffset = timeZones.find(tz => tz.id === toZone)?.offset || 0
-
-            let newHours = hours - fromOffset + toOffset
-            if (newHours < 0) newHours += 24
-            if (newHours >= 24) newHours -= 24
-
-            setToTime(`${String(newHours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`)
-        }
-    }, [fromTime, fromZone, toZone])
+    // Bugünün kuralları geçerlidir: Avrupa ve Amerika'da yaz saati başlayınca fark kendiliğinden değişir.
+    const cevrilen = fromTime ? saatCevir(fromTime, fromZone, toZone, new Date()) : null
+    const toTime = cevrilen ? cevrilen.saat + (cevrilen.gunFarki > 0 ? " (ertesi gün)" : cevrilen.gunFarki < 0 ? " (önceki gün)" : "") : ""
 
     const swapZones = () => {
         setFromZone(toZone)

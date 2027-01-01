@@ -54,22 +54,19 @@ export default function VucutOlcumuPage() {
                             <tr className="bg-slate-100 dark:bg-slate-800">
                                 <th className="p-3 border border-slate-200 dark:border-slate-700">Cinsiyet</th>
                                 <th className="p-3 border border-slate-200 dark:border-slate-700">Düşük Risk</th>
-                                <th className="p-3 border border-slate-200 dark:border-slate-700">Orta Risk</th>
-                                <th className="p-3 border border-slate-200 dark:border-slate-700">Yüksek Risk</th>
+                                <th className="p-3 border border-slate-200 dark:border-slate-700">Artmış Risk</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td className="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Erkek</td>
-                                <td className="p-3 border border-slate-200 dark:border-slate-700">&lt; 0.90</td>
-                                <td className="p-3 border border-slate-200 dark:border-slate-700">0.90 - 1.00</td>
-                                <td className="p-3 border border-slate-200 dark:border-slate-700">&gt; 1.00</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">0,90&apos;ın altı</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">0,90 ve üzeri</td>
                             </tr>
                             <tr>
                                 <td className="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Kadın</td>
-                                <td className="p-3 border border-slate-200 dark:border-slate-700">&lt; 0.80</td>
-                                <td className="p-3 border border-slate-200 dark:border-slate-700">0.80 - 0.85</td>
-                                <td className="p-3 border border-slate-200 dark:border-slate-700">&gt; 0.85</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">0,85&apos;in altı</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">0,85 ve üzeri</td>
                             </tr>
                         </tbody>
                     </table>

@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 
+import { tarihFarki } from "@/lib/tarih"
+
 export function DateDifferenceCalculator() {
     const [startDate, setStartDate] = useState("")
     const [endDate, setEndDate] = useState("")
@@ -23,41 +25,15 @@ export function DateDifferenceCalculator() {
     const calculate = () => {
         if (!startDate || !endDate) return
 
-        const start = new Date(startDate)
-        const end = new Date(endDate)
-
-        if (isNaN(start.getTime()) || isNaN(end.getTime())) return
-
-        const diffMs = Math.abs(end.getTime() - start.getTime())
-        const days = Math.floor(diffMs / (1000 * 60 * 60 * 24))
-        const hours = Math.floor(diffMs / (1000 * 60 * 60))
-        const minutes = Math.floor(diffMs / (1000 * 60))
-
-        // Calculate weekdays
-        let weekdays = 0
-        const current = new Date(Math.min(start.getTime(), end.getTime()))
-        const endTime = new Date(Math.max(start.getTime(), end.getTime()))
-        while (current < endTime) {
-            const dayOfWeek = current.getDay()
-            if (dayOfWeek !== 0 && dayOfWeek !== 6) {
-                weekdays++
-            }
-            current.setDate(current.getDate() + 1)
-        }
-
-        // Calculate approximate months and years
-        const years = Math.floor(days / 365.25)
-        const months = Math.floor(days / 30.44)
-        const weeks = Math.floor(days / 7)
-
-        setResult({
-            days,
-            weeks,
-            months,
-            years,
-            hours,
-            minutes,
-            weekdays
+        const fark = tarihFarki(startDate, endDate)
+        setResult(fark && {
+            days: fark.toplamGun,
+            weeks: Math.floor(fark.toplamGun / 7),
+            months: fark.toplamAy,
+            years: fark.yil,
+            hours: fark.toplamGun * 24,
+            minutes: fark.toplamGun * 1440,
+            weekdays: fark.haftaIci
         })
     }
 
@@ -124,7 +100,7 @@ export function DateDifferenceCalculator() {
                             </div>
                             <div className="p-4 bg-teal-50 dark:bg-teal-900/20 rounded-lg text-center">
                                 <p className="text-sm text-teal-600 dark:text-teal-400">Saat</p>
-                                <p className="text-xl font-bold text-teal-800 dark:text-teal-200">{result.hours.toLocaleString()}</p>
+                                <p className="text-xl font-bold text-teal-800 dark:text-teal-200">{result.hours.toLocaleString("tr-TR")}</p>
                             </div>
                         </div>
                     )}

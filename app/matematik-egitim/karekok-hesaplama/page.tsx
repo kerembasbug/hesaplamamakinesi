@@ -103,7 +103,7 @@ export default function KarekokhesaplamaPage() {
 
                 <h2>Önemli İrrasyonel Karekökler</h2>
                 <ul>
-                    <li><strong>√2 ≈ 1.414:</strong> Diyagonali 1 olan karenin köşegeni</li>
+                    <li><strong>√2 ≈ 1.414:</strong> Kenarı 1 olan karenin köşegeni</li>
                     <li><strong>√3 ≈ 1.732:</strong> Eşkenar üçgen hesaplamalarında</li>
                     <li><strong>√5 ≈ 2.236:</strong> Altın oran formülünde</li>
                 </ul>

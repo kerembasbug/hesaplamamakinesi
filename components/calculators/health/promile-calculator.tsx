@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 
+import { promilDurumu, promilTahmini } from "@/lib/saglik"
+
 export function PromileCalculator() {
     const [weight, setWeight] = useState<string>("75")
     const [gender, setGender] = useState<"male" | "female">("male")
@@ -38,22 +40,14 @@ export function PromileCalculator() {
             return
         }
 
-        // Widmark Formülü
-        // Alkol Gram = (Hacim ml * Alkol Oranı * 0.8)
-        // Promil = (Alkol Gram / (Ağırlık * Cinsiyet Çarpanı)) - (Zaman * 0.15)
-
-        const r = gender === "male" ? 0.68 : 0.55
-        const alcoholGrams = q * (alcoholRates[drinkType] || 0.05) * 0.8
-        let promile = (alcoholGrams / (w * r)) - (t * 0.15)
-
-        if (promile < 0) promile = 0
-
-        let status = ""
-        let color = ""
-        if (promile === 0) { status = "Alkolsüz"; color = "text-green-600" }
-        else if (promile < 0.5) { status = "Düşük (Yasal Sınır Altı)"; color = "text-yellow-600" }
-        else if (promile < 1.0) { status = "Yasal Sınır Üstü"; color = "text-orange-600" }
-        else { status = "Yüksek Alkollü"; color = "text-red-600" }
+        // Widmark: gram ÷ (kilo × r) − saat × 0,15
+        const promile = promilTahmini(q, alcoholRates[drinkType] ?? 0.05, w, gender === "male", t)
+        const { status, color } = {
+            sifir: { status: "Tahmini değer sıfır", color: "text-green-600" },
+            "sinirlarin-altinda": { status: "Yasal sınırların altında, yine de araç kullanmayın", color: "text-yellow-600" },
+            "yalniz-hususi-alti": { status: "Ticari araç, motosiklet ve aday sürücü sınırının (0,20) üstünde", color: "text-orange-600" },
+            ustunde: { status: "Yasal sınırın üstünde (0,50)", color: "text-red-600" },
+        }[promilDurumu(promile)]
 
         setResult({
             promile: Math.round(promile * 100) / 100,
@@ -151,7 +145,7 @@ export function PromileCalculator() {
                         <AlertTriangle className="h-5 w-5 text-red-600 shrink-0" />
                         <span className="text-red-700 dark:text-red-300 text-xs">
                             Sorumluluk Reddi: Bu hesaplama sadece tahmini bir değerdir. Fizyolojik faktörler sonucu değiştirebilir.
-                            <strong> ASLA alkollü araç kullanmayınız.</strong> Türkiye&apos;de yasal sınır hususi araçlar için 0.50 promildir.
+                            <strong> ASLA alkollü araç kullanmayınız.</strong> Türkiye&apos;de sınır hususi otomobilde 0,50, diğer araçlarda ve aday sürücülerde 0,20 promildir.
                         </span>
                     </div>
                 </CardContent>
@@ -164,7 +158,7 @@ export function PromileCalculator() {
                     </CardHeader>
                     <CardContent className="p-8 text-center space-y-4">
                         <p className="text-sm text-slate-500 font-medium">Kandaki Tahmini Alkol</p>
-                        <p className="text-7xl font-black">{result.promile}</p>
+                        <p className="text-7xl font-black">{result.promile.toLocaleString("tr-TR")}</p>
                         <p className={`text-2xl font-bold ${result.color}`}>{result.status}</p>
 
                         <Button variant="outline" size="sm" onClick={copyToClipboard} className="mt-4">

@@ -2,10 +2,9 @@
 
 import { useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { DogumGirdisi, BOS_DOGUM, ilKonumu, type Dogum } from "./dogum-girdisi"
+import { dogumHaritasi } from "@/lib/gokyuzu"
 import { Heart, Users, Sparkles } from "lucide-react"
 
 type ZodiacSign = {
@@ -109,54 +108,25 @@ const seventhHouseInterpretations: { [key: string]: { title: string; description
 }
 
 export function SeventhHouseCalculator() {
-    const [birthDate, setBirthDate] = useState<string>("")
-    const [birthHour, setBirthHour] = useState<string>("")
+    const [dogum, setDogum] = useState<Dogum>(BOS_DOGUM)
     const [result, setResult] = useState<{
         risingSign: ZodiacSign
         seventhHouseSign: ZodiacSign
         interpretation: typeof seventhHouseInterpretations["Koç"]
     } | null>(null)
 
-    const getSunSign = (month: number, day: number): number => {
-        if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return 0
-        if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return 1
-        if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) return 2
-        if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) return 3
-        if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) return 4
-        if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) return 5
-        if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) return 6
-        if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) return 7
-        if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) return 8
-        if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) return 9
-        if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return 10
-        return 11
-    }
-
     const calculate = () => {
-        if (!birthDate || !birthHour) return
-
-        const date = new Date(birthDate)
-        const month = date.getMonth() + 1
-        const day = date.getDate()
-        const hour = parseInt(birthHour) || 0
-
-        const sunSignIndex = getSunSign(month, day)
-
-        // Yükselen burç hesaplama (basitleştirilmiş)
-        const risingOffset = Math.floor(hour / 2)
-        const risingIndex = (sunSignIndex + risingOffset) % 12
-
-        // 7. ev = Yükselen + 6 (karşı burç)
-        const seventhHouseIndex = (risingIndex + 6) % 12
-
-        const risingSign = zodiacSigns[risingIndex]
-        const seventhHouseSign = zodiacSigns[seventhHouseIndex]
-        const interpretation = seventhHouseInterpretations[seventhHouseSign.name]
-
+        const harita = dogum.saat ? dogumHaritasi(dogum.tarih, dogum.saat, ...ilKonumu(dogum.il)) : null
+        if (!harita?.yukselen) {
+            setResult(null)
+            return
+        }
+        // 7. ev, yükselenin tam karşısındaki burçtan başlar.
+        const seventhHouseSign = zodiacSigns[(harita.yukselen.burc + 6) % 12]
         setResult({
-            risingSign,
+            risingSign: zodiacSigns[harita.yukselen.burc],
             seventhHouseSign,
-            interpretation
+            interpretation: seventhHouseInterpretations[seventhHouseSign.name],
         })
     }
 
@@ -170,8 +140,6 @@ export function SeventhHouseCalculator() {
         }
     }
 
-    const hours = Array.from({ length: 24 }, (_, i) => i.toString().padStart(2, '0'))
-
     return (
         <div className="space-y-6">
             <Card>
@@ -181,41 +149,18 @@ export function SeventhHouseCalculator() {
                         7. Ev Hesaplama
                     </CardTitle>
                     <CardDescription>
-                        Doğum tarihi ve saatinizi girerek 7. evinizi ve evlilik/ortaklık burcunuzu öğrenin
+                        Doğum tarihi, saati ve ilinizi girerek 7. evinizi ve evlilik/ortaklık burcunuzu öğrenin
                     </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                    <div className="grid gap-4 md:grid-cols-2">
-                        <div className="space-y-2">
-                            <Label htmlFor="birthDate">Doğum Tarihi</Label>
-                            <Input
-                                id="birthDate"
-                                type="date"
-                                value={birthDate}
-                                onChange={(e) => setBirthDate(e.target.value)}
-                            />
-                        </div>
-                        <div className="space-y-2">
-                            <Label htmlFor="birthHour">Doğum Saati</Label>
-                            <Select value={birthHour} onValueChange={setBirthHour}>
-                                <SelectTrigger id="birthHour">
-                                    <SelectValue placeholder="Saat seçin" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {hours.map((h) => (
-                                        <SelectItem key={h} value={h}>{h}:00</SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
-                        </div>
-                    </div>
+                    <DogumGirdisi deger={dogum} degistir={setDogum} saatZorunlu />
 
                     <div className="p-3 bg-pink-50 dark:bg-pink-950 rounded-lg text-sm text-pink-800 dark:text-pink-200">
                         <strong>💡 7. Ev Nedir?</strong> Astrolojide evlilik, ciddi ilişkiler ve iş ortaklıklarını
                         temsil eden evdir. Karşı yükselen burcunuzda yer alır.
                     </div>
 
-                    <Button onClick={calculate} className="w-full" size="lg">
+                    <Button onClick={calculate} disabled={!dogum.tarih || !dogum.saat} className="w-full" size="lg">
                         7. Evimi Hesapla
                     </Button>
                 </CardContent>

@@ -32,7 +32,7 @@ export default function YukselenBurcHesaplamaPage() {
                     Yükselen Burç Hesaplama
                 </h1>
                 <p className="text-slate-600 dark:text-slate-400">
-                    Doğum tarihi ve saatinizi girerek yükselen burcunuzu (ascendant) öğrenin.
+                    Doğum tarihi, saati ve ilinizi girerek yükselen burcunuzu (ascendant) öğrenin.
                 </p>
             </div>
 
@@ -58,11 +58,16 @@ export default function YukselenBurcHesaplamaPage() {
                 <ul>
                     <li><strong>Doğum tarihi:</strong> Güneş burcunuzu belirler</li>
                     <li><strong>Doğum saati:</strong> Yükselen burcun hesaplanması için zorunludur</li>
-                    <li><strong>Doğum yeri:</strong> Daha hassas hesaplama için gereklidir</li>
+                    <li><strong>Doğum yeri:</strong> Ufuk çizgisi enlem ve boylama göre değiştiği için gereklidir</li>
                 </ul>
                 <p>
-                    Her burç yaklaşık 2 saat boyunca ufukta yükselir. Bu nedenle, günün farklı saatlerinde doğan
+                    Ufuktaki burç ortalama 2 saatte bir değişir; Türkiye enleminde bu süre burca göre yaklaşık 1 ile 2,5 saat arasındadır. Bu nedenle, günün farklı saatlerinde doğan
                     aynı güneş burcundaki kişiler farklı yükselen burçlara sahip olabilir.
+                </p>
+                <p>
+                    Hesaplayıcı, doğum anındaki yıldız zamanından ve ilinizin koordinatlarından doğu ufkundaki
+                    dereceyi bulur. Türkiye&apos;nin geçmiş yıllardaki yaz saati uygulamaları kendiliğinden hesaba
+                    katılır; saati doğum belgesinde yazdığı gibi girin.
                 </p>
 
                 <h2>12 Yükselen Burç ve Özellikleri</h2>

@@ -46,7 +46,7 @@ export default function AstrolojiPage() {
 
                 <h2>Ücretsiz Astroloji Hesaplayıcılarımız</h2>
                 <p>
-                    HesaplamaMakinesi.com olarak en güncel astronomik algoritmalı kullanarak, kişiye özel astrolojik analizler sunuyoruz.
+                    Burç yerleşimleri, doğduğunuz andaki gök konumlarından tropikal zodyaka göre hesaplanır.
                     Şu an platformumuzda kullanabileceğiniz temel araçlar:
                 </p>
                 <ul>
@@ -64,7 +64,7 @@ export default function AstrolojiPage() {
 
                 <h2>Neden Bizim Araçlarımızı Seçmelisiniz?</h2>
                 <ul>
-                    <li><strong>Yüksek Hassasiyet:</strong> Astronomik efemeris verilerine dayanarak en doğru dereceleri hesaplıyoruz.</li>
+                    <li><strong>Gerçek Gök Konumları:</strong> Güneş, Ay, Merkür ve Venüs konumları NASA/JPL Horizons verileriyle karşılaştırıldı; fark 0,05 derecenin altında.</li>
                     <li><strong>Kullanım Kolaylığı:</strong> Karmaşık haritalar yerine, doğrudan ihtiyacınız olan yorumları ve analizleri sunuyoruz.</li>
                     <li><strong>Tamamen Ücretsiz:</strong> Hiçbir üyelik veya gizli ücret ödemeden tüm analizlerinize ulaşabilirsiniz.</li>
                 </ul>
@@ -74,7 +74,7 @@ export default function AstrolojiPage() {
                 <h3>Doğum saatimi bilmiyorum, hesaplama yapabilir miyim?</h3>
                 <p>
                     Güneş ve Juno gibi bazı göstergeler gün içinde yavaş hareket eder, bu nedenle doğum saatiniz olmasa bile burç yerleşimini doğru tahmin edebiliriz.
-                    Ancak Lilith ve özellikle Yükselen burç gibi göstergeler için dakikası dakikasına doğum saati çok önemlidir.
+                    Yükselen burç için ise doğum saati şarttır; Ay burcu da gün içinde değişebilir.
                 </p>
 
                 <h3>Astroloji bilim mi?</h3>

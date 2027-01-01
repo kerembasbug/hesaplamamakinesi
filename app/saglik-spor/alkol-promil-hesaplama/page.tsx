@@ -99,6 +99,7 @@ export default function AlkolPromilPage() {
                     <li><strong>Ticari araç, otobüs, kamyon, taksi:</strong> 0,20 promil</li>
                     <li><strong>Römork/karavan çeken araçlar:</strong> 0,20 promil</li>
                     <li><strong>Motosiklet ve motorlu bisiklet:</strong> 0,20 promil</li>
+                    <li><strong>Aday sürücüler</strong> (ehliyetin ilk iki yılı): araç türüne bakılmaksızın 0,20 promil</li>
                 </ul>
                 <p>
                     Sınırın aşılması hâlinde sürücü belgesine el konulur, idari para cezası uygulanır ve
@@ -109,7 +110,7 @@ export default function AlkolPromilPage() {
                 <h2>Alkol Vücuttan Ne Kadar Sürede Atılır?</h2>
                 <p>
                     Karaciğer saatte ortalama <strong>0,10 – 0,15 promil</strong> alkol temizler ve bu hız
-                    kişiden kişiye çok az değişir. Kahve, soğuk duş, egzersiz veya bol su içmek bu hızı
+                    kişiden kişiye değişir. Kahve, soğuk duş, egzersiz veya bol su içmek bu hızı
                     <em> artırmaz</em>; sadece kendinizi daha uyanık hissettirir ki bu daha tehlikelidir.
                 </p>
                 <p>

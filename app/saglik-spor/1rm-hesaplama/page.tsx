@@ -83,7 +83,7 @@ export default function OneRmHesaplamaPage() {
                 <ol>
                     <li>Bench press&apos;te <strong>80 kg</strong> ile <strong>8 tekrar</strong> yaptınız.</li>
                     <li>Epley: 80 × (1 + 8 ÷ 30) = 80 × 1,267 = <strong>101,3 kg</strong></li>
-                    <li>Brzycki: 80 ÷ (1,0278 − 0,0278 × 8) = <strong>99,2 kg</strong></li>
+                    <li>Brzycki: 80 ÷ (1,0278 − 0,0278 × 8) = <strong>99,3 kg</strong></li>
                     <li>Tahmini 1RM aralığı: <strong>99 – 101 kg</strong></li>
                     <li>Hipertrofi çalışması için %75: 100 × 0,75 = <strong>75 kg</strong></li>
                 </ol>

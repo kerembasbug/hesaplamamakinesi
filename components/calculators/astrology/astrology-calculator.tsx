@@ -3,13 +3,12 @@
 import { useState } from "react"
 import { Sun, Copy, Check, Calculator, Sparkles, Moon, Star } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+import { DogumGirdisi, BOS_DOGUM, BURC_ADLARI, type Dogum } from "./dogum-girdisi"
+import { dogumHaritasi } from "@/lib/gokyuzu"
 import { Button } from "@/components/ui/button"
 
 export function AstrologyCalculator() {
-    const [birthDate, setBirthDate] = useState<string>("1995-01-01")
-    const [birthTime, setBirthTime] = useState<string>("12:00")
+    const [dogum, setDogum] = useState<Dogum>({ ...BOS_DOGUM, tarih: "1995-01-01", saat: "12:00" })
     const [result, setResult] = useState<{
         sunSign: string
         junoSign: string
@@ -18,41 +17,19 @@ export function AstrologyCalculator() {
     } | null>(null)
     const [copied, setCopied] = useState(false)
 
-    const signs = ["Koç", "Boğa", "İkizler", "Yengeç", "Aslan", "Başak", "Terazi", "Akrep", "Yay", "Oğlak", "Kova", "Balık"]
-
     const calculate = () => {
-        if (!birthDate) return
-
-        const date = new Date(birthDate)
-        const day = date.getDate()
-        const month = date.getMonth() + 1 // 1-12
-
-        // Basit Güneş Burcu Belirleme
-        let sunIndex = 0
-        if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) sunIndex = 0
-        else if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) sunIndex = 1
-        else if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) sunIndex = 2
-        else if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) sunIndex = 3
-        else if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) sunIndex = 4
-        else if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) sunIndex = 5
-        else if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) sunIndex = 6
-        else if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) sunIndex = 7
-        else if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) sunIndex = 8
-        else if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) sunIndex = 9
-        else if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) sunIndex = 10
-        else sunIndex = 11
-
-        // Juno ve Lilith için gerçek ephemeris verisi olmadan sadece demonstratif/algoritmik bir tahmin
-        // Günü ve yılı baz alarak sembolik bir hesaplama
-        const yearMod = (date.getFullYear() % 12)
-        const junoIndex = (sunIndex + yearMod) % 12
-        const lilithIndex = (sunIndex + day) % 12
-
+        // Güneş, Juno ve Lilith doğum yerine bağlı değildir; il sorulmaz.
+        const harita = dogumHaritasi(dogum.tarih, dogum.saat, 39, 35)
+        if (!harita || harita.juno === null) {
+            setResult(null)
+            return
+        }
+        const [sunSign, junoSign, lilithSign] = [harita.gunes, harita.juno, harita.lilith].map((b) => BURC_ADLARI[b])
         setResult({
-            sunSign: signs[sunIndex],
-            junoSign: signs[junoIndex],
-            lilithSign: signs[lilithIndex],
-            summary: `${signs[sunIndex]} burcuysanız, Juno'nuz ${signs[junoIndex]} ve Lilith'iniz ${signs[lilithIndex]} olarak hesaplanmıştır.`
+            sunSign,
+            junoSign,
+            lilithSign,
+            summary: `Güneş burcunuz ${sunSign}, Juno burcunuz ${junoSign}, Lilith burcunuz ${lilithSign}.`,
         })
     }
 
@@ -73,7 +50,7 @@ export function AstrologyCalculator() {
                             <Sparkles className="h-7 w-7" />
                         </div>
                         <div>
-                            <CardTitle className="text-2xl">Astroloji (Solar, Juno, Lilith) Hesaplama</CardTitle>
+                            <CardTitle className="text-2xl">Güneş, Juno ve Lilith Burcu Hesaplama</CardTitle>
                             <CardDescription className="text-purple-100">
                                 Doğum haritanızdaki kritik noktaları öğrenin
                             </CardDescription>
@@ -81,16 +58,7 @@ export function AstrologyCalculator() {
                     </div>
                 </CardHeader>
                 <CardContent className="p-6 space-y-6">
-                    <div className="grid gap-4 sm:grid-cols-2">
-                        <div className="space-y-2">
-                            <Label className="text-sm font-medium text-slate-500 uppercase tracking-tighter">Doğum Tarihi</Label>
-                            <Input type="date" value={birthDate} onChange={(e) => setBirthDate(e.target.value)} className="h-11" />
-                        </div>
-                        <div className="space-y-2">
-                            <Label className="text-sm font-medium text-slate-500 uppercase tracking-tighter">Doğum Saati</Label>
-                            <Input type="time" value={birthTime} onChange={(e) => setBirthTime(e.target.value)} className="h-11" />
-                        </div>
-                    </div>
+                    <DogumGirdisi deger={dogum} degistir={setDogum} saatZorunlu={false} ilGoster={false} />
                     <Button onClick={calculate} className="w-full h-12 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-xl shadow-lg transition-transform active:scale-95">
                         Haritayı Çıkar
                     </Button>
@@ -134,7 +102,7 @@ export function AstrologyCalculator() {
                         </CardHeader>
                         <CardContent className="p-6">
                             <p className="text-slate-700 dark:text-slate-300 italic leading-relaxed">
-                                {result.summary} Juno aşkta sadakati ve evlilik tarzınızı temsil ederken, Lilith içsel gücünüzü ve bastırılmış arzularınızı temsil eder. Bu yerleşimler sizin karakter derinliğinizi belirler.
+                                {result.summary} Juno aşkta sadakati ve evlilik tarzınızı temsil ederken, Lilith içsel gücünüzü ve bastırılmış arzularınızı temsil eder.
                             </p>
                         </CardContent>
                     </Card>

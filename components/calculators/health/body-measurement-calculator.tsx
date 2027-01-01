@@ -8,6 +8,8 @@ import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 
+import { belKalcaRiskli } from "@/lib/saglik"
+
 type Gender = "male" | "female"
 
 interface CalculationResult {
@@ -26,17 +28,10 @@ export function BodyMeasurementCalculator() {
     const [result, setResult] = useState<CalculationResult | null>(null)
     const [copied, setCopied] = useState(false)
 
-    const getCategory = (ratio: number, gender: Gender) => {
-        if (gender === "male") {
-            if (ratio < 0.90) return { category: "Düşük Risk", color: "text-green-600 bg-green-50", riskLevel: "düşük" }
-            if (ratio < 1.0) return { category: "Orta Risk", color: "text-yellow-600 bg-yellow-50", riskLevel: "orta" }
-            return { category: "Yüksek Risk", color: "text-red-600 bg-red-50", riskLevel: "yüksek" }
-        } else {
-            if (ratio < 0.80) return { category: "Düşük Risk", color: "text-green-600 bg-green-50", riskLevel: "düşük" }
-            if (ratio < 0.85) return { category: "Orta Risk", color: "text-yellow-600 bg-yellow-50", riskLevel: "orta" }
-            return { category: "Yüksek Risk", color: "text-red-600 bg-red-50", riskLevel: "yüksek" }
-        }
-    }
+    const getCategory = (ratio: number, gender: Gender) =>
+        belKalcaRiskli(ratio, gender === "male")
+            ? { category: "Artmış Risk", color: "text-red-600 bg-red-50", riskLevel: "belirgin artmış" }
+            : { category: "Düşük Risk", color: "text-green-600 bg-green-50", riskLevel: "düşük" }
 
     const calculateRatio = useCallback(() => {
         const w = parseFloat(waist.replace(/,/g, "."))
@@ -197,15 +192,11 @@ export function BodyMeasurementCalculator() {
                             <div className="space-y-2 text-sm">
                                 <div className="flex justify-between">
                                     <span className="text-green-600">Düşük Risk</span>
-                                    <span>{gender === "male" ? "< 0.90" : "< 0.80"}</span>
+                                    <span>{gender === "male" ? "0,90'ın altı" : "0,85'in altı"}</span>
                                 </div>
                                 <div className="flex justify-between">
-                                    <span className="text-yellow-600">Orta Risk</span>
-                                    <span>{gender === "male" ? "0.90 - 1.0" : "0.80 - 0.85"}</span>
-                                </div>
-                                <div className="flex justify-between">
-                                    <span className="text-red-600">Yüksek Risk</span>
-                                    <span>{gender === "male" ? "> 1.0" : "> 0.85"}</span>
+                                    <span className="text-red-600">Artmış Risk</span>
+                                    <span>{gender === "male" ? "0,90 ve üzeri" : "0,85 ve üzeri"}</span>
                                 </div>
                             </div>
                         </div>

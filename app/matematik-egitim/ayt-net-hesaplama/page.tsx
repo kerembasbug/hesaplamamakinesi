@@ -35,7 +35,7 @@ export default function AytHesaplamaPage() {
                 <p className="text-slate-600 dark:text-slate-400">Alan testlerinde doğru ve yanlış sayılarınıza göre AYT netinizi hesaplayın.</p>
             </div>
 
-            <YksCalculator />
+            <YksCalculator baslangic="sayisal" />
 
             <article className="mt-12 prose prose-slate dark:prose-invert max-w-none">
                 <h2>AYT Net Hesaplama Nasıl Yapılır?</h2>

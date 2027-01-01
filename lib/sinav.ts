@@ -69,3 +69,21 @@ export function dgsTahmin(sayisalNet: number, sozelNet: number, not: number) {
         obpKatkisi: obp,
     }
 }
+
+/* ------------------------------------------------------------------- YKS */
+
+/** Alanlara göre testler ve soru sayıları (ÖSYM 2026-YKS Kılavuzu). */
+export const YKS_ALANLARI = {
+    tyt: { ad: "TYT", testler: [["Türkçe", 40], ["Sosyal Bilimler", 20], ["Temel Matematik", 40], ["Fen Bilimleri", 20]] },
+    sayisal: { ad: "AYT Sayısal", testler: [["Matematik", 40], ["Fizik", 14], ["Kimya", 13], ["Biyoloji", 13]] },
+    ea: { ad: "AYT Eşit Ağırlık", testler: [["Matematik", 40], ["Edebiyat", 24], ["Tarih-1", 10], ["Coğrafya-1", 6]] },
+    sozel: {
+        ad: "AYT Sözel",
+        testler: [["Edebiyat", 24], ["Tarih-1", 10], ["Coğrafya-1", 6], ["Tarih-2", 11], ["Coğrafya-2", 11], ["Felsefe Grubu", 12], ["Din Kültürü", 6]],
+    },
+    dil: { ad: "YDT (Dil)", testler: [["Yabancı Dil", 80]] },
+} as const satisfies Record<string, { ad: string; testler: ReadonlyArray<readonly [string, number]> }>
+export type YksAlani = keyof typeof YKS_ALANLARI
+
+/** YKS'de dört yanlış bir doğruyu götürür. */
+export const yksNet = (dogru: number, yanlis: number) => Math.max(0, dogru - yanlis / 4)

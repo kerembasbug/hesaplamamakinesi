@@ -117,8 +117,8 @@ export default function DogumHaritasiHesaplamaPage() {
 
                 <h3>Ay burcu nasıl hesaplanır?</h3>
                 <p>
-                    Ay, yaklaşık her 2.5 günde bir burç değiştirir. Kesin ay burcu hesaplaması için doğum tarihi,
-                    saati ve yeri gereklidir. Ay burcu duygusal doğanızı ve içgüdüsel tepkilerinizi temsil eder.
+                    Ay, yaklaşık her 2.5 günde bir burç değiştirir. Ay burcu doğum tarihinden ve saatinden bulunur; saati
+                    bilmiyorsanız ve Ay o gün burç değiştirdiyse iki olasılık gösterilir. Ay burcu duygusal doğanızı ve içgüdüsel tepkilerinizi temsil eder.
                 </p>
 
                 <h3>Doğum haritası değişir mi?</h3>

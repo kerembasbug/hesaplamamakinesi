@@ -93,7 +93,7 @@ export const formulas: Formula[] = [
         ],
         ornek: [
             { adim: "80 kg ile 8 tekrar (Epley)", sonuc: "80 × (1 + 8/30) = 101,3 kg" },
-            { adim: "Brzycki formülü", sonuc: "80 ÷ (1,0278 − 0,0278×8) = 99,2 kg" },
+            { adim: "Brzycki formülü", sonuc: "80 ÷ (1,0278 − 0,0278×8) = 99,3 kg" },
             { adim: "Tahmini aralık", sonuc: "99 – 101 kg" },
         ],
         not: "10 tekrarın üzerinde tahmin hata payı büyür.",

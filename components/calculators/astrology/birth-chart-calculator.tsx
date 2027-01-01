@@ -2,8 +2,8 @@
 
 import { useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+import { DogumGirdisi, BOS_DOGUM, ilKonumu, type Dogum } from "./dogum-girdisi"
+import { dogumHaritasi } from "@/lib/gokyuzu"
 import { Button } from "@/components/ui/button"
 
 type ZodiacSign = {
@@ -29,75 +29,27 @@ const zodiacSigns: ZodiacSign[] = [
 ]
 
 export function BirthChartCalculator() {
-    const [birthDate, setBirthDate] = useState<string>("")
-    const [birthTime, setBirthTime] = useState<string>("")
-    const [birthCity, setBirthCity] = useState<string>("")
+    const [dogum, setDogum] = useState<Dogum>(BOS_DOGUM)
     const [result, setResult] = useState<{
         sunSign: ZodiacSign
-        moonSign: ZodiacSign
-        ascendant: ZodiacSign
+        moonSigns: ZodiacSign[]
+        ascendant: ZodiacSign | null
         mercurySign: ZodiacSign
         venusSign: ZodiacSign
     } | null>(null)
 
-    const getSunSign = (month: number, day: number): ZodiacSign => {
-        if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return zodiacSigns[0] // Koç
-        if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return zodiacSigns[1] // Boğa
-        if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) return zodiacSigns[2] // İkizler
-        if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) return zodiacSigns[3] // Yengeç
-        if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) return zodiacSigns[4] // Aslan
-        if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) return zodiacSigns[5] // Başak
-        if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) return zodiacSigns[6] // Terazi
-        if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) return zodiacSigns[7] // Akrep
-        if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) return zodiacSigns[8] // Yay
-        if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) return zodiacSigns[9] // Oğlak
-        if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return zodiacSigns[10] // Kova
-        return zodiacSigns[11] // Balık
-    }
-
-    const getAscendant = (hour: number, sunSignIndex: number): ZodiacSign => {
-        // Basitleştirilmiş yükselen hesabı (yaklaşık)
-        // Her 2 saatte bir yükselen değişir
-        const ascendantOffset = Math.floor(hour / 2)
-        const ascendantIndex = (sunSignIndex + ascendantOffset) % 12
-        return zodiacSigns[ascendantIndex]
-    }
-
     const calculate = () => {
-        if (!birthDate) return
-
-        const date = new Date(birthDate)
-        const month = date.getMonth() + 1
-        const day = date.getDate()
-
-        const sunSign = getSunSign(month, day)
-        const sunSignIndex = zodiacSigns.findIndex(z => z.name === sunSign.name)
-
-        // Doğum saatine göre yükselen hesaplama
-        let hour = 12 // Varsayılan
-        if (birthTime) {
-            const [h] = birthTime.split(":")
-            hour = parseInt(h) || 12
+        const harita = dogumHaritasi(dogum.tarih, dogum.saat, ...ilKonumu(dogum.il))
+        if (!harita) {
+            setResult(null)
+            return
         }
-        const ascendant = getAscendant(hour, sunSignIndex)
-
-        // Diğer gezegenler için basitleştirilmiş hesaplama
-        // Gerçek hesaplama için astronomik tablolar gerekir
-        const moonOffset = Math.floor((day + month) % 12)
-        const moonSign = zodiacSigns[(sunSignIndex + moonOffset) % 12]
-
-        const mercuryOffset = Math.floor(day % 3)
-        const mercurySign = zodiacSigns[(sunSignIndex + mercuryOffset) % 12]
-
-        const venusOffset = Math.floor((month + 2) % 4)
-        const venusSign = zodiacSigns[(sunSignIndex + venusOffset) % 12]
-
         setResult({
-            sunSign,
-            moonSign,
-            ascendant,
-            mercurySign,
-            venusSign
+            sunSign: zodiacSigns[harita.gunes],
+            moonSigns: harita.ay.map((b) => zodiacSigns[b]),
+            ascendant: harita.yukselen && zodiacSigns[harita.yukselen.burc],
+            mercurySign: zodiacSigns[harita.merkur],
+            venusSign: zodiacSigns[harita.venus],
         })
     }
 
@@ -121,39 +73,9 @@ export function BirthChartCalculator() {
                     </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                    <div className="grid gap-4 md:grid-cols-2">
-                        <div className="space-y-2">
-                            <Label htmlFor="birthDate">Doğum Tarihi</Label>
-                            <Input
-                                id="birthDate"
-                                type="date"
-                                value={birthDate}
-                                onChange={(e) => setBirthDate(e.target.value)}
-                            />
-                        </div>
-                        <div className="space-y-2">
-                            <Label htmlFor="birthTime">Doğum Saati (opsiyonel)</Label>
-                            <Input
-                                id="birthTime"
-                                type="time"
-                                value={birthTime}
-                                onChange={(e) => setBirthTime(e.target.value)}
-                            />
-                        </div>
-                    </div>
+                    <DogumGirdisi deger={dogum} degistir={setDogum} saatZorunlu={false} />
 
-                    <div className="space-y-2">
-                        <Label htmlFor="birthCity">Doğum Yeri (opsiyonel)</Label>
-                        <Input
-                            id="birthCity"
-                            type="text"
-                            placeholder="İstanbul"
-                            value={birthCity}
-                            onChange={(e) => setBirthCity(e.target.value)}
-                        />
-                    </div>
-
-                    <Button onClick={calculate} className="w-full">
+                    <Button onClick={calculate} disabled={!dogum.tarih} className="w-full">
                         Haritayı Hesapla
                     </Button>
                 </CardContent>
@@ -178,19 +100,21 @@ export function BirthChartCalculator() {
                                 <p className="text-xs mt-1">{result.sunSign.element} elementi</p>
                             </div>
 
-                            <div className={`rounded-lg p-4 ${getElementColor(result.moonSign.element)}`}>
-                                <div className="text-3xl mb-2">{result.moonSign.symbol}</div>
+                            <div className={`rounded-lg p-4 ${getElementColor(result.moonSigns[0].element)}`}>
+                                <div className="text-3xl mb-2">{result.moonSigns[0].symbol}</div>
                                 <p className="text-sm opacity-80">🌙 Ay Burcu</p>
-                                <p className="text-xl font-bold">{result.moonSign.name}</p>
-                                <p className="text-xs mt-1">{result.moonSign.element} elementi</p>
+                                <p className="text-xl font-bold">{result.moonSigns.map((b) => b.name).join(" ya da ")}</p>
+                                <p className="text-xs mt-1">{result.moonSigns.length > 1 ? "O gün burç değiştirmiş; saat girin" : `${result.moonSigns[0].element} elementi`}</p>
                             </div>
 
-                            <div className={`rounded-lg p-4 ${getElementColor(result.ascendant.element)}`}>
-                                <div className="text-3xl mb-2">{result.ascendant.symbol}</div>
-                                <p className="text-sm opacity-80">⬆️ Yükselen Burç</p>
-                                <p className="text-xl font-bold">{result.ascendant.name}</p>
-                                <p className="text-xs mt-1">{result.ascendant.element} elementi</p>
-                            </div>
+                            {result.ascendant && (
+                                <div className={`rounded-lg p-4 ${getElementColor(result.ascendant.element)}`}>
+                                    <div className="text-3xl mb-2">{result.ascendant.symbol}</div>
+                                    <p className="text-sm opacity-80">⬆️ Yükselen Burç</p>
+                                    <p className="text-xl font-bold">{result.ascendant.name}</p>
+                                    <p className="text-xs mt-1">{result.ascendant.element} elementi</p>
+                                </div>
+                            )}
 
                             <div className={`rounded-lg p-4 ${getElementColor(result.mercurySign.element)}`}>
                                 <div className="text-3xl mb-2">{result.mercurySign.symbol}</div>
@@ -209,8 +133,8 @@ export function BirthChartCalculator() {
 
                         <div className="mt-6 p-4 bg-white/50 dark:bg-slate-800/50 rounded-lg">
                             <p className="text-sm text-slate-600 dark:text-slate-400">
-                                <strong>Not:</strong> Bu hesaplama yaklaşık değerlerdir. Kesin doğum haritası için
-                                astronomik efemeris tabloları ve doğum koordinatları gereklidir.
+                                <strong>Not:</strong> Yerleşimler tropikal zodyaka göre, doğum anındaki gök konumlarından
+                                hesaplanır. Yükselen burç için doğum saati gerekir; saat girmezseniz gösterilmez.
                             </p>
                         </div>
                     </CardContent>

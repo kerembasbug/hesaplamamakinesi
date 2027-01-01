@@ -64,31 +64,31 @@ export default function AltinHesaplamaPage() {
                             </tr>
                             <tr>
                                 <td className="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Çeyrek Altın</td>
-                                <td className="p-3 border border-slate-200 dark:border-slate-700">1.75 gram</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">1,754 gram</td>
                                 <td className="p-3 border border-slate-200 dark:border-slate-700">22 ayar (916)</td>
                                 <td className="p-3 border border-slate-200 dark:border-slate-700">Yüksek işçilik maliyeti</td>
                             </tr>
                             <tr>
                                 <td className="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Yarım Altın</td>
-                                <td className="p-3 border border-slate-200 dark:border-slate-700">3.5 gram</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">3,508 gram</td>
                                 <td className="p-3 border border-slate-200 dark:border-slate-700">22 ayar (916)</td>
                                 <td className="p-3 border border-slate-200 dark:border-slate-700">Orta işçilik maliyeti</td>
                             </tr>
                             <tr>
                                 <td className="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Tam Altın</td>
-                                <td className="p-3 border border-slate-200 dark:border-slate-700">7 gram</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">7,016 gram</td>
                                 <td className="p-3 border border-slate-200 dark:border-slate-700">22 ayar (916)</td>
                                 <td className="p-3 border border-slate-200 dark:border-slate-700">Düşük işçilik oranı</td>
                             </tr>
                             <tr>
                                 <td className="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Cumhuriyet Altını</td>
-                                <td className="p-3 border border-slate-200 dark:border-slate-700">7.2 gram</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">7,216 gram</td>
                                 <td className="p-3 border border-slate-200 dark:border-slate-700">22 ayar (916)</td>
                                 <td className="p-3 border border-slate-200 dark:border-slate-700">Koleksiyon değeri var</td>
                             </tr>
                             <tr>
                                 <td className="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Ata Altın</td>
-                                <td className="p-3 border border-slate-200 dark:border-slate-700">7.2 gram</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">7,216 gram</td>
                                 <td className="p-3 border border-slate-200 dark:border-slate-700">22 ayar (916)</td>
                                 <td className="p-3 border border-slate-200 dark:border-slate-700">Atatürk portresi taşır</td>
                             </tr>
@@ -116,7 +116,7 @@ export default function AltinHesaplamaPage() {
 
                 <h3>Altın alırken vergi ödenir mi?</h3>
                 <p>
-                    Altın alım satımında KDV yoktur. Ancak kuyumcularda alış ve satış fiyatı arasındaki fark
+                    Külçe altının tesliminde KDV yoktur. Ziynet ve takıda KDV, altının kendisine değil işçilik kısmına uygulanır. Ayrıca kuyumcularda alış ve satış fiyatı arasındaki fark
                     (spread) önemli bir maliyet unsuru olabilir.
                 </p>
 

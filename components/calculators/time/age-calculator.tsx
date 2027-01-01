@@ -35,7 +35,7 @@ const zodiacSigns = [
     { name: "Yay", start: [11, 22], end: [12, 21] }
 ]
 
-const chineseZodiacs = ["Maymun", "Horoz", "Köpek", "Domuz", "Fare", "Öküz", "Kaplan", "Tavşan", "Ejderha", "Yılan", "At", "Koyun"]
+import { bugun, cinBurcu, tarihEkle, tarihFarki } from "@/lib/tarih"
 
 export function AgeCalculator() {
     const [birthDate, setBirthDate] = useState<string>("")
@@ -59,29 +59,22 @@ export function AgeCalculator() {
 
     const calculate = useCallback(() => {
         if (!birthDate) { setResult(null); return }
-        const birth = new Date(birthDate)
-        if (isNaN(birth.getTime())) { setResult(null); return }
+        const bugunku = bugun()
+        const fark = tarihFarki(birthDate, bugunku)
+        if (!fark || birthDate > bugunku) { setResult(null); return }
 
-        const today = new Date()
-        const diffTime = today.getTime() - birth.getTime()
-        const totalDays = Math.floor(diffTime / (1000 * 60 * 60 * 24))
-
-        let years = today.getFullYear() - birth.getFullYear()
-        let months = today.getMonth() - birth.getMonth()
-        let days = today.getDate() - birth.getDate()
-
-        if (days < 0) { months--; days += new Date(today.getFullYear(), today.getMonth(), 0).getDate() }
-        if (months < 0) { years--; months += 12 }
-
-        const nextBirthday = new Date(today.getFullYear(), birth.getMonth(), birth.getDate())
-        if (nextBirthday <= today) nextBirthday.setFullYear(nextBirthday.getFullYear() + 1)
-        const daysUntilBirthday = Math.ceil((nextBirthday.getTime() - today.getTime()) / (1000 * 60 * 60 * 24))
-
-        const zodiacSign = getZodiacSign(birth.getMonth() + 1, birth.getDate())
-        const chineseZodiac = chineseZodiacs[birth.getFullYear() % 12]
+        const totalDays = fark.toplamGun
+        // Doğum günü bugünse 0 gün kaldı; 29 Şubat doğumlular artık olmayan yılda 28 Şubat'a düşer.
+        const buYas = tarihEkle(birthDate, { yil: fark.yil })!
+        const sonraki = buYas === bugunku ? bugunku : tarihEkle(birthDate, { yil: fark.yil + 1 })!
+        const nextBirthday = new Date(`${sonraki}T00:00:00`)
+        const daysUntilBirthday = tarihFarki(bugunku, sonraki)!.toplamGun
+        const [, dogumAyi, dogumGunu] = birthDate.split("-").map(Number)
+        const zodiacSign = getZodiacSign(dogumAyi, dogumGunu)
+        const chineseZodiac = cinBurcu(birthDate) ?? ""
 
         setResult({
-            ageYears: years, ageMonths: months, ageDays: days, totalDays, totalWeeks: Math.floor(totalDays / 7),
+            ageYears: fark.yil, ageMonths: fark.ay, ageDays: fark.gun, totalDays, totalWeeks: Math.floor(totalDays / 7),
             totalHours: totalDays * 24, nextBirthday, daysUntilBirthday, zodiacSign, chineseZodiac
         })
     }, [birthDate])

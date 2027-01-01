@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 
+import { BRZYCKI_MAKS_TEKRAR, birTekrarMaks } from "@/lib/saglik"
+
 export function OneRmCalculator() {
     const [weight, setWeight] = useState<string>("100")
     const [reps, setReps] = useState<string>("5")
@@ -20,13 +22,11 @@ export function OneRmCalculator() {
     const calculate = useCallback(() => {
         const w = parseFloat(weight.replace(",", "."))
         const r = parseInt(reps)
-
-        if (isNaN(w) || isNaN(r) || w <= 0 || r <= 0) {
+        const oneRm = birTekrarMaks(w, r)
+        if (oneRm === null) {
             setResult(null)
             return
         }
-
-        const oneRm = w / (1.0278 - (0.0278 * r))
 
         const percentages = [95, 90, 85, 80, 75, 70, 60, 50].map(pct => ({
             pct,
@@ -95,7 +95,7 @@ export function OneRmCalculator() {
 
                     <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 text-sm italic">
                         <Info className="h-4 w-4 inline mr-2 text-slate-500" />
-                        1RM, bir egzersizde tek bir seferde kaldırabileceğiniz maksimum ağırlıktır. (Brzycki Modeli kullanılır)
+                        1RM, bir egzersizde tek bir seferde kaldırabileceğiniz maksimum ağırlıktır. (Brzycki modeli; en çok {BRZYCKI_MAKS_TEKRAR} tekrar için hesaplanır, üzerinde tahmin güvenilir değildir.)
                     </div>
                 </CardContent>
             </Card>

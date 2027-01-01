@@ -1,56 +1,26 @@
 "use client"
 
-import { useState, useCallback, useEffect } from "react"
+import { useState } from "react"
 import { Activity, Copy, Check, Calculator, Info, AlertCircle, Syringe } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 
+import { PARASETAMOL, parasetamolDozu } from "@/lib/saglik"
+
 export function CalpolDoseCalculator() {
     const [weight, setWeight] = useState<string>("15")
     const [medicationType, setMedicationType] = useState<string>("calpol-120") // 120mg/5ml or 250mg/5ml
-    const [customDose, setCustomDose] = useState<string>("15") // mg/kg
-
-    const [result, setResult] = useState<{
-        mgPerDose: number
-        mlPerDose: number
-        maxDosesPerDay: number
-    } | null>(null)
     const [copied, setCopied] = useState(false)
 
-    const calculate = useCallback(() => {
-        const w = parseFloat(weight.replace(",", "."))
-        const d = parseFloat(customDose.replace(",", "."))
-
-        if (isNaN(w) || w <= 0) {
-            setResult(null)
-            return
-        }
-
-        // Standart Parasetamol dozu: 10-15 mg/kg
-        const mgPerDose = w * d
-
-        // Konsantrasyon
-        let mgPerMl = 24 // Standart 120mg/5ml = 24mg/ml
-        if (medicationType === "calpol-250") mgPerMl = 50 // 250mg/5ml = 50mg/ml
-
-        const mlPerDose = mgPerDose / mgPerMl
-
-        setResult({
-            mgPerDose: Math.round(mgPerDose),
-            mlPerDose: Math.round(mlPerDose * 10) / 10,
-            maxDosesPerDay: 4 // Genellikle 4-6 saatte bir, max 4 kez
-        })
-    }, [weight, medicationType, customDose])
-
-    useEffect(() => {
-        calculate()
-    }, [calculate])
+    const kg = parseFloat(weight.replace(",", "."))
+    const result = parasetamolDozu(kg, medicationType === "calpol-250" ? 50 : 24) // mg/ml
+    const ml = (v: number) => v.toLocaleString("tr-TR")
 
     const copyToClipboard = async () => {
         if (result) {
-            await navigator.clipboard.writeText(`Calpol Dozu: ${result.mlPerDose} ml (${result.mgPerDose} mg) per doz.`)
+            await navigator.clipboard.writeText(`Calpol: bir dozda ${ml(result.altMl)}–${ml(result.ustMl)} ml (${result.altMg}–${result.ustMg} mg)`)
             setCopied(true)
             setTimeout(() => setCopied(false), 2000)
         }
@@ -100,7 +70,7 @@ export function CalpolDoseCalculator() {
                     <div className="p-4 rounded-xl bg-blue-50 dark:bg-blue-900/20 border border-blue-200 text-sm flex gap-3">
                         <Info className="h-5 w-5 text-blue-600 shrink-0" />
                         <span className="text-blue-800 dark:text-blue-300">
-                            Bu hesaplamada 15 mg/kg standart dozu baz alınmıştır. Hekiminizin farklı bir önerisi varsa ona uyunuz.
+                            Bir doz kilo başına 10–15 mg parasetamoldür; tek dozda 500 mg aşılmaz. Hekiminizin farklı bir önerisi varsa ona uyunuz.
                         </span>
                     </div>
 
@@ -112,6 +82,12 @@ export function CalpolDoseCalculator() {
                     </div>
                 </CardContent>
             </Card>
+
+            {kg > 0 && kg < PARASETAMOL.enAzKg && (
+                <p className="p-4 rounded-xl bg-red-50 dark:bg-red-900/20 border border-red-200 text-sm text-red-700 dark:text-red-300">
+                    4 kilonun altındaki ya da 37. haftadan önce doğan bebeklere hekime danışmadan parasetamol verilmez; bu yüzden doz hesaplanmadı.
+                </p>
+            )}
 
             {result && (
                 <Card className="shadow-xl border-slate-200 dark:border-slate-800 overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-300">
@@ -128,19 +104,20 @@ export function CalpolDoseCalculator() {
                     </CardHeader>
                     <CardContent className="p-8 text-center space-y-6">
                         <div>
-                            <p className="text-slate-500 mb-2 font-medium">Önerilen Doz (ML)</p>
-                            <p className="text-7xl font-black text-slate-900 dark:text-white">{result.mlPerDose} <span className="text-2xl">ml</span></p>
-                            <p className="text-slate-400 font-bold mt-1">({result.mgPerDose} mg parasetamol)</p>
+                            <p className="text-slate-500 mb-2 font-medium">Bir Dozda Verilecek Miktar</p>
+                            <p className="text-5xl sm:text-6xl font-black text-slate-900 dark:text-white">{ml(result.altMl)} – {ml(result.ustMl)} <span className="text-2xl">ml</span></p>
+                            <p className="text-slate-400 font-bold mt-1">({result.altMg} – {result.ustMg} mg parasetamol)</p>
+                            {result.sinirli && <p className="text-sm text-slate-500 mt-2">Kiloya göre çıkan miktar, tek dozdaki 500 mg sınırına indirildi.</p>}
                         </div>
 
                         <div className="grid grid-cols-2 gap-4 pt-4">
                             <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800">
-                                <p className="text-xs text-slate-500 mb-1">Maksimum Doz Sıklığı</p>
-                                <p className="text-lg font-bold">4-6 Saatte Bir</p>
+                                <p className="text-xs text-slate-500 mb-1">Doz Aralığı</p>
+                                <p className="text-lg font-bold">6 saatte bir (en az 4 saat)</p>
                             </div>
                             <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800">
                                 <p className="text-xs text-slate-500 mb-1">Günlük Maksimum</p>
-                                <p className="text-lg font-bold">4 Doz</p>
+                                <p className="text-lg font-bold">4 doz, {result.gunlukMg} mg</p>
                             </div>
                         </div>
                     </CardContent>

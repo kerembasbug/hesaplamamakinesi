@@ -2,10 +2,9 @@
 
 import { useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { DogumGirdisi, BOS_DOGUM, ilKonumu, type Dogum } from "./dogum-girdisi"
+import { dogumHaritasi } from "@/lib/gokyuzu"
 
 type ZodiacSign = {
     name: string
@@ -30,74 +29,27 @@ const zodiacSigns: ZodiacSign[] = [
     { name: "Balık", symbol: "♓", element: "Su", ruling: "Neptün", traits: ["Hayalperest", "Empatik", "Sanatsal", "Mistik"] },
 ]
 
-// Yükselen burç hesaplama tablosu (doğum saatine ve güneş burcuna göre)
-const ascendantTable: { [key: number]: number[] } = {
-    // Saat aralıklarına göre yükselen burç offset değerleri
-    0: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // 00:00 - 02:00
-    2: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], // 02:00 - 04:00
-    4: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], // 04:00 - 06:00
-    6: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], // 06:00 - 08:00
-    8: [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], // 08:00 - 10:00
-    10: [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], // 10:00 - 12:00
-    12: [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], // 12:00 - 14:00
-    14: [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], // 14:00 - 16:00
-    16: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8], // 16:00 - 18:00
-    18: [9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9], // 18:00 - 20:00
-    20: [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10], // 20:00 - 22:00
-    22: [11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11], // 22:00 - 24:00
-}
-
 export function RisingSignCalculator() {
-    const [birthDate, setBirthDate] = useState<string>("")
-    const [birthHour, setBirthHour] = useState<string>("")
-    const [birthMinute, setBirthMinute] = useState<string>("")
+    const [dogum, setDogum] = useState<Dogum>(BOS_DOGUM)
     const [result, setResult] = useState<{
         sunSign: ZodiacSign
         risingSign: ZodiacSign
-        sunSignIndex: number
-        risingSignIndex: number
+        derece: number
+        sinirda: ZodiacSign | null
     } | null>(null)
 
-    const getSunSign = (month: number, day: number): number => {
-        if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return 0 // Koç
-        if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return 1 // Boğa
-        if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) return 2 // İkizler
-        if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) return 3 // Yengeç
-        if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) return 4 // Aslan
-        if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) return 5 // Başak
-        if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) return 6 // Terazi
-        if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) return 7 // Akrep
-        if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) return 8 // Yay
-        if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) return 9 // Oğlak
-        if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return 10 // Kova
-        return 11 // Balık
-    }
-
-    const calculateRisingSign = (hour: number, minute: number, sunSignIndex: number): number => {
-        // Dakikayı da hesaba kat
-        const totalMinutes = hour * 60 + minute
-        // Her burç yaklaşık 2 saat (120 dakika) sürer
-        const offset = Math.floor(totalMinutes / 120)
-        return (sunSignIndex + offset) % 12
-    }
-
     const calculate = () => {
-        if (!birthDate || !birthHour) return
-
-        const date = new Date(birthDate)
-        const month = date.getMonth() + 1
-        const day = date.getDate()
-        const hour = parseInt(birthHour) || 0
-        const minute = parseInt(birthMinute) || 0
-
-        const sunSignIndex = getSunSign(month, day)
-        const risingSignIndex = calculateRisingSign(hour, minute, sunSignIndex)
-
+        const harita = dogum.saat ? dogumHaritasi(dogum.tarih, dogum.saat, ...ilKonumu(dogum.il)) : null
+        if (!harita?.yukselen) {
+            setResult(null)
+            return
+        }
+        const { burc, derece, sinirda } = harita.yukselen
         setResult({
-            sunSign: zodiacSigns[sunSignIndex],
-            risingSign: zodiacSigns[risingSignIndex],
-            sunSignIndex,
-            risingSignIndex
+            sunSign: zodiacSigns[harita.gunes],
+            risingSign: zodiacSigns[burc],
+            derece,
+            sinirda: sinirda === null ? null : zodiacSigns[sinirda],
         })
     }
 
@@ -121,9 +73,6 @@ export function RisingSignCalculator() {
         }
     }
 
-    const hours = Array.from({ length: 24 }, (_, i) => i.toString().padStart(2, '0'))
-    const minutes = Array.from({ length: 60 }, (_, i) => i.toString().padStart(2, '0'))
-
     return (
         <div className="space-y-6">
             <Card>
@@ -133,56 +82,18 @@ export function RisingSignCalculator() {
                         Yükselen Burç Hesaplama
                     </CardTitle>
                     <CardDescription>
-                        Doğum tarihi ve saatinizi girerek yükselen burcunuzu öğrenin
+                        Doğum tarihi, saati ve ilinizi girerek yükselen burcunuzu öğrenin
                     </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                    <div className="space-y-2">
-                        <Label htmlFor="birthDate">Doğum Tarihi</Label>
-                        <Input
-                            id="birthDate"
-                            type="date"
-                            value={birthDate}
-                            onChange={(e) => setBirthDate(e.target.value)}
-                            className="max-w-xs"
-                        />
-                    </div>
-
-                    <div className="grid gap-4 md:grid-cols-2">
-                        <div className="space-y-2">
-                            <Label htmlFor="birthHour">Doğum Saati</Label>
-                            <Select value={birthHour} onValueChange={setBirthHour}>
-                                <SelectTrigger id="birthHour">
-                                    <SelectValue placeholder="Saat seçin" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {hours.map((h) => (
-                                        <SelectItem key={h} value={h}>{h}:00</SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
-                        </div>
-                        <div className="space-y-2">
-                            <Label htmlFor="birthMinute">Dakika (opsiyonel)</Label>
-                            <Select value={birthMinute} onValueChange={setBirthMinute}>
-                                <SelectTrigger id="birthMinute">
-                                    <SelectValue placeholder="Dakika seçin" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {minutes.map((m) => (
-                                        <SelectItem key={m} value={m}>:{m}</SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
-                        </div>
-                    </div>
+                    <DogumGirdisi deger={dogum} degistir={setDogum} saatZorunlu />
 
                     <div className="p-3 bg-amber-50 dark:bg-amber-950 rounded-lg text-sm text-amber-800 dark:text-amber-200">
                         <strong>💡 İpucu:</strong> Yükselen burcunuz için doğum saatinizin bilinmesi zorunludur.
                         Doğum saatinizi nüfus müdürlüğünden veya hastane kayıtlarından öğrenebilirsiniz.
                     </div>
 
-                    <Button onClick={calculate} className="w-full" size="lg">
+                    <Button onClick={calculate} disabled={!dogum.tarih || !dogum.saat} className="w-full" size="lg">
                         Yükselen Burcumu Hesapla
                     </Button>
                 </CardContent>
@@ -201,8 +112,13 @@ export function RisingSignCalculator() {
                                 {result.risingSign.name}
                             </CardTitle>
                             <CardDescription className="text-lg">
-                                {result.risingSign.element} elementi • Yönetici: {result.risingSign.ruling}
+                                {result.risingSign.element} elementi • Yönetici: {result.risingSign.ruling} • {result.derece}°
                             </CardDescription>
+                            {result.sinirda && (
+                                <p className="text-sm text-amber-700 dark:text-amber-300">
+                                    Sınıra çok yakın: doğum saatiniz 10 dakika oynarsa yükseleniniz {result.sinirda.name} çıkabilir.
+                                </p>
+                            )}
                         </CardHeader>
                         <CardContent>
                             <div className="flex flex-wrap justify-center gap-2 mt-2">

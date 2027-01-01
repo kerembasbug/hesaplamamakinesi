@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 
+import { bugun, tarihFarki } from "@/lib/tarih"
+
 interface CalculationResult {
     years: number
     months: number
@@ -29,45 +31,15 @@ export function DateCalculator() {
             return
         }
 
-        const start = new Date(startDate)
-        const end = new Date(endDate)
-
-        if (isNaN(start.getTime()) || isNaN(end.getTime())) {
-            setResult(null)
-            return
-        }
-
-        const diffTime = Math.abs(end.getTime() - start.getTime())
-        const totalDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24))
-
-        // Years, months, days breakdown
-        let years = end.getFullYear() - start.getFullYear()
-        let months = end.getMonth() - start.getMonth()
-        let days = end.getDate() - start.getDate()
-
-        if (days < 0) {
-            months--
-            const prevMonth = new Date(end.getFullYear(), end.getMonth(), 0)
-            days += prevMonth.getDate()
-        }
-
-        if (months < 0) {
-            years--
-            months += 12
-        }
-
-        const weeks = Math.floor(totalDays / 7)
-        const hours = totalDays * 24
-        const minutes = hours * 60
-
-        setResult({
-            years: Math.abs(years),
-            months: Math.abs(months),
-            weeks,
-            days: Math.abs(days),
-            hours,
-            minutes,
-            totalDays
+        const fark = tarihFarki(startDate, endDate)
+        setResult(fark && {
+            years: fark.yil,
+            months: fark.ay,
+            days: fark.gun,
+            weeks: Math.floor(fark.toplamGun / 7),
+            hours: fark.toplamGun * 24,
+            minutes: fark.toplamGun * 1440,
+            totalDays: fark.toplamGun
         })
     }, [startDate, endDate])
 
@@ -76,7 +48,7 @@ export function DateCalculator() {
     }, [calculate])
 
     const setToday = (field: "start" | "end") => {
-        const today = new Date().toISOString().split("T")[0]
+        const today = bugun()
         if (field === "start") setStartDate(today)
         else setEndDate(today)
     }

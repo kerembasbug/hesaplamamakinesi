@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 
+import { tarihEkle } from "@/lib/tarih"
+
 export function DateAddCalculator() {
     const [baseDate, setBaseDate] = useState("")
     const [days, setDays] = useState("")
@@ -18,27 +20,27 @@ export function DateAddCalculator() {
     const calculate = () => {
         if (!baseDate) return
 
-        const date = new Date(baseDate)
-        if (isNaN(date.getTime())) return
-
         const daysNum = parseInt(days) || 0
         const monthsNum = parseInt(months) || 0
         const yearsNum = parseInt(years) || 0
 
         const multiplier = operation === "add" ? 1 : -1
 
-        date.setFullYear(date.getFullYear() + yearsNum * multiplier)
-        date.setMonth(date.getMonth() + monthsNum * multiplier)
-        date.setDate(date.getDate() + daysNum * multiplier)
+        const sonuc = tarihEkle(baseDate, { yil: yearsNum * multiplier, ay: monthsNum * multiplier, gun: daysNum * multiplier })
+        if (!sonuc) {
+            setResult(null)
+            return
+        }
 
         const options: Intl.DateTimeFormatOptions = {
             weekday: 'long',
             year: 'numeric',
             month: 'long',
-            day: 'numeric'
+            day: 'numeric',
+            timeZone: 'UTC'
         }
 
-        setResult(date.toLocaleDateString('tr-TR', options))
+        setResult(new Date(sonuc).toLocaleDateString('tr-TR', options))
     }
 
     return (

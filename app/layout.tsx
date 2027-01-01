@@ -93,7 +93,7 @@ export default function RootLayout({
           <Header />
           <div className="flex flex-1">
             <Sidebar />
-            <main className="flex-1">
+            <main className="flex-1 min-w-0 break-words">
               <div className="container mx-auto px-4 py-8">
                 {children}
               </div>

@@ -83,6 +83,30 @@ export default function JunoPage() {
                                 <td className="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Başak</td>
                                 <td className="p-3 border border-slate-200 dark:border-slate-700">Düzenli, çalışkan, sağlıklı yaşamı seven ve hayatı kolaylaştıran biri.</td>
                             </tr>
+                            <tr>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Terazi</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">Uyumlu, nazik, adil ve ortak karar almayı bilen bir eş.</td>
+                            </tr>
+                            <tr>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Akrep</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">Sadık, tutkulu ve duygusal derinliği olan bir partner.</td>
+                            </tr>
+                            <tr>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Yay</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">Özgür ruhlu, iyimser, yeni yerler ve fikirler keşfetmeyi seven biri.</td>
+                            </tr>
+                            <tr>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Oğlak</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">Sorumluluk sahibi, kararlı ve uzun vadeli plan yapan bir eş.</td>
+                            </tr>
+                            <tr>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Kova</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">Arkadaş gibi olabilen, özgün ve kişisel alana saygı duyan bir partner.</td>
+                            </tr>
+                            <tr>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Balık</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">Şefkatli, anlayışlı ve hayal gücü geniş bir eş.</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -99,8 +123,9 @@ export default function JunoPage() {
 
                 <h3>Juno burcu nasıl hesaplanır?</h3>
                 <p>
-                    Juno hesaplaması için doğum tarihiniz, doğum saatiniz ve doğum yeriniz gereklidir. Bu bilgilerle oluşturulan doğum haritasında (natal chart)
-                    Juno asteroidinin hangi burçta ve derecede olduğu tespit edilir. Hesaplama aracımız bu işlemi en güncel astronomik verilerle saniyeler içinde yapar.
+                    Juno burcunu bulmak için doğum tarihi yeterlidir; asteroit bir burçta haftalarca kalır. Doğum saati yalnızca burç
+                    değiştirdiği günlerde, doğum yeri ise ev yerleşiminde önem taşır. Hesaplayıcı, NASA/JPL Horizons verilerinden çıkarılan
+                    1930–2034 burç geçiş tarihlerini kullanır.
                 </p>
 
                 <h3>Juno ve Venüs arasındaki fark nedir?</h3>

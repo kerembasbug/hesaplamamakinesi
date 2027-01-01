@@ -3,51 +3,21 @@
 import { useState, useCallback } from "react"
 import { History, Delete } from "lucide-react"
 
+import { ifadeCoz, sonucBicimle } from "@/lib/hesap-makinesi"
+
 export function ScientificCalculator() {
     const [display, setDisplay] = useState("0")
     const [expression, setExpression] = useState("")
     const [history, setHistory] = useState<string[]>([])
     const [showHistory, setShowHistory] = useState(false)
-    const [isRadians, setIsRadians] = useState(true)
+    const [isRadians, setIsRadians] = useState(false)
     const [isInverse, setIsInverse] = useState(false)
     const [lastAnswer, setLastAnswer] = useState<number>(0)
 
-    const toRadians = (deg: number) => (deg * Math.PI) / 180
-
     const calculate = useCallback(() => {
         try {
-            let expr = expression
-                .replace(/×/g, "*")
-                .replace(/÷/g, "/")
-                .replace(/π/g, `(${Math.PI})`)
-                .replace(/e(?![x])/g, `(${Math.E})`)
-
-            expr = expr.replace(/sin\(([^)]+)\)/g, (_, val) => {
-                const num = eval(val)
-                return isRadians ? `Math.sin(${num})` : `Math.sin(${toRadians(num)})`
-            })
-            expr = expr.replace(/cos\(([^)]+)\)/g, (_, val) => {
-                const num = eval(val)
-                return isRadians ? `Math.cos(${num})` : `Math.cos(${toRadians(num)})`
-            })
-            expr = expr.replace(/tan\(([^)]+)\)/g, (_, val) => {
-                const num = eval(val)
-                return isRadians ? `Math.tan(${num})` : `Math.tan(${toRadians(num)})`
-            })
-            expr = expr.replace(/ln\(([^)]+)\)/g, "Math.log($1)")
-            expr = expr.replace(/log\(([^)]+)\)/g, "Math.log10($1)")
-            expr = expr.replace(/√\(([^)]+)\)/g, "Math.sqrt($1)")
-            expr = expr.replace(/(\d+)!/g, (_, n) => {
-                let result = 1
-                for (let i = 2; i <= parseInt(n); i++) result *= i
-                return result.toString()
-            })
-            expr = expr.replace(/(\d+(?:\.\d+)?)\^(\d+(?:\.\d+)?)/g, "Math.pow($1,$2)")
-
-            const result = eval(expr)
-            const formattedResult = Number.isInteger(result)
-                ? result.toString()
-                : parseFloat(result.toPrecision(10)).toString()
+            const result = ifadeCoz(expression, isRadians)
+            const formattedResult = sonucBicimle(result)
 
             setHistory(prev => [...prev.slice(-9), `${expression} = ${formattedResult}`])
             setDisplay(formattedResult)
@@ -95,7 +65,7 @@ export function ScientificCalculator() {
             return
         }
 
-        const functions = ["sin", "cos", "tan", "ln", "log", "√"]
+        const functions = ["sin", "cos", "tan", "asin", "acos", "atan", "ln", "log", "√"]
         if (functions.includes(value)) {
             const funcExpr = `${value}(`
             const newExpr = expression === "0" || expression === "" ? funcExpr : expression + funcExpr
@@ -104,7 +74,7 @@ export function ScientificCalculator() {
             return
         }
 
-        const newExpr = expression === "0" && ![".", "+", "-", "×", "÷"].includes(value)
+        const newExpr = expression === "0" && ![".", "+", "-", "×", "÷", "^", "!", "%"].includes(value)
             ? value
             : expression + value
         setExpression(newExpr)
@@ -119,12 +89,12 @@ export function ScientificCalculator() {
         { label: "x!", value: "!", className: "bg-gradient-to-br from-pink-400 to-pink-600 text-white" },
         { label: "(", value: "(", className: "bg-gradient-to-br from-slate-300 to-slate-400 text-slate-700" },
         { label: ")", value: ")", className: "bg-gradient-to-br from-slate-300 to-slate-400 text-slate-700" },
-        { label: "%", value: "/100", className: "bg-gradient-to-br from-cyan-400 to-cyan-600 text-white" },
+        { label: "%", value: "%", className: "bg-gradient-to-br from-cyan-400 to-cyan-600 text-white" },
         { label: "AC", value: "AC", className: "bg-gradient-to-br from-red-400 to-red-600 text-white" },
 
         // Row 2 (Teal + Blue theme for functions)
-        { label: "sin", value: "sin", className: "bg-gradient-to-br from-teal-400 to-teal-600 text-white" },
-        { label: "ln", value: "ln", className: "bg-gradient-to-br from-teal-400 to-teal-600 text-white" },
+        { label: isInverse ? "sin⁻¹" : "sin", value: isInverse ? "asin" : "sin", className: "bg-gradient-to-br from-teal-400 to-teal-600 text-white" },
+        { label: isInverse ? "eˣ" : "ln", value: isInverse ? "e^" : "ln", className: "bg-gradient-to-br from-teal-400 to-teal-600 text-white" },
         { label: "7", value: "7", className: "bg-gradient-to-br from-indigo-100 to-indigo-200 text-indigo-800 font-bold text-xl" },
         { label: "8", value: "8", className: "bg-gradient-to-br from-indigo-100 to-indigo-200 text-indigo-800 font-bold text-xl" },
         { label: "9", value: "9", className: "bg-gradient-to-br from-indigo-100 to-indigo-200 text-indigo-800 font-bold text-xl" },
@@ -132,8 +102,8 @@ export function ScientificCalculator() {
         { label: <Delete className="h-6 w-6" />, value: "DEL", className: "bg-gradient-to-br from-rose-400 to-rose-600 text-white" },
 
         // Row 3
-        { label: "cos", value: "cos", className: "bg-gradient-to-br from-emerald-400 to-emerald-600 text-white" },
-        { label: "log", value: "log", className: "bg-gradient-to-br from-emerald-400 to-emerald-600 text-white" },
+        { label: isInverse ? "cos⁻¹" : "cos", value: isInverse ? "acos" : "cos", className: "bg-gradient-to-br from-emerald-400 to-emerald-600 text-white" },
+        { label: isInverse ? "10ˣ" : "log", value: isInverse ? "10^" : "log", className: "bg-gradient-to-br from-emerald-400 to-emerald-600 text-white" },
         { label: "4", value: "4", className: "bg-gradient-to-br from-blue-100 to-blue-200 text-blue-800 font-bold text-xl" },
         { label: "5", value: "5", className: "bg-gradient-to-br from-blue-100 to-blue-200 text-blue-800 font-bold text-xl" },
         { label: "6", value: "6", className: "bg-gradient-to-br from-blue-100 to-blue-200 text-blue-800 font-bold text-xl" },
@@ -141,8 +111,8 @@ export function ScientificCalculator() {
         { label: "xʸ", value: "^", className: "bg-gradient-to-br from-violet-400 to-violet-600 text-white" },
 
         // Row 4
-        { label: "tan", value: "tan", className: "bg-gradient-to-br from-sky-400 to-sky-600 text-white" },
-        { label: "√", value: "√", className: "bg-gradient-to-br from-sky-400 to-sky-600 text-white" },
+        { label: isInverse ? "tan⁻¹" : "tan", value: isInverse ? "atan" : "tan", className: "bg-gradient-to-br from-sky-400 to-sky-600 text-white" },
+        { label: isInverse ? "x²" : "√", value: isInverse ? "^2" : "√", className: "bg-gradient-to-br from-sky-400 to-sky-600 text-white" },
         { label: "1", value: "1", className: "bg-gradient-to-br from-violet-100 to-violet-200 text-violet-800 font-bold text-xl" },
         { label: "2", value: "2", className: "bg-gradient-to-br from-violet-100 to-violet-200 text-violet-800 font-bold text-xl" },
         { label: "3", value: "3", className: "bg-gradient-to-br from-violet-100 to-violet-200 text-violet-800 font-bold text-xl" },
@@ -156,7 +126,7 @@ export function ScientificCalculator() {
         { label: ".", value: ".", className: "bg-gradient-to-br from-pink-100 to-pink-200 text-pink-800 font-bold text-xl" },
         { label: "=", value: "=", className: "bg-gradient-to-br from-green-400 to-green-600 text-white text-2xl font-bold shadow-lg shadow-green-500/30" },
         { label: "+", value: "+", className: "bg-gradient-to-br from-green-400 to-green-600 text-white text-2xl" },
-        { label: "EXP", value: "e", className: "bg-gradient-to-br from-cyan-400 to-cyan-600 text-white" },
+        { label: "EXP", value: "E", className: "bg-gradient-to-br from-cyan-400 to-cyan-600 text-white" },
     ]
 
     return (

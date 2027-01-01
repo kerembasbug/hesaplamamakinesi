@@ -83,6 +83,30 @@ export default function LilithPage() {
                                 <td className="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Başak</td>
                                 <td className="p-3 border border-slate-200 dark:border-slate-700">Aşırı eleştirellik, sağlık evhamları ve mükemmeliyetçilik sancıları.</td>
                             </tr>
+                            <tr>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Terazi</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">Onay arama, çatışmadan kaçınma ve ilişkide dengeyi kaybetme korkusu.</td>
+                            </tr>
+                            <tr>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Akrep</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">Kontrol ihtiyacı, kıskançlık ve güçlü bir dönüşüm isteği.</td>
+                            </tr>
+                            <tr>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Yay</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">Kısıtlanmaya tahammülsüzlük, inançlarda aşırılık ve kaçma dürtüsü.</td>
+                            </tr>
+                            <tr>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Oğlak</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">Başarı baskısı, otoriteyle çatışma ve duyguları saklama.</td>
+                            </tr>
+                            <tr>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Kova</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">Dışlanma korkusu, kurallara başkaldırı ve mesafe koyma.</td>
+                            </tr>
+                            <tr>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Balık</td>
+                                <td className="p-3 border border-slate-200 dark:border-slate-700">Sınır koymakta zorlanma, kendini feda etme ve gerçeklerden kaçış.</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -99,8 +123,9 @@ export default function LilithPage() {
 
                 <h3>Lilith hesaplama için ne gereklidir?</h3>
                 <p>
-                    Lilith hesaplayıcısı, tam doğum tarihinize ve özellikle doğum saatinize ihtiyaç duyar. Ay&apos;ın yörüngesindeki bu nokta hızlı hareket
-                    etmese de, ev yerleşimini belirlemek için dakik bir doğum saati sonuçların doğruluğunu artırır.
+                    Lilith burcu için doğum tarihi yeterlidir; bu nokta bir burçta yaklaşık dokuz ay kalır. Doğum saati ve yeri, hangi evde
+                    olduğunu bulmak için gerekir. Bu sayfada &quot;ortalama Kara Ay&quot; kullanılır; &quot;gerçek&quot; (osküle) Lilith
+                    veren sitelerde sonuç farklı çıkabilir.
                 </p>
 
                 <h3>Lilith kötü bir şey mi?</h3>

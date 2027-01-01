@@ -50,7 +50,7 @@ export function GpaCalculator() {
         let totalCredits = 0
 
         courses.forEach(course => {
-            const credits = parseInt(course.credits) || 0
+            const credits = parseFloat(course.credits.replace(",", ".")) || 0
             const points = gradePoints[course.grade] || 0
             totalPoints += credits * points
             totalCredits += credits
