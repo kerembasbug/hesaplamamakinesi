@@ -6,51 +6,59 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
+import { emeklilik3600, type Cinsiyet } from "@/lib/emeklilik-3600"
 
 export function Pension3600Calculator() {
     const [entryDate, setEntryDate] = useState<string>("1995-01-01")
     const [currentDays, setCurrentDays] = useState<string>("3000")
     const [birthDate, setBirthDate] = useState<string>("1975-01-01")
+    const [cinsiyet, setCinsiyet] = useState<Cinsiyet>("kadin")
     const [result, setResult] = useState<{
         canRetire: boolean
+        kapali: boolean
         remainingDays: number
         minAge: number
+        tarih: string
         message: string
     } | null>(null)
     const [copied, setCopied] = useState(false)
 
     const calculate = useCallback(() => {
-        const entryYear = new Date(entryDate).getFullYear()
-        const birthYear = new Date(birthDate).getFullYear()
-        const days = parseInt(currentDays)
-
-        if (isNaN(entryYear) || isNaN(birthYear) || isNaN(days)) {
+        const gun = parseInt(currentDays)
+        if (!entryDate || !birthDate || isNaN(gun)) {
             setResult(null)
             return
         }
 
-        if (entryYear >= 1999 && new Date(entryDate) > new Date("1999-09-08")) {
+        const s = emeklilik3600({
+            giris: entryDate,
+            dogum: birthDate,
+            gun,
+            cinsiyet,
+            bugun: new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Istanbul" })
+        })
+        if (!s) {
             setResult({
-                canRetire: false,
-                remainingDays: 0,
-                minAge: 0,
-                message: "3600 günden emeklilik hakkı sadece 08.09.1999 öncesi sigorta girişi olanlar içindir."
+                canRetire: false, kapali: true, remainingDays: 0, minAge: 0, tarih: "",
+                message: "15 yıl ve 3600 günle emeklilik yalnızca 08.09.1999 ve öncesinde sigortalı olanlar içindir."
             })
             return
         }
 
-        const remainingDays = Math.max(0, 3600 - days)
-        const minAge = 58
-
+        const tarih = s.tarih.split("-").reverse().join(".")
         setResult({
-            canRetire: days >= 3600,
-            remainingDays,
-            minAge,
-            message: days >= 3600
-                ? "3600 gün prim şartını tamamladınız. Yaş haddini bekleyerek emekli olabilirsiniz."
-                : `3600 gün için ${remainingDays} gün daha prim ödemeniz gerekmektedir.`
+            canRetire: s.uygun,
+            kapali: false,
+            remainingDays: s.kalanGun,
+            minAge: s.yas,
+            tarih,
+            message: s.uygun
+                ? `Prim, süre ve yaş (${s.yas}) şartlarını tamamlamış görünüyorsunuz.`
+                : s.kalanGun > 0
+                    ? `${s.kalanGun} gün daha prim gerekiyor. Yaş şartınız ${s.yas}; en erken tarih ${tarih}.`
+                    : `Prim şartı tamam. Yaş şartınız ${s.yas}; en erken tarih ${tarih}.`
         })
-    }, [entryDate, currentDays, birthDate])
+    }, [entryDate, currentDays, birthDate, cinsiyet])
 
     useEffect(() => {
         calculate()
@@ -103,6 +111,23 @@ export function Pension3600Calculator() {
                         </div>
                     </div>
                     <div className="space-y-2">
+                        <Label className="text-sm font-medium">Cinsiyet</Label>
+                        <div className="flex gap-2">
+                            {([["kadin", "Kadın"], ["erkek", "Erkek"]] as const).map(([k, ad]) => (
+                                <Button
+                                    key={k}
+                                    type="button"
+                                    variant={cinsiyet === k ? "default" : "outline"}
+                                    aria-pressed={cinsiyet === k}
+                                    className="h-11 flex-1"
+                                    onClick={() => setCinsiyet(k)}
+                                >
+                                    {ad}
+                                </Button>
+                            ))}
+                        </div>
+                    </div>
+                    <div className="space-y-2">
                         <Label className="text-sm font-medium">Doğum Tarihi</Label>
                         <Input
                             type="date"
@@ -114,7 +139,7 @@ export function Pension3600Calculator() {
 
                     <div className="p-4 rounded-xl bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 text-sm">
                         <Info className="h-4 w-4 inline mr-2 text-indigo-600" />
-                        15 yıl sigortalılık süresi ve 3600 prim günü şartı, 8 Eylül 1999 öncesi işe girenler için geçerlidir.
+                        Yalnızca 8 Eylül 1999 ve öncesinde SSK (4/a) sigortalısı olanlar içindir. Sonuç bilgilendirme amaçlıdır; kesin tarihi SGK verir.
                     </div>
                 </CardContent>
             </Card>
@@ -135,20 +160,20 @@ export function Pension3600Calculator() {
                     <CardContent className="p-6 space-y-4">
                         <div className={`p-6 rounded-2xl border-2 text-center ${result.canRetire ? "bg-green-50 border-green-200" : "bg-amber-50 border-amber-200 dark:bg-slate-800 dark:border-slate-700"}`}>
                             <p className={`text-xl font-bold mb-2 ${result.canRetire ? "text-green-700" : "text-amber-700 dark:text-amber-400"}`}>
-                                {result.canRetire ? "Prim Şartı Tamam!" : "Prim Eksik"}
+                                {result.canRetire ? "Şartlar Tamam" : result.kapali ? "Bu Yol Kapalı" : result.remainingDays > 0 ? "Prim Eksik" : "Yaş Bekleniyor"}
                             </p>
                             <p className="text-slate-600 dark:text-slate-300">{result.message}</p>
                         </div>
 
-                        {!result.canRetire && (
+                        {!result.canRetire && !result.kapali && (
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="text-center p-4 bg-slate-50 dark:bg-slate-800 rounded-xl">
                                     <p className="text-xs text-slate-500">Kalan Prim</p>
                                     <p className="text-2xl font-bold text-red-500">{result.remainingDays} Gün</p>
                                 </div>
                                 <div className="text-center p-4 bg-slate-50 dark:bg-slate-800 rounded-xl">
-                                    <p className="text-xs text-slate-500">Tahmini Yaş Şartı</p>
-                                    <p className="text-2xl font-bold text-slate-700 dark:text-slate-200">{result.minAge}+</p>
+                                    <p className="text-xs text-slate-500">Yaş Şartı</p>
+                                    <p className="text-2xl font-bold text-slate-700 dark:text-slate-200">{result.minAge}</p>
                                 </div>
                             </div>
                         )}

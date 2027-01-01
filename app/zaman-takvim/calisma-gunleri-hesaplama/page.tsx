@@ -3,7 +3,6 @@ import { buildMetadata } from "@/lib/seo"
 import { Breadcrumb } from "@/components/layout/breadcrumb"
 import { JsonLd } from "@/components/seo/json-ld"
 import { calculatorSchema } from "@/lib/schema"
-import { TarifeUyarisi } from "@/components/content/tarife-uyarisi"
 
 export const metadata = buildMetadata({
     title: "Çalışma Günleri Hesaplama - İş Günü",
@@ -36,7 +35,11 @@ export default function CalismaGunleriHesaplamaPage() {
             <WorkdaysCalculator />
 
             <article className="mt-12 prose prose-slate dark:prose-invert max-w-none">
-                <TarifeUyarisi yil={2026} konu="resmî tatil listesi" kaynakAdi="Resmî Gazete" kaynakUrl="https://www.resmigazete.gov.tr/" />
+                <p className="text-sm">
+                    <strong>Kaynak:</strong>{" "}
+                    <a href="https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2429.pdf" target="_blank" rel="noopener">2429 sayılı Ulusal Bayram ve Genel Tatiller Kanunu</a>.
+                    Son güncelleme: 1 Ocak 2027.
+                </p>
 
                 <h2>Çalışma Günü Nedir?</h2>
                 <p>
@@ -57,28 +60,33 @@ export default function CalismaGunleriHesaplamaPage() {
                 <h2>Türkiye&apos;de Çalışma Günleri</h2>
                 <p>
                     Türkiye&apos;de standart çalışma haftası Pazartesi-Cuma arasıdır.
-                    Yıllık toplam iş günü sayısı yaklaşık 261 gündür (resmi tatiller hariç).
+                    2027&apos;de hafta içine denk gelen 261 gün vardır. Hafta içindeki 11 tam gün resmî tatil
+                    düşülünce 250 iş günü kalır; bunların ikisi (8 Mart ve 28 Ekim) yarım gündür.
                 </p>
                 <p>
                     <strong>Not:</strong> Bu hesaplayıcı resmi tatilleri otomatik olarak hesaba katmaz.
                     Resmi tatilleri dahil etmek için sonuçtan manuel olarak çıkarmanız gerekir.
                 </p>
 
-                <h2>Türkiye Resmi Tatilleri (2026)</h2>
+                <h2>Türkiye Resmi Tatilleri (2027)</h2>
+                <div className="table-scroll">
                 <table>
-                    <thead><tr><th>Tatil</th><th>Tarih</th><th>Süre</th></tr></thead>
+                    <thead><tr><th>Tatil</th><th>2027 tarihi</th><th>Süre</th></tr></thead>
                     <tbody>
-                        <tr><td>Yılbaşı</td><td>1 Ocak</td><td>1 gün</td></tr>
-                        <tr><td>Ulusal Egemenlik ve Çocuk Bayramı</td><td>23 Nisan</td><td>1 gün</td></tr>
-                        <tr><td>Emek ve Dayanışma Günü</td><td>1 Mayıs</td><td>1 gün</td></tr>
-                        <tr><td>Atatürk&apos;ü Anma ve Gençlik Bayramı</td><td>19 Mayıs</td><td>1 gün</td></tr>
-                        <tr><td>Demokrasi ve Milli Birlik Günü</td><td>15 Temmuz</td><td>1 gün</td></tr>
-                        <tr><td>Zafer Bayramı</td><td>30 Ağustos</td><td>1 gün</td></tr>
-                        <tr><td>Cumhuriyet Bayramı</td><td>29 Ekim</td><td>1 gün</td></tr>
-                        <tr><td>Ramazan Bayramı</td><td>Değişken</td><td>3.5 gün</td></tr>
-                        <tr><td>Kurban Bayramı</td><td>Değişken</td><td>4.5 gün</td></tr>
+                        <tr><td>Yılbaşı</td><td>1 Ocak Cuma</td><td>1 gün</td></tr>
+                        <tr><td>Ramazan Bayramı arefesi</td><td>8 Mart Pazartesi, 13.00&apos;ten sonra</td><td>Yarım gün</td></tr>
+                        <tr><td>Ramazan Bayramı</td><td>9-11 Mart, Salı-Perşembe</td><td>3 gün</td></tr>
+                        <tr><td>Ulusal Egemenlik ve Çocuk Bayramı</td><td>23 Nisan Cuma</td><td>1 gün</td></tr>
+                        <tr><td>Emek ve Dayanışma Günü</td><td>1 Mayıs Cumartesi</td><td>1 gün</td></tr>
+                        <tr><td>Kurban Bayramı arefesi</td><td>15 Mayıs Cumartesi, 13.00&apos;ten sonra</td><td>Yarım gün</td></tr>
+                        <tr><td>Kurban Bayramı</td><td>16-19 Mayıs, Pazar-Çarşamba</td><td>4 gün</td></tr>
+                        <tr><td>Atatürk&apos;ü Anma, Gençlik ve Spor Bayramı</td><td>19 Mayıs Çarşamba (Kurban Bayramı&apos;nın 4. günü)</td><td>1 gün</td></tr>
+                        <tr><td>Demokrasi ve Milli Birlik Günü</td><td>15 Temmuz Perşembe</td><td>1 gün</td></tr>
+                        <tr><td>Zafer Bayramı</td><td>30 Ağustos Pazartesi</td><td>1 gün</td></tr>
+                        <tr><td>Cumhuriyet Bayramı</td><td>28 Ekim Perşembe 13.00 - 29 Ekim Cuma</td><td>1,5 gün</td></tr>
                     </tbody>
                 </table>
+                </div>
 
                 <h2>Sıkça Sorulan Sorular</h2>
 
@@ -86,7 +94,7 @@ export default function CalismaGunleriHesaplamaPage() {
                 <p>Standart olarak hayır. Ancak perakende, hizmet sektörü gibi alanlarda Cumartesi çalışma günü olabilir. Hesaplayıcıda bu seçeneği ayarlayabilirsiniz.</p>
 
                 <h3>Yarım gün tatiller nasıl hesaplanır?</h3>
-                <p>Bu hesaplayıcı tam günleri sayar. Yarım gün tatiller (örn. arefe günleri) tüm gün olarak sayılır.</p>
+                <p>Hesaplayıcı resmî tatilleri düşmediği için arefe günleri de tam iş günü sayılır. Aralığınızda arefe varsa sonuçtan yarım gün çıkarın.</p>
             </article>
         </div>
     )

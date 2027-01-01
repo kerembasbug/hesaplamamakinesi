@@ -16,11 +16,11 @@ const taxiData = {
         indiBindi: 230,
         birimZaman: 120 // 1 saat bekleme/yavaş trafik maliyeti yaklaşık
     },
-    // Ankara: 2025 tarifesi; 2026 UKOME kararı teyit edilemedi, güncellenmedi.
+    // Ankara: 1 Mart 2026'dan itibaren (UKOME kararı; Yeni Ankara 06.12.2026 ve ankarataksimetre.com.tr aynı rakamı veriyor).
     ankara: {
-        acilis: 25,
-        kmBasi: 20,
-        indiBindi: 75,
+        acilis: 65,
+        kmBasi: 40,
+        indiBindi: 200,
         birimZaman: 100
     }
 }
@@ -89,7 +89,7 @@ export function TaxiCalculator() {
                         <div>
                             <CardTitle className="text-2xl">Taksi Ücreti Hesaplama</CardTitle>
                             <CardDescription className="text-yellow-100">
-                                İstanbul 2026 ve Ankara 2025 tarifeleri
+                                İstanbul ve Ankara sarı taksi tarifeleri
                             </CardDescription>
                         </div>
                     </div>
@@ -149,7 +149,7 @@ export function TaxiCalculator() {
 
                     <div className="p-4 rounded-xl bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 text-sm italic text-yellow-800 dark:text-yellow-300">
                         <Info className="h-4 w-4 inline mr-2" />
-                        Tarife Notu: {city === "istanbul" ? "İstanbul (20 Temmuz 2026 tarifesi): açılış 71,94 TL, km başı 47,92 TL, minimum ücret" : "Ankara (2025 tarifesi): açılış 25,00 TL, km başı 20,00 TL, indi-bindi"} {taxiData[city].indiBindi} TL.
+                        Tarife Notu: {city === "istanbul" ? "İstanbul (20 Temmuz 2026 tarifesi): açılış 71,94 TL, km başı 47,92 TL, minimum ücret" : "Ankara (1 Mart 2026 tarifesi): açılış 65,00 TL, km başı 40,00 TL, indi-bindi"} {taxiData[city].indiBindi} TL.
                     </div>
                 </CardContent>
             </Card>

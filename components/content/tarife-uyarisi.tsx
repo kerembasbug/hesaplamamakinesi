@@ -21,7 +21,7 @@ export function TarifeUyarisi({ yil, konu, kaynakAdi, kaynakUrl }: Props) {
             <div className="text-sm text-amber-900 dark:text-amber-200">
                 <p className="font-semibold">Bu sayfadaki {konu} {yil} yılına aittir.</p>
                 <p className="mt-1">
-                    {konu} her yıl yeniden belirlenir. Resmî işlemleriniz için güncel tutarı{" "}
+                    {konu.charAt(0).toLocaleUpperCase("tr-TR") + konu.slice(1)} her yıl yeniden belirlenir. Resmî işlemleriniz için güncel tutarı{" "}
                     <a
                         href={kaynakUrl}
                         target="_blank"

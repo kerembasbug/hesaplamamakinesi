@@ -142,6 +142,8 @@ export const DAMGA_VERGISI = {
     sozlesme: 0.00948,
     /** Kira mukavelenameleri: binde 1,89. */
     kira: 0.00189,
+    /** Her bir kâğıttan alınacak en yüksek vergi, 2027. Damga Vergisi Tebliği Seri 72 (RG 31.12.2026). */
+    ustSinir2027: 37_218_933,
     kaynak: KAYNAKLAR.resmiGazete,
 } as const
 

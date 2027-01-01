@@ -8,9 +8,9 @@ import { FormulGorseli } from "@/components/content/formul-gorseli"
 import { SSS } from "@/components/content/sss"
 
 export const metadata = buildMetadata({
-    title: "TYT Net Hesaplama 2026 - YKS Neti",
-    description: "2026 TYT net hesaplama aracı. Türkçe, Matematik, Fen ve Sosyal derslerindeki doğru-yanlış sayınıza göre TYT netinizi anında ücretsiz hesaplayın.",
-    keywords: ["tyt net hesaplama", "yks net hesaplama", "tyt hesaplama 2026", "tyt puan hesaplama", "temel yeterlilik testi"],
+    title: "TYT Net Hesaplama 2027 - YKS Neti",
+    description: "2027 TYT net hesaplama aracı. Türkçe, Matematik, Fen ve Sosyal derslerindeki doğru-yanlış sayınıza göre TYT netinizi anında ücretsiz hesaplayın.",
+    keywords: ["tyt net hesaplama", "yks net hesaplama", "tyt hesaplama 2027", "tyt puan hesaplama", "temel yeterlilik testi"],
     path: "/matematik-egitim/tyt-net-hesaplama",
 })
 
@@ -19,8 +19,8 @@ export default function TytHesaplamaPage() {
         <div className="max-w-4xl mx-auto">
             <JsonLd
                 data={calculatorSchema({
-                    name: "TYT Net Hesaplama 2026",
-                    description: "2026 TYT net hesaplama aracı. Türkçe, Matematik, Fen ve Sosyal doğru yanlış sayınıza göre TYT netinizi hesaplayın.",
+                    name: "TYT Net Hesaplama 2027",
+                    description: "2027 TYT net hesaplama aracı. Türkçe, Matematik, Fen ve Sosyal doğru yanlış sayınıza göre TYT netinizi hesaplayın.",
                     path: "/matematik-egitim/tyt-net-hesaplama",
                     applicationCategory: "EducationalApplication",
                 })}
@@ -31,7 +31,7 @@ export default function TytHesaplamaPage() {
             ]} />
 
             <div className="mb-8">
-                <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">TYT Net Hesaplama 2026</h1>
+                <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">TYT Net Hesaplama 2027</h1>
                 <p className="text-slate-600 dark:text-slate-400">Doğru ve yanlış sayılarınızı girerek TYT netinizi hesaplayın.</p>
             </div>
 
@@ -110,6 +110,14 @@ export default function TytHesaplamaPage() {
                     kurmak daha sağlıklıdır: net, sınavın zorluğundan bağımsız olarak sizin performansınızı ölçer.
                 </p>
 
+                <h2>2027 YKS Ne Zaman?</h2>
+                <p>
+                    <a href="https://www.osym.gov.tr/Sayfa/SinavTakvimi" target="_blank" rel="noopener">ÖSYM takvimine</a>{" "}
+                    göre TYT 19 Haziran 2027 Cumartesi, AYT ve YDT 20 Haziran 2027 Pazar günü yapılır. Başvurular
+                    4 Şubat - 2 Mart, geç başvuru 16-18 Mart 2027&apos;dedir; sonuçlar 21 Temmuz 2027&apos;de açıklanır.
+                    2027 kılavuzu henüz yayımlanmadı; bu sayfadaki soru sayıları ve süreler 2026 kılavuzundandır.
+                </p>
+
                 <h2>Yanlış Yapmanın Maliyeti</h2>
                 <p>
                     Dört yanlış bir doğruyu götürdüğü için her yanlış size 0,25 net kaybettirir. 12 yanlışınız
@@ -159,7 +167,7 @@ export default function TytHesaplamaPage() {
                         {
                             question: "TYT netim kaç olursa üniversiteye girerim?",
                             answer:
-                                "TYT'de 150 puan barajını geçmek için genellikle 15-20 net yeterlidir, ancak dört yıllık bir bölüm için 60 netin üzeri hedeflenmelidir. Kesin sınır her yıl değişir.",
+                                "TYT'de puan barajı yoktur. Türkçe veya Temel Matematik testinden en az 0,5 net aldığınızda puanınız hesaplanır ve TYT puanıyla öğrenci alan programları tercih edebilirsiniz. Gereken neti hedeflediğiniz programın geçen yılki taban sıralaması belirler.",
                         },
                         {
                             question: "TYT neti AYT'yi etkiler mi?",

@@ -5,19 +5,20 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
+import { dgsNet, dgsTahmin } from "@/lib/sinav"
 
 export function DgsScoreCalculator() {
     const [turkceCorrect, setTurkceCorrect] = useState<string>("")
     const [turkceWrong, setTurkceWrong] = useState<string>("")
     const [matCorrect, setMatCorrect] = useState<string>("")
     const [matWrong, setMatWrong] = useState<string>("")
+    const [gpa, setGpa] = useState<string>("")
+    const [error, setError] = useState<string>("")
     const [result, setResult] = useState<{
         turkceNet: number
         matNet: number
         totalNet: number
-        sayisalScore: number
-        sozelScore: number
-        esitAgirlikScore: number
+        puan: ReturnType<typeof dgsTahmin>
     } | null>(null)
 
     const calculate = () => {
@@ -26,31 +27,22 @@ export function DgsScoreCalculator() {
         const mc = parseInt(matCorrect) || 0
         const mw = parseInt(matWrong) || 0
 
-        // Net hesaplama (4 yanlış 1 doğruyu götürür)
-        const turkceNet = Math.max(0, tc - tw / 4)
-        const matNet = Math.max(0, mc - mw / 4)
-        const totalNet = turkceNet + matNet
+        if ([tc, tw, mc, mw].some((n) => n < 0) || tc + tw > 50 || mc + mw > 50) {
+            setError("Bir testteki doğru ve yanlış toplamı 50'yi geçemez.")
+            setResult(null)
+            return
+        }
+        setError("")
 
-        // DGS puan hesaplama (tahmini katsayılar)
-        // Her yıl ÖSYM tarafından belirlenir, bunlar yaklaşık değerlerdir
-        const baseScore = 100
-
-        // Sayısal Puan: Matematik ağırlıklı
-        const sayisalScore = baseScore + (turkceNet * 1.2) + (matNet * 2.8)
-
-        // Sözel Puan: Türkçe ağırlıklı
-        const sozelScore = baseScore + (turkceNet * 2.8) + (matNet * 1.2)
-
-        // Eşit Ağırlık Puan
-        const esitAgirlikScore = baseScore + (turkceNet * 2.0) + (matNet * 2.0)
+        const turkceNet = dgsNet(tc, tw)
+        const matNet = dgsNet(mc, mw)
+        const not = parseFloat(gpa.replace(",", "."))
 
         setResult({
             turkceNet,
             matNet,
-            totalNet,
-            sayisalScore: Math.min(500, sayisalScore),
-            sozelScore: Math.min(500, sozelScore),
-            esitAgirlikScore: Math.min(500, esitAgirlikScore)
+            totalNet: turkceNet + matNet,
+            puan: dgsTahmin(matNet, turkceNet, Number.isFinite(not) ? not : 50)
         })
     }
 
@@ -66,7 +58,7 @@ export function DgsScoreCalculator() {
                 <CardContent className="space-y-4">
                     <div className="grid gap-4">
                         <div className="p-4 bg-indigo-50 dark:bg-indigo-950 rounded-lg">
-                            <h3 className="font-semibold mb-3 text-indigo-800 dark:text-indigo-200">Türkçe (50 Soru)</h3>
+                            <h3 className="font-semibold mb-3 text-indigo-800 dark:text-indigo-200">Sözel Test (50 Soru)</h3>
                             <div className="grid gap-4 md:grid-cols-2">
                                 <div className="space-y-2">
                                     <Label htmlFor="turkceCorrect">Doğru</Label>
@@ -96,7 +88,7 @@ export function DgsScoreCalculator() {
                         </div>
 
                         <div className="p-4 bg-emerald-50 dark:bg-emerald-950 rounded-lg">
-                            <h3 className="font-semibold mb-3 text-emerald-800 dark:text-emerald-200">Matematik (50 Soru)</h3>
+                            <h3 className="font-semibold mb-3 text-emerald-800 dark:text-emerald-200">Sayısal Test (50 Soru)</h3>
                             <div className="grid gap-4 md:grid-cols-2">
                                 <div className="space-y-2">
                                     <Label htmlFor="matCorrect">Doğru</Label>
@@ -126,6 +118,21 @@ export function DgsScoreCalculator() {
                         </div>
                     </div>
 
+                    <div className="space-y-2">
+                        <Label htmlFor="dgsGpa">Ön lisans not ortalaması (100&apos;lük)</Label>
+                        <Input
+                            id="dgsGpa"
+                            type="text"
+                            inputMode="decimal"
+                            placeholder="75"
+                            value={gpa}
+                            onChange={(e) => setGpa(e.target.value.replace(/[^0-9.,]/g, ""))}
+                        />
+                        <p className="text-xs text-slate-500 dark:text-slate-400">Boş bırakırsanız en düşük değer olan 50 sayılır.</p>
+                    </div>
+
+                    {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+
                     <Button onClick={calculate} className="w-full">
                         Puan Hesapla
                     </Button>
@@ -145,11 +152,11 @@ export function DgsScoreCalculator() {
                     <CardContent>
                         <div className="grid gap-4 md:grid-cols-3 mb-4">
                             <div className="rounded-lg bg-white dark:bg-slate-800 p-4 text-center">
-                                <p className="text-sm text-slate-500 dark:text-slate-400">Türkçe Net</p>
+                                <p className="text-sm text-slate-500 dark:text-slate-400">Sözel Net</p>
                                 <p className="text-2xl font-bold text-indigo-600">{result.turkceNet.toFixed(2)}</p>
                             </div>
                             <div className="rounded-lg bg-white dark:bg-slate-800 p-4 text-center">
-                                <p className="text-sm text-slate-500 dark:text-slate-400">Matematik Net</p>
+                                <p className="text-sm text-slate-500 dark:text-slate-400">Sayısal Net</p>
                                 <p className="text-2xl font-bold text-emerald-600">{result.matNet.toFixed(2)}</p>
                             </div>
                             <div className="rounded-lg bg-white dark:bg-slate-800 p-4 text-center">
@@ -158,21 +165,32 @@ export function DgsScoreCalculator() {
                             </div>
                         </div>
 
+                        {!result.puan && (
+                            <p className="text-sm text-purple-800 dark:text-purple-200">
+                                DGS puanının hesaplanması için her iki testten de en az 1 net gerekir.
+                            </p>
+                        )}
+                        {result.puan && (<>
                         <h4 className="font-semibold mb-3 text-purple-800 dark:text-purple-200">Tahmini Puanlar</h4>
                         <div className="grid gap-3">
                             <div className="flex justify-between items-center p-3 bg-white dark:bg-slate-800 rounded-lg">
                                 <span className="font-medium">Sayısal Puan (SAY)</span>
-                                <span className="text-xl font-bold text-blue-600">{result.sayisalScore.toFixed(2)}</span>
+                                <span className="text-xl font-bold text-blue-600">{result.puan.sayisal.toFixed(2)}</span>
                             </div>
                             <div className="flex justify-between items-center p-3 bg-white dark:bg-slate-800 rounded-lg">
                                 <span className="font-medium">Sözel Puan (SÖZ)</span>
-                                <span className="text-xl font-bold text-orange-600">{result.sozelScore.toFixed(2)}</span>
+                                <span className="text-xl font-bold text-orange-600">{result.puan.sozel.toFixed(2)}</span>
                             </div>
                             <div className="flex justify-between items-center p-3 bg-white dark:bg-slate-800 rounded-lg">
                                 <span className="font-medium">Eşit Ağırlık Puan (EA)</span>
-                                <span className="text-xl font-bold text-green-600">{result.esitAgirlikScore.toFixed(2)}</span>
+                                <span className="text-xl font-bold text-green-600">{result.puan.esitAgirlik.toFixed(2)}</span>
                             </div>
                         </div>
+                        <p className="mt-3 text-xs text-slate-600 dark:text-slate-400">
+                            Not ortalamanızın katkısı: {result.puan.obpKatkisi.toFixed(2)} puan. Önceki yıl DGS ile
+                            yerleştiyseniz bu katkı dörtte bir azalır.
+                        </p>
+                        </>)}
                     </CardContent>
                 </Card>
             )}

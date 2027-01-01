@@ -3,10 +3,11 @@ import { buildMetadata } from "@/lib/seo"
 import { Breadcrumb } from "@/components/layout/breadcrumb"
 import { JsonLd } from "@/components/seo/json-ld"
 import { calculatorSchema } from "@/lib/schema"
+import { GuncellemeNotu } from "@/components/content/vergi-tablolari"
 
 export const metadata = buildMetadata({
-    title: "Damga Vergisi Hesaplama 2026",
-    description: "Damga vergisi hesaplama aracı. Sözleşme, kira kontratı ve ihale kararı için 2026 oranlarıyla damga vergisini hesaplayın; maktu tutarlar dahildir.",
+    title: "Damga Vergisi Hesaplama 2027",
+    description: "Damga vergisi hesaplama aracı. Sözleşme, kira kontratı ve ihale kararı için 2027 oranlarıyla damga vergisini hesaplayın; üst sınır ve maktu tutarlar tabloda.",
     keywords: ["damga vergisi hesaplama", "sözleşme damga vergisi", "kira damga vergisi", "damga vergisi oranları", "belge vergisi"],
     path: "/vergi-muhasebe/damga-vergisi",
 })
@@ -39,6 +40,8 @@ export default function DamgaVergisiPage() {
             <StampTaxCalculator />
 
             <article className="mt-12 prose prose-slate dark:prose-invert max-w-none">
+                <GuncellemeNotu kaynakAdi="Damga Vergisi Kanunu Genel Tebliği Seri No: 72 (Resmî Gazete, 31.12.2026)" kaynakUrl="https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-16-1.pdf" />
+
                 <h2>Damga Vergisi Nedir?</h2>
                 <p>
                     Damga vergisi, kağıt üzerine düzenlenen çeşitli belge, sözleşme ve evraklar
@@ -53,7 +56,7 @@ export default function DamgaVergisiPage() {
                     sözleşmeler üzerinden alınan nispi damga vergisidir.
                 </p>
 
-                <h2>2026 Damga Vergisi Oranları</h2>
+                <h2>2027 Damga Vergisi Oranları</h2>
                 <h3>Nispi (Oransal) Damga Vergisi</h3>
                 <table>
                     <thead>
@@ -76,26 +79,49 @@ export default function DamgaVergisiPage() {
                             <td>5.69</td>
                         </tr>
                         <tr>
-                            <td>Kira sözleşmeleri</td>
+                            <td>Kira sözleşmeleri (süreye göre toplam kira üzerinden)</td>
                             <td>1.89</td>
                         </tr>
                         <tr>
-                            <td>Fatura, makbuzlar</td>
+                            <td>Kefalet, teminat ve rehin senetleri</td>
                             <td>9.48</td>
+                        </tr>
+                        <tr>
+                            <td>Resmî dairelerin mal ve hizmet alımı ödemelerinde verilen makbuzlar</td>
+                            <td>9.48</td>
+                        </tr>
+                        <tr>
+                            <td>İkinci el araç satış sözleşmeleri</td>
+                            <td>1.89</td>
                         </tr>
                     </tbody>
                 </table>
 
-                <h3>Maktu (Sabit) Damga Vergisi</h3>
                 <p>
-                    Bazı belgeler için sabit tutar damga vergisi alınır:
+                    <strong>Üst sınır:</strong> 2027&apos;de tek bir kâğıttan alınacak damga vergisi en fazla
+                    37.218.933 TL olabilir. Oranlar 2026&apos;dakiyle aynıdır; üst sınır ve sabit tutarlar
+                    %27,83 oranında arttı.
                 </p>
-                <ul>
-                    <li>Beyannameler, bildiriler</li>
-                    <li>Serbest meslek makbuzları</li>
-                    <li>Ücret bordroları</li>
-                    <li>Tablolar ve listeler</li>
-                </ul>
+
+                <h3>Maktu (Sabit) Damga Vergisi 2027</h3>
+                <div className="table-scroll">
+                    <table>
+                        <thead><tr><th>Belge</th><th>2027 tutarı</th></tr></thead>
+                        <tbody>
+                            <tr><td>Yıllık gelir vergisi beyannamesi</td><td>1.520,50 TL</td></tr>
+                            <tr><td>Kurumlar vergisi beyannamesi</td><td>2.052,60 TL</td></tr>
+                            <tr><td>KDV beyannamesi</td><td>1.011,10 TL</td></tr>
+                            <tr><td>Muhtasar beyanname</td><td>1.011,10 TL</td></tr>
+                            <tr><td>Muhtasar ve prim hizmet beyannamesi</td><td>1.201,20 TL</td></tr>
+                            <tr><td>Diğer vergi beyannameleri (damga vergisi beyannamesi hariç)</td><td>1.011,10 TL</td></tr>
+                            <tr><td>Gümrük idarelerine verilen beyanname</td><td>2.052,60 TL</td></tr>
+                            <tr><td>Belediye ve il özel idaresine verilen beyanname</td><td>752,60 TL</td></tr>
+                            <tr><td>SGK&apos;ya verilen sigorta prim bildirgesi</td><td>752,60 TL</td></tr>
+                            <tr><td>Resmî dairelere ve bankalara ibraz edilen bilanço</td><td>787,80 TL</td></tr>
+                            <tr><td>Gelir tablosu, işletme hesabı özeti</td><td>376,00 TL</td></tr>
+                        </tbody>
+                    </table>
+                </div>
 
                 <h2>Damga Vergisi Nasıl Ödenir?</h2>
                 <p>
@@ -134,6 +160,7 @@ export default function DamgaVergisiPage() {
                     <li>Çiftçilerin tarımsal faaliyetleriyle ilgili belgeler</li>
                     <li>Esnaf ve sanatkarların belirli belgeleri</li>
                     <li>Yatırım teşvik belgesi kapsamındaki yatırımlar</li>
+                    <li>Gerçek kişilerin mesken olarak kullanmak üzere kiraladığı, iktisadi işletmelere ait olmayan taşınmazların kira sözleşmeleri</li>
                     <li>Konut finansmanı (mortgage) sözleşmeleri</li>
                 </ul>
 
@@ -142,15 +169,17 @@ export default function DamgaVergisiPage() {
                 <h3>Kira sözleşmesinde damga vergisi kim öder?</h3>
                 <p>
                     Kira sözleşmelerinde damga vergisi, sözleşme tutarı üzerinden binde 1.89
-                    oranında hesaplanır ve kanuni olarak her iki taraf müştereken sorumludur.
-                    Ancak uygulamada genellikle taraflar arasında anlaşılır.
+                    oranında hesaplanır ve sözleşmeyi imzalayanlar birlikte sorumludur.
+                    Ev kiralarında ise bu vergi çıkmaz: gerçek kişilerin mesken olarak kiraladığı ve
+                    iktisadi işletmeye ait olmayan taşınmazların kira sözleşmeleri istisnadır.
                 </p>
 
                 <h3>Damga vergisi beyannamesi ne zaman verilir?</h3>
                 <p>
-                    Ticari işletmeler için aylık damga vergisi beyannamesi, takip eden ayın
-                    23&apos;üne kadar verilir ve 26&apos;sına kadar ödenir. Şahıslar için noterde
-                    anında tahsil edilir.
+                    Sürekli damga vergisi mükellefleri bir ay içinde düzenledikleri kâğıtları ertesi ay beyan
+                    eder ve vergiyi en geç ayın 26&apos;sında öder. Kanundaki beyan günü 20&apos;sidir;
+                    o ay uygulanan son gün için Gelir İdaresi&apos;nin vergi takvimine bakın. Diğerleri,
+                    kâğıdın düzenlendiği tarihi izleyen 15 gün içinde beyan edip öder.
                 </p>
 
                 <h3>E-sözleşmelerde damga vergisi var mı?</h3>

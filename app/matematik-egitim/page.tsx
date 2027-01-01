@@ -92,10 +92,10 @@ export default function MatematikPage() {
                     girerek net puanınızı hesaplayın. Her 4 yanlış 1 doğruyu götürür kuralı uygulanır.
                 </p>
 
-                <h2>LGS Puan Hesaplama 2026</h2>
+                <h2>LGS Puan Hesaplama 2027</h2>
                 <p>
-                    Liselere Geçiş Sistemi (LGS) için güncel puan hesaplama. Sözel ve sayısal puanlarınızı
-                    girerek yerleştirme puanınızı öğrenin.
+                    Liselere Geçiş Sistemi (LGS) için net ve tahmini puan hesaplama. LGS&apos;de
+                    3 yanlış 1 doğruyu götürür; Türkçe, matematik ve fen dört kat ağırlıklıdır.
                 </p>
 
                 <h2>GPA Hesaplama</h2>

@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/seo/json-ld"
 import { calculatorSchema } from "@/lib/schema"
 
 export const metadata = buildMetadata({
-    title: "3600 Günle Emeklilik Hesaplama 2026",
+    title: "3600 Günle Emeklilik Hesaplama 2027",
     description: "3600 gün prim ile emeklilik şartları ve hesaplama tablosu. 15 yıl sigortalılık ve 3600 gün primle ne zaman emekli olunur?",
     keywords: ["3600 günle emeklilik hesaplama tablosu", "3600 günden emeklilik", "15 yıl 3600 gün emeklilik", "kısmi emeklilik hesaplama", "eyt 3600 gün"],
     path: "/finans/3600-gunle-emeklilik-hesaplama",
@@ -16,7 +16,7 @@ export default function Emeklilik3600Page() {
         <div className="max-w-4xl mx-auto">
             <JsonLd
                 data={calculatorSchema({
-                    name: "3600 Günle Emeklilik Hesaplama 2026",
+                    name: "3600 Günle Emeklilik Hesaplama 2027",
                     description: "3600 gün prim ile emeklilik şartları ve hesaplama tablosu. 15 yıl sigortalılık ve 3600 gün primle ne zaman emekli olunur?",
                     path: "/finans/3600-gunle-emeklilik-hesaplama",
                     applicationCategory: "FinanceApplication",
@@ -35,35 +35,52 @@ export default function Emeklilik3600Page() {
             <Pension3600Calculator />
 
             <article className="mt-12 prose prose-slate dark:prose-invert max-w-none">
+                <p className="text-sm">
+                    <strong>Kaynak:</strong>{" "}
+                    <a href="https://www.mevzuat.gov.tr/MevzuatMetin/1.5.506.pdf" target="_blank" rel="noopener">506 sayılı Kanun, geçici madde 81/C</a>.
+                    Son güncelleme: 1 Ocak 2027.
+                </p>
+
                 <h2>3600 Günle Emeklilik Şartları Nelerdir?</h2>
                 <p>
-                    Kısmi emeklilik olarak da bilinen bu haktan yararlanabilmek için üç şartın aynı
-                    anda sağlanması gerekir:
+                    Yaştan ya da kısmi emeklilik olarak bilinen bu yol SSK (4/a) sigortalıları içindir ve
+                    dört şart arar:
                 </p>
                 <ol>
-                    <li><strong>08.09.1999 öncesi</strong> ilk defa sigortalı olmak</li>
+                    <li><strong>08.09.1999 ve öncesinde</strong> ilk defa sigortalı olmak</li>
                     <li><strong>15 yıl</strong> sigortalılık süresini tamamlamak</li>
                     <li><strong>3600 gün</strong> prim ödemiş olmak</li>
+                    <li>Aşağıdaki tabloda yer alan <strong>yaşı</strong> doldurmak</li>
                 </ol>
                 <p>
-                    Bu üç şart aynı anda sağlandığında, yaş şartını da tamamlamış olmak kaydıyla
-                    emeklilik hakkı doğar. Yaş şartı, şartların ne zaman tamamlandığına göre değişir.
+                    Yaş herkes için aynı değildir. 15 yıl, 3600 gün ve taban yaş (kadında 50, erkekte 55)
+                    hangi tarihte birlikte tamamlandıysa, aranan yaş o tarihe göre belirlenir.
                 </p>
 
                 <h2>3600 Gün Neden Önemli?</h2>
                 <p>
-                    Normal şartlarda emeklilik için 7200 gün prim ödeme gerekirken, 08.09.1999 öncesi
-                    sigortalı olanlar için bu süre 3600 güne düşürülmüştür. Bu, yaklaşık 10 yıllık
-                    çalışma süresine karşılık gelir.
+                    08.09.1999 ve öncesinde sigortalı olanlar normal emeklilikte giriş tarihine göre
+                    5000 ile 5975 gün arasında prim öder. Bu güne ulaşamayanlar, daha ileri bir yaşı beklemek
+                    koşuluyla 3600 günle (10 yıllık prim) emekli olabilir.
                 </p>
 
                 <h2>Yaş Şartı Tablosu</h2>
-                <p>Üç şartın tamamlandığı tarihe göre emeklilik yaşı şu şekilde belirlenir:</p>
-                <ul>
-                    <li><strong>23.05.2002 öncesi tamamlayanlar:</strong> Yaş şartı yok (kadın 50, erkek 55 yaş taban)</li>
-                    <li><strong>23.05.2002 - 2014 arası:</strong> Kademeli yaş şartı uygulanır</li>
-                    <li><strong>2014 sonrası:</strong> Kadınlar 58, erkekler 60 yaş sınırına tabi</li>
-                </ul>
+                <div className="table-scroll">
+                    <table>
+                        <thead><tr><th>15 yıl, 3600 gün ve 50/55 yaşın birlikte tamamlandığı tarih</th><th>Kadın</th><th>Erkek</th></tr></thead>
+                        <tbody>
+                            <tr><td>23.05.2002 ve öncesi</td><td>50</td><td>55</td></tr>
+                            <tr><td>24.05.2002 - 23.05.2005</td><td>52</td><td>56</td></tr>
+                            <tr><td>24.05.2005 - 23.05.2008</td><td>54</td><td>57</td></tr>
+                            <tr><td>24.05.2008 - 23.05.2011</td><td>56</td><td>58</td></tr>
+                            <tr><td>24.05.2011 - 23.05.2014</td><td>58</td><td>59</td></tr>
+                            <tr><td>24.05.2014 ve sonrası</td><td>58</td><td>60</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>
+                    Bugün bu yolu bekleyenlerin çoğu son satırdadır: kadınlar 58, erkekler 60 yaşında emekli olur.
+                </p>
 
                 <h2>3600 Gün Prim Nasıl Hesaplanır?</h2>
                 <p>
@@ -74,13 +91,12 @@ export default function Emeklilik3600Page() {
 
                 <h3>EYT Kapsamında 3600 Gün</h3>
                 <p>
-                    2023&apos;te çıkan EYT (Emeklilikte Yaşa Takılanlar) yasası, 08.09.1999 öncesi
-                    sigortalı olanlar için yaş şartını kaldırmıştır. Ancak EYT dan yararlanmak için
-                    prim gün sayısı şartı halen geçerlidir.
+                    2023&apos;te çıkan EYT düzenlemesi, yaş şartını yalnızca 5000-5975 günle normal emeklilikte
+                    kaldırdı. 15 yıl ve 3600 günle emeklilik bu düzenlemenin dışındadır; burada yaş şartı sürer.
                 </p>
                 <ul>
-                    <li><strong>EYT:</strong> Prim gününü tamamlamış ancak yaş şartına takılanlara yönelik</li>
-                    <li><strong>3600 gün emeklilik:</strong> Prim gün sayısını azaltarak emekliliği kolaylaştıran düzenleme</li>
+                    <li><strong>EYT:</strong> Prim günü ve sigortalılık süresi tam, yaş aranmaz</li>
+                    <li><strong>3600 günle emeklilik:</strong> Prim günü az, yaş beklenir</li>
                 </ul>
 
                 <h3>Sıkça Sorulan Sorular</h3>
@@ -88,7 +104,7 @@ export default function Emeklilik3600Page() {
                 <h4>3600 günle emekli olunca maaş düşük mü olur?</h4>
                 <p>
                     Evet, emekli maaşı prim gününe bağlı olarak hesaplandığından, 3600 günle emekli
-                    olanların maaşı 7200 günle emekli olanlara göre daha düşük olur. Maaş artırmak
+                    olanların maaşı daha çok prim ödeyenlere göre daha düşük olur. Maaş artırmak
                     için ek prim günü ödenebilir.
                 </p>
 

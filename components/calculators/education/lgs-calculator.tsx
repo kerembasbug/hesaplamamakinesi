@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
+import { LGS_EN_YUKSEK_AGIRLIKLI_NET, LGS_TESTLERI, lgsNet, lgsTahmin } from "@/lib/sinav"
 
 interface SubjectScore {
     correct: string
@@ -29,28 +30,8 @@ interface CalculationResult {
     dinNet: number
     yabanciNet: number
     toplamNet: number
-    hamPuan: number
-    lgsYuzdelik: number
-}
-
-// LGS 2026 Soru Dağılımı
-const questionCounts = {
-    turkce: 20,
-    matematik: 20,
-    fen: 20,
-    sosyal: 10,
-    din: 10,
-    yabanci: 10
-}
-
-// Ağırlık Katsayıları (2024-2025 sistemine göre)
-const weights = {
-    turkce: 4,
-    matematik: 4,
-    fen: 4,
-    sosyal: 2,
-    din: 2,
-    yabanci: 2
+    puan: number
+    agirlikliNet: number
 }
 
 export function LgsCalculator() {
@@ -66,11 +47,8 @@ export function LgsCalculator() {
     const [result, setResult] = useState<CalculationResult | null>(null)
     const [copied, setCopied] = useState(false)
 
-    const calculateNet = (correct: string, wrong: string): number => {
-        const c = parseInt(correct) || 0
-        const w = parseInt(wrong) || 0
-        return Math.max(0, c - (w * 0.25)) // 4 yanlış 1 doğruyu götürür (0.25 per wrong)
-    }
+    const calculateNet = (correct: string, wrong: string): number =>
+        lgsNet(parseInt(correct) || 0, parseInt(wrong) || 0)
 
     const calculate = useCallback(() => {
         const turkceNet = calculateNet(scores.turkce.correct, scores.turkce.wrong)
@@ -82,39 +60,22 @@ export function LgsCalculator() {
 
         const toplamNet = turkceNet + matematikNet + fenNet + sosyalNet + dinNet + yabanciNet
 
-        // Ağırlıklı puan hesaplama
-        const agirlikliPuan =
-            (turkceNet * weights.turkce) +
-            (matematikNet * weights.matematik) +
-            (fenNet * weights.fen) +
-            (sosyalNet * weights.sosyal) +
-            (dinNet * weights.din) +
-            (yabanciNet * weights.yabanci)
-
-        // Ham puan hesaplama (500 üzerinden)
-        const maxAgirlikliPuan =
-            (questionCounts.turkce * weights.turkce) +
-            (questionCounts.matematik * weights.matematik) +
-            (questionCounts.fen * weights.fen) +
-            (questionCounts.sosyal * weights.sosyal) +
-            (questionCounts.din * weights.din) +
-            (questionCounts.yabanci * weights.yabanci)
-
-        const hamPuan = (agirlikliPuan / maxAgirlikliPuan) * 500
-
-        // Yüzdelik dilim tahmini (yaklaşık hesaplama)
-        const lgsYuzdelik = Math.min(100, Math.max(0, (agirlikliPuan / maxAgirlikliPuan) * 100))
+        const { agirlikliNet, puan } = lgsTahmin({
+            turkce: turkceNet, matematik: matematikNet, fen: fenNet,
+            sosyal: sosyalNet, din: dinNet, yabanci: yabanciNet
+        })
+        const yuvarla = (n: number) => Math.round(n * 100) / 100
 
         setResult({
-            turkceNet,
-            matematikNet,
-            fenNet,
-            sosyalNet,
-            dinNet,
-            yabanciNet,
-            toplamNet,
-            hamPuan: Math.round(hamPuan * 100) / 100,
-            lgsYuzdelik: Math.round(lgsYuzdelik * 100) / 100
+            turkceNet: yuvarla(turkceNet),
+            matematikNet: yuvarla(matematikNet),
+            fenNet: yuvarla(fenNet),
+            sosyalNet: yuvarla(sosyalNet),
+            dinNet: yuvarla(dinNet),
+            yabanciNet: yuvarla(yabanciNet),
+            toplamNet: yuvarla(toplamNet),
+            puan: yuvarla(puan),
+            agirlikliNet: yuvarla(agirlikliNet)
         })
     }, [scores])
 
@@ -125,7 +86,7 @@ export function LgsCalculator() {
     const handleChange = (subject: keyof Scores, type: "correct" | "wrong", value: string) => {
         // Only allow numbers and limit to max question count
         const numValue = value.replace(/\D/g, "")
-        const maxValue = questionCounts[subject]
+        const maxValue = LGS_TESTLERI[subject].soru
         const limitedValue = numValue && parseInt(numValue) > maxValue ? maxValue.toString() : numValue
 
         setScores(prev => ({
@@ -140,7 +101,7 @@ export function LgsCalculator() {
     const copyToClipboard = async () => {
         if (result) {
             try {
-                await navigator.clipboard.writeText(`LGS Puan: ${result.hamPuan}`)
+                await navigator.clipboard.writeText(`LGS Puan: ${result.puan}`)
                 setCopied(true)
                 setTimeout(() => setCopied(false), 2000)
             } catch (err) {
@@ -167,9 +128,9 @@ export function LgsCalculator() {
                             <GraduationCap className="h-8 w-8" />
                         </div>
                         <div>
-                            <CardTitle className="text-2xl">LGS Puan Hesaplama 2026</CardTitle>
+                            <CardTitle className="text-2xl">LGS Puan Hesaplama 2027</CardTitle>
                             <CardDescription className="text-indigo-100">
-                                Liselere Geçiş Sistemi puan ve yüzdelik dilim hesaplayıcı
+                                Liselere Geçiş Sistemi net ve tahmini puan hesaplayıcı
                             </CardDescription>
                         </div>
                     </div>
@@ -232,8 +193,8 @@ export function LgsCalculator() {
                     <CardContent className="p-6 space-y-6">
                         {/* Main Score */}
                         <div className="text-center p-6 rounded-2xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white">
-                            <p className="text-sm text-indigo-100 mb-1">LGS Puanınız</p>
-                            <p className="text-5xl font-bold">{result.hamPuan}</p>
+                            <p className="text-sm text-indigo-100 mb-1">Tahmini LGS Puanınız</p>
+                            <p className="text-5xl font-bold">{result.puan}</p>
                             <p className="text-indigo-100 mt-2">500 üzerinden</p>
                         </div>
 
@@ -258,9 +219,9 @@ export function LgsCalculator() {
                                 <p className="text-xs text-blue-500">90 soru üzerinden</p>
                             </div>
                             <div className="text-center p-4 rounded-xl bg-purple-50 dark:bg-purple-900/20">
-                                <p className="text-sm text-purple-600 dark:text-purple-400">Tahmini Yüzdelik</p>
-                                <p className="text-3xl font-bold text-purple-700 dark:text-purple-300">%{result.lgsYuzdelik}</p>
-                                <p className="text-xs text-purple-500">Başarı oranı</p>
+                                <p className="text-sm text-purple-600 dark:text-purple-400">Ağırlıklı Net</p>
+                                <p className="text-3xl font-bold text-purple-700 dark:text-purple-300">{result.agirlikliNet}</p>
+                                <p className="text-xs text-purple-500">{LGS_EN_YUKSEK_AGIRLIKLI_NET} üzerinden</p>
                             </div>
                         </div>
 
@@ -268,8 +229,8 @@ export function LgsCalculator() {
                         <div className="flex items-start gap-3 p-4 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800">
                             <Info className="h-5 w-5 text-amber-600 mt-0.5" />
                             <div className="text-sm text-amber-700 dark:text-amber-300">
-                                <strong>Not:</strong> Bu hesaplama tahmini sonuçlar verir. Gerçek LGS puanı MEB tarafından açıklanan
-                                yüzdelik dilim ve okul bazlı değerlendirmeleri içerir. Kesin sonuç için MEB açıklamalarını bekleyiniz.
+                                <strong>Not:</strong> Puan tahminidir. MEB, puanı o yıl sınava giren herkesin ortalamasına göre hesaplar; zor geçen
+                                bir sınavda aynı net daha yüksek puan getirir. Net sayılarınız ise kesindir.
                             </div>
                         </div>
                     </CardContent>

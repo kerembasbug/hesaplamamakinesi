@@ -7,16 +7,18 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { DAMGA_VERGISI } from "@/lib/constants/tr-2026"
 import { oranOku, sayiOku } from "@/lib/sayi"
 
-type DocumentType = "contract" | "salary" | "tender" | "receipt" | "custom"
+type DocumentType = "contract" | "rent" | "salary" | "tender" | "receipt" | "custom"
 
-// 2026 Damga Vergisi Oranları (lib/constants/tr-2026.ts ile aynı)
+// 488 sayılı Kanun (1) sayılı tablo; oranlar ve üst sınır: Damga Vergisi Tebliği Seri 72 (RG 31.12.2026, 5. mükerrer)
 const stampTaxRates: Record<DocumentType, { rate: number; description: string }> = {
     contract: { rate: 0.00948, description: "Sözleşmeler (binde 9.48)" },
+    rent: { rate: DAMGA_VERGISI.kira, description: "Kira sözleşmeleri, iş yeri (binde 1.89)" },
     salary: { rate: 0.00759, description: "Ücret ödemeleri (binde 7.59)" },
     tender: { rate: 0.00569, description: "İhale kararları (binde 5.69)" },
-    receipt: { rate: 0.00948, description: "Makbuzlar (binde 9.48)" },
+    receipt: { rate: 0.00948, description: "Resmî daireye verilen makbuzlar (binde 9.48)" },
     custom: { rate: 0.00948, description: "Özel oran giriniz" }
 }
 
@@ -24,6 +26,7 @@ interface CalculationResult {
     documentValue: number
     taxRate: number
     stampTax: number
+    sinirda: boolean
 }
 
 export function StampTaxCalculator() {
@@ -49,12 +52,14 @@ export function StampTaxCalculator() {
             rate = stampTaxRates[documentType].rate
         }
 
-        const stampTax = value * rate
+        const hesaplanan = value * rate
+        const stampTax = Math.min(hesaplanan, DAMGA_VERGISI.ustSinir2027)
 
         setResult({
             documentValue: value,
             taxRate: rate * 1000,
-            stampTax: Math.round(stampTax * 100) / 100
+            stampTax: Math.round(stampTax * 100) / 100,
+            sinirda: hesaplanan > DAMGA_VERGISI.ustSinir2027
         })
     }, [documentValue, documentType, customRate])
 
@@ -207,6 +212,11 @@ export function StampTaxCalculator() {
                                 {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                             </Button>
                         </div>
+                        {result.sinirda && (
+                            <p className="text-sm text-slate-600 dark:text-slate-400">
+                                Hesaplanan tutar 2027 üst sınırını aştığı için vergi {formatCurrency(DAMGA_VERGISI.ustSinir2027)} ile sınırlandı.
+                            </p>
+                        )}
                     </CardContent>
                 </Card>
             )}
@@ -221,7 +231,7 @@ export function StampTaxCalculator() {
                                 <li>• Sözleşmeler, taahhütnameler: Binde 9.48</li>
                                 <li>• Maaş, ücret, ikramiye: Binde 7.59</li>
                                 <li>• İhale kararları: Binde 5.69</li>
-                                <li>• Kira sözleşmeleri: Binde 1.89</li>
+                                <li>• Kira sözleşmeleri (iş yeri): Binde 1.89</li>
                                 <li>• Beyannameler, bildiriler: Maktu tutar</li>
                             </ul>
                         </div>

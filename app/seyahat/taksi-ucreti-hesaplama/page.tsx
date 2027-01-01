@@ -6,8 +6,8 @@ import { calculatorSchema } from "@/lib/schema"
 import { TarifeUyarisi } from "@/components/content/tarife-uyarisi"
 
 export const metadata = buildMetadata({
-    title: "Taksi Ücreti Hesaplama İstanbul 2026",
-    description: "İstanbul 2026 ve Ankara 2025 tarifeleriyle taksi ücreti hesaplama aracı. Açılış ücreti, kilometre tarifesi ve indi-bindi ile tahmini taksi masrafınızı bulun.",
+    title: "Taksi Ücreti Hesaplama: İstanbul, Ankara",
+    description: "İstanbul ve Ankara'nın güncel tarifeleriyle taksi ücreti hesaplama aracı. Açılış ücreti, kilometre tarifesi ve indi-bindi ile tahmini taksi masrafınızı bulun.",
     keywords: ["istanbul taksi hesaplama", "ankara taksi hesaplama", "istanbul taksi ücreti 2026", "istanbul taksi ücreti", "ankara taksi ücreti"],
     path: "/seyahat/taksi-ucreti-hesaplama",
 })
@@ -17,8 +17,8 @@ export default function TaksiHesaplamaPage() {
         <div className="max-w-4xl mx-auto">
             <JsonLd
                 data={calculatorSchema({
-                    name: "Taksi Ücreti Hesaplama İstanbul 2026",
-                    description: "İstanbul 2026 ve Ankara 2025 tarifeleriyle taksi ücreti hesaplama aracı. Açılış ücreti, km maliyeti ve indi-bindi ücretleri ile tahmini taksi masrafınızı bulun.",
+                    name: "Taksi Ücreti Hesaplama: İstanbul, Ankara",
+                    description: "İstanbul ve Ankara'nın güncel tarifeleriyle taksi ücreti hesaplama aracı. Açılış ücreti, km maliyeti ve indi-bindi ücretleri ile tahmini taksi masrafınızı bulun.",
                     path: "/seyahat/taksi-ucreti-hesaplama",
                     applicationCategory: "TravelApplication",
                 })}
@@ -28,17 +28,17 @@ export default function TaksiHesaplamaPage() {
             ]} />
 
             <div className="mb-8">
-                <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">İstanbul & Ankara Taksi Ücreti Hesaplama 2025</h1>
+                <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">İstanbul &amp; Ankara Taksi Ücreti Hesaplama</h1>
                 <p className="text-slate-600 dark:text-slate-400">Gideceğiniz mesafeyi girerek tahmini taksi ücretinizi güncel tarifelerle hemen öğrenin.</p>
             </div>
 
             <TaxiCalculator />
 
             <article className="mt-12 prose prose-slate dark:prose-invert max-w-none">
-                <TarifeUyarisi yil={2025} konu="Ankara taksi tarifesi" kaynakAdi="Ankara Büyükşehir Belediyesi UKOME kararları" kaynakUrl="https://www.ankara.bel.tr/" />
+                <TarifeUyarisi yil={2026} konu="taksi tarifeleri" kaynakAdi="Ankara Büyükşehir Belediyesi" kaynakUrl="https://www.ankara.bel.tr/" />
 
                 {/* Kaynak: İBB taksi ücret tarifesi, 20.07.2026'dan itibaren: https://tuhim.ibb.gov.tr/media/27490/2027ucretler.pdf */}
-                <h2>İstanbul Taksi Ücretleri 2026</h2>
+                <h2>İstanbul Taksi Ücretleri</h2>
                 <p>İstanbul'da taksi ücretleri UKOME kararı ile güncellenmektedir. 20 Temmuz 2026'dan itibaren geçerli olan sarı taksi (C ve alt segment) tarifesi şu şekildedir (<a href="https://tuhim.ibb.gov.tr/media/27490/2027ucretler.pdf" target="_blank" rel="noopener">İBB tarifesi</a>):</p>
                 <ul>
                     <li><strong>Açılış Ücreti:</strong> 71,94 TL</li>
@@ -47,12 +47,13 @@ export default function TaksiHesaplamaPage() {
                     <li><strong>Yolculuk Başına Minimum Ücret:</strong> 230 TL</li>
                 </ul>
 
-                <h2>Ankara Taksi Ücretleri 2025</h2>
-                <p>Ankara'da geçerli olan güncel taksi tarifesi Ankara Esnaf ve Sanatkarlar Odası tarafından belirlenir:</p>
+                <h2>Ankara Taksi Ücretleri</h2>
+                <p>Ankara'da tarifeyi UKOME belirler. 1 Mart 2026'dan itibaren geçerli olan sarı taksi tarifesi (<a href="https://www.yeniankara.com.tr/ekonomi/ankara-ve-istanbul-2026-taksi-ucretleri-zam-oranlari-ve-fiyat-farki-192408" target="_blank" rel="noopener nofollow">Yeni Ankara haberi</a>):</p>
                 <ul>
-                    <li><strong>Açılış Ücreti:</strong> 25 TL</li>
-                    <li><strong>KM Başı Ücret:</strong> 20 TL</li>
-                    <li><strong>İndi-Bindi Ücreti:</strong> 75 TL</li>
+                    <li><strong>Açılış Ücreti:</strong> 65 TL</li>
+                    <li><strong>KM Başı Ücret:</strong> 40 TL</li>
+                    <li><strong>Bekleme Ücreti:</strong> 420 TL/saat</li>
+                    <li><strong>İndi-Bindi Ücreti:</strong> 200 TL</li>
                 </ul>
 
                 <h2>Taksi Ücreti Nasıl Hesaplanır?</h2>

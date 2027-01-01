@@ -8,9 +8,9 @@ import { FormulGorseli } from "@/components/content/formul-gorseli"
 import { SSS } from "@/components/content/sss"
 
 export const metadata = buildMetadata({
-    title: "AYT Net Hesaplama 2026 - YKS Neti",
-    description: "2026 AYT net hesaplama aracı. Sayısal, Sözel, Eşit Ağırlık ve Dil testlerinde doğru-yanlış sayınıza göre AYT netinizi anında ücretsiz hesaplayın.",
-    keywords: ["ayt net hesaplama", "ayt hesaplama 2026", "ayt sayısal net", "ayt sözel net", "alan yeterlilik testi"],
+    title: "AYT Net Hesaplama 2027 - YKS Neti",
+    description: "2027 AYT net hesaplama aracı. Sayısal, Sözel, Eşit Ağırlık ve Dil testlerinde doğru-yanlış sayınıza göre AYT netinizi anında ücretsiz hesaplayın.",
+    keywords: ["ayt net hesaplama", "ayt hesaplama 2027", "ayt sayısal net", "ayt sözel net", "alan yeterlilik testi"],
     path: "/matematik-egitim/ayt-net-hesaplama",
 })
 
@@ -19,8 +19,8 @@ export default function AytHesaplamaPage() {
         <div className="max-w-4xl mx-auto">
             <JsonLd
                 data={calculatorSchema({
-                    name: "AYT Net Hesaplama 2026",
-                    description: "2026 AYT net hesaplama aracı. Sayısal, Sözel ve Eşit Ağırlık alan testleri için net hesaplayın.",
+                    name: "AYT Net Hesaplama 2027",
+                    description: "2027 AYT net hesaplama aracı. Sayısal, Sözel ve Eşit Ağırlık alan testleri için net hesaplayın.",
                     path: "/matematik-egitim/ayt-net-hesaplama",
                     applicationCategory: "EducationalApplication",
                 })}
@@ -31,7 +31,7 @@ export default function AytHesaplamaPage() {
             ]} />
 
             <div className="mb-8">
-                <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">AYT Net Hesaplama 2026</h1>
+                <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">AYT Net Hesaplama 2027</h1>
                 <p className="text-slate-600 dark:text-slate-400">Alan testlerinde doğru ve yanlış sayılarınıza göre AYT netinizi hesaplayın.</p>
             </div>
 
@@ -98,12 +98,33 @@ export default function AytHesaplamaPage() {
                     <li><strong>Sayısal AYT toplamı:</strong> 28 + 24 = <strong>52 net</strong></li>
                 </ol>
 
-                <h2>AYT&apos;de Baraj ve Sıralama</h2>
+                <h2>AYT&apos;de Baraj Var mı?</h2>
                 <p>
-                    AYT puan türlerinde bir bölüme yerleşebilmek için hem 180 puan barajını geçmek hem de
-                    bölümün taban sıralamasının üzerinde olmak gerekir. Tıp, hukuk, mühendislik gibi bölümlerde
-                    sıralama şartı puandan daha belirleyicidir; bu yüzden net hedefinizi geçen yılın taban
-                    sıralamasına göre kurmalısınız.
+                    Hayır, 180 puan barajı artık yok. SAY, EA ve SÖZ puanınızın hesaplanması için TYT&apos;de Türkçe veya
+                    Temel Matematik testinden, AYT&apos;de de o puan türünün testlerinden en az birinden
+                    0,5 net yeterlidir. Bazı programlar ise en düşük başarı sırası ister (2026 kılavuzu):
+                </p>
+                <div className="table-scroll">
+                    <table>
+                        <thead><tr><th>Program</th><th>Puan türü</th><th>En düşük başarı sırası</th></tr></thead>
+                        <tbody>
+                            <tr><td>Tıp</td><td>SAY</td><td>50.000</td></tr>
+                            <tr><td>Diş hekimliği</td><td>SAY</td><td>80.000</td></tr>
+                            <tr><td>Eczacılık</td><td>SAY</td><td>100.000</td></tr>
+                            <tr><td>Hukuk</td><td>EA</td><td>100.000</td></tr>
+                            <tr><td>Mimarlık</td><td>SAY</td><td>250.000</td></tr>
+                            <tr><td>Mühendislik (bazı programlar hariç)</td><td>SAY</td><td>300.000</td></tr>
+                            <tr><td>Öğretmenlik</td><td>İlgili tür</td><td>300.000</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>2027 YKS Ne Zaman?</h2>
+                <p>
+                    <a href="https://www.osym.gov.tr/Sayfa/SinavTakvimi" target="_blank" rel="noopener">ÖSYM takvimine</a>{" "}
+                    göre TYT 19 Haziran 2027 Cumartesi, AYT ve YDT 20 Haziran 2027 Pazar günü yapılır. Başvurular
+                    4 Şubat - 2 Mart, geç başvuru 16-18 Mart 2027&apos;dedir; sonuçlar 21 Temmuz 2027&apos;de açıklanır.
+                    2027 kılavuzu henüz yayımlanmadı; bu sayfadaki soru sayıları ve süreler 2026 kılavuzundandır.
                 </p>
 
                 <h2>Net Artırmanın En Verimli Yolu</h2>
@@ -136,12 +157,12 @@ export default function AytHesaplamaPage() {
                         {
                             question: "AYT neti mi TYT neti mi daha önemli?",
                             answer:
-                                "Yerleştirme puanının yaklaşık %60'ı AYT'den geldiği için AYT netinin etkisi daha yüksektir. Ancak TYT barajını geçmeden AYT puanınız değerlendirilmez.",
+                                "Yerleştirme puanının yaklaşık %60'ı AYT'den geldiği için AYT netinin etkisi daha yüksektir. Yine de TYT'de Türkçe veya Temel Matematik testinden en az 0,5 net almadan AYT puanınız hesaplanmaz.",
                         },
                         {
                             question: "AYT barajı kaç puan?",
                             answer:
-                                "AYT puan türleriyle bir bölüme yerleşebilmek için ilgili puan türünde en az 180 puan almanız gerekir. Özel yetenek ve bazı bölümlerde farklı şartlar geçerlidir.",
+                                "AYT'de puan barajı yoktur; ilgili puan türünde puanınızın hesaplanmış olması yeterlidir. Tıp, hukuk, mühendislik ve öğretmenlik gibi programlarda en düşük başarı sırası şartı aranır.",
                         },
                     ]}
                 />
